@@ -1,0 +1,111 @@
+/* ===============================
+   Atlas Blidi Nursery
+   Main Design System
+================================ */
+
+:root {
+    --primary: #012d1d;
+    --primary-light: #1b4332;
+    --secondary: #0e6c4a;
+    --accent: #85d7ad;
+    --background: #fbf9f6;
+    --surface: #ffffff;
+    --text: #1b1c1a;
+    --muted: #717973;
+    --border: #d9ded9;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+}
+
+
+h1,h2,h3,h4 {
+    font-family: "Playfair Display", serif;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.container {
+    width: min(1440px, 90%);
+    margin: auto;
+}
+
+
+/* Buttons */
+
+.btn-primary {
+
+    background: var(--primary);
+    color:white;
+    padding:15px 35px;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+
+.btn-primary:hover {
+
+    background:var(--secondary);
+    transform:translateY(-3px);
+
+}
+
+
+/* Images */
+
+img {
+
+    max-width:100%;
+    display:block;
+
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+
+    width:10px;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:var(--secondary);
+    border-radius:20px;
+
+}
+
+
+/* Selection */
+
+::selection {
+
+    background:var(--accent);
+    color:var(--primary);
+
+}

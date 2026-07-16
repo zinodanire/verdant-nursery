@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+إتمام الطلب | Verdant Legacy
+{% endblock %}
+
+
+
+{% block content %}
+
+<section class="py-16 bg-[#f8f7f3]" dir="rtl">
+
+
+<div class="max-w-7xl mx-auto px-6">
+
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+
+<!-- FORM -->
+
+<div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-8">
+
+
+<h1 class="text-4xl font-bold text-[#12372a] mb-8">
+إتمام الطلب 🌿
+</h1>
+
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+
+<div class="grid md:grid-cols-2 gap-6">
+
+
+<div>
+
+<label class="font-bold">
+الاسم الكامل
+</label>
+
+<input
+type="text"
+name="customer_name"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="أدخل اسمك"
+>
+
+</div>
+
+
+
+
+<div>
+
+<label class="font-bold">
+رقم الهاتف
+</label>
+
+<input
+type="text"
+name="phone"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="05xxxxxxxx"
+>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+
+
+<div>
+
+<label class="font-bold">
+الولاية
+</label>
+
+
+<select
+name="wilaya"
+id="wilaya"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3">
+
+
+<option value="">
+اختر الولاية
+</option>
+
+
+{% for wilaya in wilayas %}
+
+<option value="{{wilaya.id}}">
+{{wilaya.name}}
+</option>
+
+{% endfor %}
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<label class="font-bold">
+البلدية
+</label>
+
+
+<select
+name="commune"
+id="commune"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3">
+
+
+<option value="">
+اختر البلدية
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mt-6">
+
+
+<label class="font-bold">
+العنوان بالتفصيل
+</label>
+
+
+<textarea
+name="address"
+rows="3"
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="الحي، الشارع..."
+></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mt-6">
+
+
+<label class="font-bold">
+ملاحظات
+</label>
+
+
+<textarea
+name="notes"
+rows="3"
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="أي ملاحظات إضافية"
+></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<button
+
+class="mt-8 bg-[#12372a] hover:bg-green-700 text-white px-10 py-4 rounded-xl font-bold text-lg transition"
+
+>
+
+تأكيد الطلب
+
+</button>
+
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SUMMARY -->
+
+
+<div class="bg-[#12372a] text-white rounded-3xl p-8 h-fit">
+
+
+<h2 class="text-3xl font-bold mb-8">
+ملخص الطلب
+</h2>
+
+
+
+
+{% for item in items %}
+
+
+<div class="flex justify-between border-b border-white/20 py-4">
+
+
+<span>
+
+{{item.product.name_ar}}
+
+× {{item.quantity}}
+
+</span>
+
+
+<span>
+
+{{item.total_price}} دج
+
+</span>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+
+
+
+<div class="mt-8 text-2xl font-bold">
+
+
+المجموع:
+
+<span class="text-green-300">
+
+{{total}} دج
+
+</span>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<script>
+
+
+const wilayaSelect = document.getElementById("wilaya");
+
+const communeSelect = document.getElementById("commune");
+
+
+
+wilayaSelect.addEventListener(
+"change",
+function(){
+
+
+let wilayaId = this.value;
+
+
+
+communeSelect.innerHTML = 
+`
+<option>
+جاري التحميل...
+</option>
+`;
+
+
+
+fetch(
+`/orders/get-communes/?wilaya=${wilayaId}`
+)
+
+.then(response => response.json())
+
+.then(data => {
+
+
+communeSelect.innerHTML =
+`
+<option value="">
+اختر البلدية
+</option>
+`;
+
+
+
+data.forEach(function(commune){
+
+
+let option = document.createElement("option");
+
+
+option.value = commune.id;
+
+option.textContent = commune.name;
+
+
+communeSelect.appendChild(option);
+
+
+});
+
+
+});
+
+
+});
+
+
+</script>
+
+
+
+{% endblock %}

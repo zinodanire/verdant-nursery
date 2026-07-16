@@ -1,0 +1,781 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+منتجات المشتلة | مشتل الأطلس
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="relative overflow-hidden">
+
+    <img
+        src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=2000&q=80"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-28 text-white">
+
+        <nav class="text-green-200 mb-8 text-sm">
+
+            <a href="{% url 'home' %}">
+                الرئيسية
+            </a>
+
+            /
+
+            <span>
+                المنتجات
+            </span>
+
+        </nav>
+
+        <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+
+            اكتشف مجموعتنا
+            <br>
+
+            من الأشجار والنباتات
+
+        </h1>
+
+        <p class="mt-6 text-xl max-w-3xl text-gray-200">
+
+            نوفر أشجار الزينة والأشجار المثمرة
+            والنباتات المناسبة للمزارع والحدائق
+            مع ضمان الجودة وخدمة المتابعة.
+
+        </p>
+
+        <div class="flex flex-wrap gap-5 mt-10">
+
+            <div class="bg-white/10 backdrop-blur rounded-2xl px-8 py-5">
+
+                <div class="text-4xl font-bold">
+
+                    {{ products|length }}
+
+                </div>
+
+                <div class="text-green-200">
+
+                    منتج
+
+                </div>
+
+            </div>
+
+            <div class="bg-white/10 backdrop-blur rounded-2xl px-8 py-5">
+
+                <div class="text-4xl font-bold">
+
+                    {{ categories|length }}
+
+                </div>
+
+                <div class="text-green-200">
+
+                    فئة
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<section class="py-16 bg-[#f8faf8]">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid lg:grid-cols-4 gap-8">
+    <!-- ================= SIDEBAR ================= -->
+
+<aside class="lg:col-span-1">
+
+<div class="bg-white rounded-3xl shadow-lg p-6 sticky top-28">
+
+<h2 class="text-2xl font-bold text-[#0f5132] mb-8">
+
+🔎 تصفية المنتجات
+
+</h2>
+
+
+<form method="GET" class="space-y-6">
+
+<!-- Search -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+بحث
+
+</label>
+
+<input
+type="text"
+name="q"
+value="{{ request.GET.q }}"
+placeholder="ابحث عن شجرة..."
+class="w-full rounded-xl border p-3">
+
+</div>
+
+
+
+<!-- Category -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+الفئة
+
+</label>
+
+<select
+name="category"
+class="w-full rounded-xl border p-3">
+
+<option value="">
+
+كل الفئات
+
+</option>
+
+{% for category in categories %}
+
+<option
+value="{{ category.id }}"
+{% if request.GET.category == category.id|stringformat:"s" %}
+selected
+{% endif %}>
+
+{{ category.name_ar }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+
+<!-- Climate -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+المناخ
+
+</label>
+
+<input
+type="text"
+name="climate"
+value="{{ request.GET.climate }}"
+placeholder="مثال: متوسطي"
+class="w-full rounded-xl border p-3">
+
+</div>
+
+
+
+<!-- Soil -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+نوع التربة
+
+</label>
+
+<input
+type="text"
+name="soil"
+value="{{ request.GET.soil }}"
+placeholder="رملية..."
+class="w-full rounded-xl border p-3">
+
+</div>
+
+
+
+<!-- Light -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+الإضاءة
+
+</label>
+
+<select
+name="light"
+class="w-full rounded-xl border p-3">
+
+<option value="">
+
+الكل
+
+</option>
+
+<option value="full_sun">
+
+شمس كاملة
+
+</option>
+
+<option value="partial_shade">
+
+نصف ظل
+
+</option>
+
+<option value="shade">
+
+ظل
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<!-- Water -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+الري
+
+</label>
+
+<select
+name="watering"
+class="w-full rounded-xl border p-3">
+
+<option value="">
+
+الكل
+
+</option>
+
+<option value="low">
+
+قليل
+
+</option>
+
+<option value="medium">
+
+متوسط
+
+</option>
+
+<option value="high">
+
+كثير
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<!-- Region -->
+
+<div>
+
+<label class="font-semibold mb-2 block">
+
+المنطقة
+
+</label>
+
+<input
+type="text"
+name="region"
+value="{{ request.GET.region }}"
+placeholder="مثال: الشمال"
+class="w-full rounded-xl border p-3">
+
+</div>
+
+
+
+<button
+class="w-full bg-green-700 hover:bg-green-800 text-white py-4 rounded-xl font-bold transition">
+
+تطبيق الفلاتر
+
+</button>
+
+
+
+<a
+href="{% url 'products' %}"
+class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
+
+إعادة التعيين
+
+</a>
+
+</form>
+
+</div>
+
+</aside>
+
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<div class="lg:col-span-3">
+    <!-- ================= TOP BAR ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-6 mb-8">
+
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+
+        <div>
+
+            <h2 class="text-3xl font-bold text-[#0f5132]">
+
+                جميع المنتجات
+
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+
+                تم العثور على
+
+                <span class="font-bold text-green-700">
+
+                    {{ products|length }}
+
+                </span>
+
+                منتج
+
+            </p>
+
+        </div>
+
+        <form method="GET" class="flex gap-4">
+
+            {% if request.GET.q %}
+                <input type="hidden" name="q" value="{{ request.GET.q }}">
+            {% endif %}
+
+            {% if request.GET.category %}
+                <input type="hidden" name="category" value="{{ request.GET.category }}">
+            {% endif %}
+
+            <select
+                name="sort"
+                onchange="this.form.submit()"
+                class="rounded-xl border p-3">
+
+                <option value="">
+                    ترتيب المنتجات
+                </option>
+
+                <option value="new"
+                    {% if request.GET.sort == "new" %}selected{% endif %}>
+                    الأحدث
+                </option>
+
+                <option value="price_low"
+                    {% if request.GET.sort == "price_low" %}selected{% endif %}>
+                    السعر من الأقل
+                </option>
+
+                <option value="price_high"
+                    {% if request.GET.sort == "price_high" %}selected{% endif %}>
+                    السعر من الأعلى
+                </option>
+
+                <option value="name"
+                    {% if request.GET.sort == "name" %}selected{% endif %}>
+                    الاسم
+                </option>
+
+            </select>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= PRODUCTS GRID ================= -->
+
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+
+{% for product in products %}
+<div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+
+    <!-- الصورة -->
+    <div class="relative overflow-hidden">
+
+        {% if product.image %}
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name_ar }}"
+                class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+        {% else %}
+            <img
+                src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
+                class="w-full h-72 object-cover">
+        {% endif %}
+
+        <!-- Badges -->
+
+        <div class="absolute top-4 left-4 flex flex-col gap-2">
+
+            {% if product.is_new %}
+            <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
+                جديد
+            </span>
+            {% endif %}
+
+            {% if product.is_featured %}
+            <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">
+                مميز
+            </span>
+            {% endif %}
+
+            {% if product.best_seller %}
+            <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
+                الأكثر مبيعًا
+            </span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- المحتوى -->
+
+    <div class="p-6">
+
+        <div class="flex justify-between items-start">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-[#0f5132]">
+
+                    {{ product.name_ar }}
+
+                </h3>
+
+                <p class="text-gray-500 mt-1">
+
+                    {{ product.category.name_ar }}
+
+                </p>
+
+            </div>
+
+            <div class="text-right">
+
+                <div class="text-3xl font-bold text-green-700">
+
+                    {{ product.price }}
+
+                </div>
+
+                <div class="text-sm text-gray-500">
+
+                    دج
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="mt-5 text-gray-600 leading-7">
+
+            {{ product.description_ar|truncatewords:18 }}
+
+        </p>
+
+        <!-- معلومات -->
+
+        <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
+
+            <div class="bg-green-50 rounded-xl p-3">
+
+                <div class="text-gray-500">
+                    العمر
+                </div>
+
+                <div class="font-bold">
+
+                    {{ product.age|default:"—" }}
+
+                </div>
+
+            </div>
+
+            <div class="bg-green-50 rounded-xl p-3">
+
+                <div class="text-gray-500">
+                    الارتفاع
+                </div>
+
+                <div class="font-bold">
+
+                    {{ product.height|default:"—" }}
+
+                </div>
+
+            </div>
+
+            <div class="bg-green-50 rounded-xl p-3">
+
+                <div class="text-gray-500">
+                    المناخ
+                </div>
+
+                <div class="font-bold">
+
+                    {{ product.climate|default:"—" }}
+
+                </div>
+
+            </div>
+
+            <div class="bg-green-50 rounded-xl p-3">
+
+                <div class="text-gray-500">
+                    الحد الأدنى
+                </div>
+
+                <div class="font-bold">
+
+                    {{ product.minimum_order_quantity }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- المخزون -->
+
+        <div class="mt-6 flex justify-between items-center">
+
+            {% if product.stock > 0 %}
+
+                <span class="text-green-700 font-semibold">
+
+                    ✔ متوفر ({{ product.stock }})
+
+                </span>
+
+            {% else %}
+
+                <span class="text-red-600 font-semibold">
+
+                    ✖ غير متوفر
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- الأزرار -->
+
+        <div class="grid grid-cols-3 gap-3 mt-7">
+
+            <a
+                href="{% url 'product_detail' product.id %}"
+                class="text-center py-3 rounded-xl bg-[#0f5132] text-white hover:bg-green-700 transition">
+
+                التفاصيل
+
+            </a>
+
+            <a
+                href="https://wa.me/21377922409?text=أريد الاستفسار عن {{ product.name_ar }}"
+                target="_blank"
+                class="text-center py-3 rounded-xl bg-green-500 text-white hover:bg-green-600 transition">
+
+                واتساب
+
+            </a>
+
+            <a
+                href="/cart/add/{{ product.id }}/"
+                class="text-center py-3 rounded-xl border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition">
+
+                🛒
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% empty %}
+
+<div class="col-span-full">
+
+    <div class="bg-white rounded-3xl shadow-lg p-16 text-center">
+
+        <div class="text-7xl mb-6">
+            🌱
+        </div>
+
+        <h2 class="text-3xl font-bold text-gray-700">
+
+            لا توجد منتجات مطابقة
+
+        </h2>
+
+        <p class="text-gray-500 mt-4">
+
+            جرّب تغيير الفلاتر أو البحث بكلمات أخرى.
+
+        </p>
+
+        <a href="{% url 'products' %}"
+           class="inline-block mt-8 bg-green-700 text-white px-8 py-3 rounded-xl hover:bg-green-800 transition">
+
+            عرض جميع المنتجات
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div> <!-- End Products Grid -->
+
+</div> <!-- End Right Side -->
+
+</div> <!-- End Main Grid -->
+
+</div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+
+            <h2 class="text-5xl font-bold text-[#0f5132]">
+
+                لماذا تختار مشتل الأطلس؟
+
+            </h2>
+
+            <p class="text-gray-600 mt-4">
+
+                جودة، خبرة، ومرافقة حقيقية لنجاح مشروعك الزراعي.
+
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
+
+                <div class="text-5xl mb-4">🌳</div>
+
+                <h3 class="font-bold text-xl mb-3">
+                    شتلات عالية الجودة
+                </h3>
+
+                <p class="text-gray-600">
+                    يتم اختيار أفضل الشتلات لضمان نمو قوي وإنتاج ممتاز.
+                </p>
+
+            </div>
+
+            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
+
+                <div class="text-5xl mb-4">🚚</div>
+
+                <h3 class="font-bold text-xl mb-3">
+                    توصيل آمن
+                </h3>
+
+                <p class="text-gray-600">
+                    نقل الشتلات بعناية للحفاظ على جودتها حتى وصولها.
+                </p>
+
+            </div>
+
+            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
+
+                <div class="text-5xl mb-4">👨‍🌾</div>
+
+                <h3 class="font-bold text-xl mb-3">
+                    استشارات مجانية
+                </h3>
+
+                <p class="text-gray-600">
+                    متابعة وإرشادات زراعية بعد الشراء لمدة عام.
+                </p>
+
+            </div>
+
+            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
+
+                <div class="text-5xl mb-4">⭐</div>
+
+                <h3 class="font-bold text-xl mb-3">
+                    خبرة واحترافية
+                </h3>
+
+                <p class="text-gray-600">
+                    سنوات من الخبرة في إنتاج وتسويق مختلف أنواع الأشجار.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

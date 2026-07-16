@@ -1,0 +1,27 @@
+#
+msgid ""
+msgstr ""
+
+msgid "مشتل الأطلس"
+msgstr "Pépinière Atlas"
+
+msgid "البليدي"
+msgstr "Blida"
+
+msgid "الرئيسية"
+msgstr "Accueil"
+
+msgid "المنتجات"
+msgstr "Produits"
+
+msgid "خدماتنا"
+msgstr "Nos services"
+
+msgid "من نحن"
+msgstr "À propos"
+
+msgid "اتصل بنا"
+msgstr "Contact"
+
+msgid "واتساب"
+msgstr "WhatsApp"

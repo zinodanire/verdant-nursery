@@ -1,0 +1,301 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">
+الإعدادات
+</h1>
+
+
+
+<div class="bg-white rounded-xl shadow p-8">
+
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+
+
+<h2 class="text-xl font-bold mb-5">
+معلومات المشتل
+</h2>
+
+
+
+<div class="grid md:grid-cols-2 gap-6">
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+اسم المشتل بالعربية
+</label>
+
+{{ form.site_name_ar }}
+
+</div>
+
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+اسم المشتل بالفرنسية
+</label>
+
+{{ form.site_name_fr }}
+
+</div>
+
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+رقم الهاتف
+</label>
+
+{{ form.phone }}
+
+</div>
+
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+واتساب
+</label>
+
+{{ form.whatsapp }}
+
+</div>
+
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+الإيميل
+</label>
+
+{{ form.email }}
+
+</div>
+
+
+
+
+<div>
+
+<label class="block mb-2 font-bold">
+العنوان
+</label>
+
+{{ form.address }}
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<hr class="my-8">
+
+
+
+<h2 class="text-xl font-bold mb-5">
+الصور
+</h2>
+
+
+
+<div class="grid md:grid-cols-3 gap-6">
+
+
+<div>
+
+<label>
+الشعار
+</label>
+
+{{ form.logo }}
+
+</div>
+
+
+
+<div>
+
+<label>
+الأيقونة
+</label>
+
+{{ form.favicon }}
+
+</div>
+
+
+
+<div>
+
+<label>
+صورة الواجهة
+</label>
+
+{{ form.hero_image }}
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<hr class="my-8">
+
+
+
+<h2 class="text-xl font-bold mb-5">
+الشحن والطلبات
+</h2>
+
+
+
+
+<div class="grid md:grid-cols-3 gap-6">
+
+
+<div>
+
+<label>
+سعر التوصيل
+</label>
+
+{{ form.shipping_price }}
+
+</div>
+
+
+
+<div>
+
+<label>
+الشحن المجاني ابتداء من
+</label>
+
+{{ form.free_shipping_from }}
+
+</div>
+
+
+
+<div>
+
+<label>
+أقل قيمة للطلب
+</label>
+
+{{ form.minimum_order_price }}
+
+</div>
+
+
+</div>
+
+
+
+
+
+<hr class="my-8">
+
+
+
+<h2 class="text-xl font-bold mb-5">
+خيارات الموقع
+</h2>
+
+
+
+<div class="space-y-4">
+
+
+<label>
+{{ form.orders_enabled }}
+تفعيل الطلبات
+</label>
+
+
+
+<br>
+
+
+<label>
+{{ form.show_prices }}
+إظهار الأسعار
+</label>
+
+
+
+<br>
+
+
+<label>
+{{ form.show_stock }}
+إظهار المخزون
+</label>
+
+
+
+<br>
+
+
+<label>
+{{ form.maintenance_mode }}
+وضع الصيانة
+</label>
+
+
+
+</div>
+
+
+
+
+
+
+<button
+
+type="submit"
+
+class="mt-8 bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-lg font-bold">
+
+حفظ الإعدادات
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+{% endblock %}

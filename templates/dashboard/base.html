@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Trees Shop Dashboard
+    </title>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <link 
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+
+<body class="bg-gray-100">
+
+
+
+<div class="flex min-h-screen">
+
+
+
+<!-- Sidebar -->
+
+<aside class="w-72 bg-white shadow-lg p-6">
+
+
+
+    <div class="mb-10 text-center">
+
+
+        <h1 class="text-2xl font-bold text-green-700">
+            🌳 Trees Shop
+        </h1>
+
+
+        <p class="text-gray-500 mt-2">
+            لوحة التحكم
+        </p>
+
+
+    </div>
+
+
+
+
+    <nav class="space-y-3">
+
+
+
+        <a href="{% url 'dashboard_orders' %}"
+        class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+
+            <i class="fa-solid fa-cart-shopping text-green-700"></i>
+
+            <span>
+                الطلبات
+            </span>
+
+        </a>
+        <a href="{% url 'dashboard_categories' %}"
+class="block px-4 py-3 rounded-xl hover:bg-green-100">
+
+🌱 الفئات
+
+</a>
+
+
+
+
+
+        <a href="{% url 'dashboard_products' %}"
+        class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+
+            <i class="fa-solid fa-tree text-green-700"></i>
+
+            <span>
+                المنتجات
+            </span>
+
+        </a>
+
+
+
+
+
+        <a href="{% url 'dashboard_statistics' %}"
+        class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+
+            <i class="fa-solid fa-chart-line text-green-700"></i>
+
+            <span>
+                الإحصائيات
+            </span>
+
+        </a>
+
+
+
+
+
+        <a href="{% url 'dashboard_settings' %}"
+        class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+
+            <i class="fa-solid fa-gear text-green-700"></i>
+
+            <span>
+                الإعدادات
+            </span>
+
+        </a>
+
+
+
+    </nav>
+
+
+
+</aside>
+
+
+
+
+
+
+<!-- Main Content -->
+
+
+<main class="flex-1 p-8">
+
+
+
+    <div class="bg-white rounded-xl shadow p-5 mb-8 flex justify-between items-center">
+
+
+        <h2 class="text-xl font-bold">
+            مرحبا {{ request.user.username }}
+        </h2>
+
+
+
+        <a href="{% url 'logout' %}"
+        class="bg-red-600 text-white px-5 py-2 rounded-lg">
+
+            تسجيل الخروج
+
+        </a>
+
+
+
+    </div>
+
+
+
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+
+
+</main>
+
+
+
+</div>
+
+
+
+
+</body>
+
+</html>

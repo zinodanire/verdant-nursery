@@ -1,0 +1,231 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block content %}
+
+
+
+<h1 class="text-3xl font-bold mb-8">
+    لوحة التحكم
+</h1>
+
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+
+
+    <div class="bg-white rounded-xl shadow p-6">
+
+        <div class="flex justify-between items-center">
+
+            <div>
+
+                <p class="text-gray-500">
+                    عدد المنتجات
+                </p>
+
+
+                <h2 class="text-3xl font-bold text-green-700">
+                    {{ products_count }}
+                </h2>
+
+            </div>
+
+
+            <i class="fa-solid fa-tree text-4xl text-green-700"></i>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <div class="bg-white rounded-xl shadow p-6">
+
+        <div class="flex justify-between items-center">
+
+            <div>
+
+                <p class="text-gray-500">
+                    عدد الطلبات
+                </p>
+
+
+                <h2 class="text-3xl font-bold text-blue-700">
+                    {{ orders_count }}
+                </h2>
+
+            </div>
+
+
+            <i class="fa-solid fa-cart-shopping text-4xl text-blue-700"></i>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+    <div class="bg-white rounded-xl shadow p-6">
+
+
+        <div class="flex justify-between items-center">
+
+
+            <div>
+
+                <p class="text-gray-500">
+                    إجمالي المبيعات
+                </p>
+
+
+                <h2 class="text-3xl font-bold text-yellow-600">
+                    {{ total_sales }} DA
+                </h2>
+
+
+            </div>
+
+
+            <i class="fa-solid fa-money-bill text-4xl text-yellow-600"></i>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="bg-white rounded-xl shadow mt-10 p-6">
+
+
+<h2 class="text-xl font-bold mb-5">
+
+آخر الطلبات
+
+</h2>
+
+
+
+
+<table class="w-full text-right">
+
+
+<tr class="border-b">
+
+
+<th class="p-3">
+الزبون
+</th>
+
+
+<th class="p-3">
+الهاتف
+</th>
+
+
+<th class="p-3">
+المبلغ
+</th>
+
+
+<th class="p-3">
+الحالة
+</th>
+
+
+</tr>
+
+
+
+
+
+{% for order in latest_orders %}
+
+
+<tr class="border-b">
+
+
+<td class="p-3">
+
+{{ order.customer_name }}
+
+</td>
+
+
+
+<td class="p-3">
+
+{{ order.phone }}
+
+</td>
+
+
+
+<td class="p-3">
+
+{{ order.total_price }} DA
+
+</td>
+
+
+
+<td class="p-3">
+
+{{ order.get_status_display }}
+
+</td>
+
+
+</tr>
+
+
+
+{% empty %}
+
+
+<tr>
+
+<td colspan="4" class="p-5 text-center">
+
+لا توجد طلبات
+
+</td>
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+{% endblock %}

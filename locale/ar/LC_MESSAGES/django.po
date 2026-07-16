@@ -1,0 +1,27 @@
+#
+msgid ""
+msgstr ""
+
+msgid "مشتل الأطلس"
+msgstr "مشتل الأطلس"
+
+msgid "البليدي"
+msgstr "البليدي"
+
+msgid "الرئيسية"
+msgstr "الرئيسية"
+
+msgid "المنتجات"
+msgstr "المنتجات"
+
+msgid "خدماتنا"
+msgstr "خدماتنا"
+
+msgid "من نحن"
+msgstr "من نحن"
+
+msgid "اتصل بنا"
+msgstr "اتصل بنا"
+
+msgid "واتساب"
+msgstr "واتساب"

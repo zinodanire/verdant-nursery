@@ -1,0 +1,89 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}
+إضافة فئة
+{% endblock %}
+
+{% block content %}
+
+<section class="p-8" dir="rtl">
+
+<div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl p-8">
+
+<h1 class="text-3xl font-bold text-green-800 mb-8">
+🌱 إضافة فئة جديدة
+</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<!-- اسم عربي -->
+
+<div class="mb-6">
+
+<label class="font-bold">
+اسم الفئة بالعربية
+</label>
+
+<input
+type="text"
+name="name_ar"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="مثال: أشجار الزيتون">
+
+</div>
+
+<!-- اسم فرنسي -->
+
+<div class="mb-6">
+
+<label class="font-bold">
+اسم الفئة بالفرنسية
+</label>
+
+<input
+type="text"
+name="name_fr"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3"
+placeholder="Ex: Oliviers">
+
+</div>
+
+<!-- صورة الفئة -->
+
+<div class="mb-6">
+
+<label class="font-bold">
+صورة الفئة
+</label>
+
+<input
+type="file"
+name="image"
+accept="image/*"
+required
+class="w-full mt-2 border rounded-xl px-4 py-3">
+
+<p class="text-gray-500 text-sm mt-2">
+اختر صورة تمثل هذه الفئة.
+</p>
+
+</div>
+
+<button
+class="bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-xl font-bold transition">
+
+حفظ الفئة
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+{% endblock %}

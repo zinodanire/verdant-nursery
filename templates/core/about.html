@@ -1,0 +1,863 @@
+{% extends "base.html" %}
+
+{% block title %}
+من نحن | Verdant Legacy
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="relative h-[92vh] overflow-hidden">
+
+    <!-- Background Image -->
+
+    <img
+        src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=2200&auto=format&fit=crop"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <!-- Dark Overlay -->
+
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0b2418]/95 via-[#12372a]/75 to-[#12372a]/30"></div>
+
+    <!-- Decorative Blur -->
+
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-green-500/10 blur-3xl rounded-full"></div>
+
+    <!-- Content -->
+
+    <div class="relative max-w-7xl mx-auto h-full px-6 flex items-center">
+
+        <div class="max-w-3xl text-white" dir="rtl">
+
+            <span class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full">
+
+                🌿 تعرف على مشتلة الأطلس
+
+            </span>
+
+            <h1 class="mt-8 text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+
+                نزرع الطبيعة...
+                <br>
+
+                ونبني مساحات
+                <span class="text-green-300">تنبض بالحياة</span>
+
+            </h1>
+
+            <p class="mt-8 text-lg md:text-xl text-gray-200 leading-9 max-w-2xl">
+
+                منذ سنوات ونحن نعمل على توفير أفضل أنواع الأشجار والنباتات
+                وخدمات التشجير وتنسيق الحدائق، لنساعد الأفراد والمؤسسات
+                على إنشاء مساحات خضراء تجمع بين الجمال والاستدامة والجودة.
+
+            </p>
+
+            <div class="flex flex-wrap gap-5 mt-10">
+
+                <a href="{% url 'products' %}"
+                   class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl font-bold transition duration-300 shadow-lg">
+
+                    استكشف منتجاتنا
+
+                </a>
+
+                <a href="{% url 'contact' %}"
+                   class="border border-white hover:bg-white hover:text-[#12372a] px-8 py-4 rounded-xl font-bold transition duration-300">
+
+                    تواصل معنا
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-8 h-8 text-white"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"/>
+
+        </svg>
+
+    </div>
+
+</section>
+
+<!-- ================= OUR STORY ================= -->
+
+<section class="py-28 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+            <!-- Image -->
+
+            <div class="relative">
+
+                <img
+                    src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1400&auto=format&fit=crop"
+                    class="rounded-[35px] shadow-2xl w-full h-[700px] object-cover">
+
+                <!-- Floating Card -->
+
+                <div class="absolute -bottom-10 -left-8 bg-white rounded-3xl shadow-2xl p-8 w-72">
+
+                    <div class="text-5xl mb-3">
+                        🌳
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a]">
+
+                        سنوات من الخبرة
+
+                    </h3>
+
+                    <p class="text-gray-600 mt-3 leading-7">
+
+                        خبرة واسعة في توفير الأشجار، النباتات، وخدمات التشجير
+                        للمنازل، المؤسسات، والبلديات.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Text -->
+
+            <div dir="rtl">
+
+                <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
+
+                    🌿 قصتنا
+
+                </span>
+
+                <h2 class="mt-8 text-5xl font-bold text-[#12372a] leading-tight">
+
+                    شغفنا بالطبيعة...
+                    <br>
+
+                    هو سر نجاحنا
+
+                </h2>
+
+                <p class="mt-8 text-lg text-gray-600 leading-9">
+
+                    في مشتلة الأطلس نؤمن بأن الأشجار ليست مجرد نباتات،
+                    بل هي استثمار في المستقبل وجمال يدوم لسنوات.
+                    لذلك نحرص على اختيار أفضل الأنواع وتقديمها بأعلى جودة
+                    مع خدمات متكاملة تلبي احتياجات الأفراد والشركات.
+
+                </p>
+
+                <p class="mt-6 text-lg text-gray-600 leading-9">
+
+                    هدفنا هو أن نكون الشريك الأول لكل من يبحث عن الجودة،
+                    الخبرة، والاحترافية في عالم الأشجار والنباتات،
+                    مع تقديم حلول زراعية مستدامة تناسب مختلف المشاريع.
+
+                </p>
+
+                <!-- Features -->
+
+                <div class="grid sm:grid-cols-2 gap-6 mt-10">
+
+                    <div class="flex gap-4">
+
+                        <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">
+
+                            🌳
+
+                        </div>
+
+                        <div>
+
+                            <h4 class="font-bold text-[#12372a]">
+
+                                أفضل الأشجار
+
+                            </h4>
+
+                            <p class="text-gray-600 text-sm mt-1">
+
+                                مختارة بعناية وجودة عالية.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex gap-4">
+
+                        <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">
+
+                            🚚
+
+                        </div>
+
+                        <div>
+
+                            <h4 class="font-bold text-[#12372a]">
+
+                                توصيل آمن
+
+                            </h4>
+
+                            <p class="text-gray-600 text-sm mt-1">
+
+                                لجميع أنحاء الجزائر.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex gap-4">
+
+                        <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">
+
+                            👨‍🌾
+
+                        </div>
+
+                        <div>
+
+                            <h4 class="font-bold text-[#12372a]">
+
+                                خبراء زراعيون
+
+                            </h4>
+
+                            <p class="text-gray-600 text-sm mt-1">
+
+                                استشارات وحلول احترافية.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex gap-4">
+
+                        <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">
+
+                            ⭐
+
+                        </div>
+
+                        <div>
+
+                            <h4 class="font-bold text-[#12372a]">
+
+                                رضا العملاء
+
+                            </h4>
+
+                            <p class="text-gray-600 text-sm mt-1">
+
+                                الجودة هي أولويتنا دائماً.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="py-24 bg-[#12372a]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+
+            <div class="bg-white/10 backdrop-blur rounded-3xl p-10">
+
+                <div class="text-5xl mb-4">🌳</div>
+
+                <h3 class="text-5xl font-bold text-white">
+                    +5000
+                </h3>
+
+                <p class="mt-4 text-green-100 text-lg">
+                    شجرة تم بيعها
+                </p>
+
+            </div>
+
+            <div class="bg-white/10 backdrop-blur rounded-3xl p-10">
+
+                <div class="text-5xl mb-4">😊</div>
+
+                <h3 class="text-5xl font-bold text-white">
+                    +1500
+                </h3>
+
+                <p class="mt-4 text-green-100 text-lg">
+                    عميل سعيد
+                </p>
+
+            </div>
+
+            <div class="bg-white/10 backdrop-blur rounded-3xl p-10">
+
+                <div class="text-5xl mb-4">🚚</div>
+
+                <h3 class="text-5xl font-bold text-white">
+                    58
+                </h3>
+
+                <p class="mt-4 text-green-100 text-lg">
+                    ولاية يتم التوصيل إليها
+                </p>
+
+            </div>
+
+            <div class="bg-white/10 backdrop-blur rounded-3xl p-10">
+
+                <div class="text-5xl mb-4">⭐</div>
+
+                <h3 class="text-5xl font-bold text-white">
+                    +10
+                </h3>
+
+                <p class="mt-4 text-green-100 text-lg">
+                    سنوات من الخبرة
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-28 bg-[#f8f8f5]">
+
+    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+
+        <div class="text-center mb-20">
+
+            <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
+                🌿 لماذا نحن؟
+            </span>
+
+            <h2 class="text-5xl font-bold text-[#12372a] mt-6">
+                لماذا يختارنا عملاؤنا؟
+            </h2>
+
+            <p class="mt-6 text-gray-600 max-w-3xl mx-auto leading-9 text-lg">
+                نلتزم بتقديم أعلى معايير الجودة والاحترافية لنكون الشريك الموثوق
+                في جميع المشاريع الزراعية، الصغيرة منها والكبيرة.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">🌳</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        جودة استثنائية
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        جميع الأشجار والنباتات يتم اختيارها بعناية لضمان أعلى جودة.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">👨‍🌾</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        خبرة متخصصة
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        فريق يمتلك خبرة في المشاتل، التشجير، والعناية بالنباتات.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">🚚</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        توصيل احترافي
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        نقل الأشجار والنباتات بعناية للحفاظ على جودتها حتى تصل إليك.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">🌱</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        تنوع كبير
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        تشكيلة واسعة من الأشجار المثمرة، الزينة، والنباتات المختلفة.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">💬</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        استشارات مجانية
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        نساعدك في اختيار الأنواع المناسبة حسب مشروعك وميزانيتك.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card -->
+
+            <div class="group bg-white rounded-[30px] overflow-hidden shadow hover:shadow-2xl transition duration-500">
+
+                <img
+                    src="https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=900&auto=format&fit=crop"
+                    class="h-56 w-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="p-8">
+
+                    <div class="text-4xl">⭐</div>
+
+                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
+                        رضا العملاء
+                    </h3>
+
+                    <p class="text-gray-600 mt-4 leading-8">
+                        هدفنا تقديم تجربة شراء احترافية وخدمة تستحق ثقة عملائنا.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= GALLERY ================= -->
+
+<section class="py-28 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+
+        <div class="text-center mb-20">
+
+            <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
+                📸 معرض الصور
+            </span>
+
+            <h2 class="text-5xl font-bold text-[#12372a] mt-6">
+                لمحات من أعمالنا
+            </h2>
+
+            <p class="mt-6 text-gray-600 max-w-3xl mx-auto leading-9 text-lg">
+                مجموعة من الصور التي تعكس جودة منتجاتنا، تنسيق الحدائق،
+                ومشاريع التشجير التي نفذناها.
+            </p>
+
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+            <div class="overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1460533893735-45cea2212645?q=80&w=900&auto=format&fit=crop"
+                     class="w-full h-80 object-cover hover:scale-110 transition duration-700">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= OUR PRINCIPLES ================= -->
+
+<section class="py-28 bg-[#f8f8f5]">
+
+    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+
+        <div class="text-center mb-16">
+
+            <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
+                🌿 مبادئنا
+            </span>
+
+            <h2 class="text-5xl font-bold text-[#12372a] mt-6">
+                المبادئ التي نؤمن بها
+            </h2>
+
+            <p class="mt-6 text-gray-600 max-w-3xl mx-auto leading-9 text-lg">
+                جميع أعمالنا تقوم على مبادئ واضحة تضمن تقديم أفضل تجربة لعملائنا
+                والحفاظ على أعلى معايير الجودة والاحترافية.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+            <!-- بطاقة 1 -->
+
+            <div class="bg-white rounded-[35px] p-8 text-center shadow hover:shadow-2xl transition duration-500">
+
+                <div class="text-5xl mb-6">⭐</div>
+
+                <h3 class="text-2xl font-bold text-[#12372a] mb-4">
+                    الجودة
+                </h3>
+
+                <p class="text-gray-600 leading-8">
+                    نختار أفضل الأشجار والنباتات بعناية لضمان أعلى مستويات الجودة.
+                </p>
+
+            </div>
+
+            <!-- بطاقة 2 -->
+
+            <div class="bg-white rounded-[35px] p-8 text-center shadow hover:shadow-2xl transition duration-500">
+
+                <div class="text-5xl mb-6">🤝</div>
+
+                <h3 class="text-2xl font-bold text-[#12372a] mb-4">
+                    المصداقية
+                </h3>
+
+                <p class="text-gray-600 leading-8">
+                    نبني علاقتنا مع العملاء على الثقة والشفافية في جميع تعاملاتنا.
+                </p>
+
+            </div>
+
+            <!-- بطاقة 3 -->
+
+            <div class="bg-white rounded-[35px] p-8 text-center shadow hover:shadow-2xl transition duration-500">
+
+                <div class="text-5xl mb-6">🌱</div>
+
+                <h3 class="text-2xl font-bold text-[#12372a] mb-4">
+                    الاستدامة
+                </h3>
+
+                <p class="text-gray-600 leading-8">
+                    نحرص على اعتماد ممارسات زراعية تحافظ على البيئة وتدعم التنمية المستدامة.
+                </p>
+
+            </div>
+
+            <!-- بطاقة 4 -->
+
+            <div class="bg-white rounded-[35px] p-8 text-center shadow hover:shadow-2xl transition duration-500">
+
+                <div class="text-5xl mb-6">💚</div>
+
+                <h3 class="text-2xl font-bold text-[#12372a] mb-4">
+                    رضا العملاء
+                </h3>
+
+                <p class="text-gray-600 leading-8">
+                    نسعى لتقديم تجربة مميزة وخدمة احترافية تحقق تطلعات عملائنا.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= VISION MISSION GOALS ================= -->
+
+<section class="py-28 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+
+        <div class="text-center mb-16">
+
+            <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
+                🌿 هويتنا
+            </span>
+
+            <h2 class="text-5xl font-bold text-[#12372a] mt-6">
+                رؤيتنا ورسالتنا وأهدافنا
+            </h2>
+
+            <p class="mt-6 text-gray-600 max-w-3xl mx-auto leading-9 text-lg">
+                نعمل وفق رؤية واضحة ورسالة محددة لتحقيق أهدافنا في تطوير
+                القطاع الزراعي وتقديم أفضل الحلول لعملائنا.
+            </p>
+
+        </div>
+
+
+        <div class="grid lg:grid-cols-3 gap-8">
+
+
+            <!-- الرؤية -->
+
+            <div class="bg-[#f8f8f5] rounded-[35px] p-10 shadow hover:shadow-2xl transition duration-500">
+
+                <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center text-4xl mb-8">
+                    👁️
+                </div>
+
+                <h3 class="text-3xl font-bold text-[#12372a] mb-5">
+                    رؤيتنا
+                </h3>
+
+                <p class="text-gray-600 leading-9">
+                    أن نكون من المشاتل الرائدة في الجزائر، ونساهم في بناء
+                    مستقبل أكثر خضرة من خلال توفير منتجات وخدمات زراعية
+                    عالية الجودة.
+                </p>
+
+            </div>
+
+
+            <!-- الرسالة -->
+
+            <div class="bg-[#f8f8f5] rounded-[35px] p-10 shadow hover:shadow-2xl transition duration-500">
+
+                <div class="w-20 h-20 rounded-full bg-green-100 flex في items-center justify-center text-4xl mb-8">
+                    🎯
+                </div>
+
+                <h3 class="text-3xl font-bold text-[#12372a] mb-5">
+                    رسالتنا
+                </h3>
+
+                <p class="text-gray-600 leading-9">
+                    تقديم أشجار ونباتات ذات جودة عالية، مع توفير خدمات
+                    واستشارات زراعية احترافية تساعد الأفراد والشركات
+                    على تحقيق مشاريعهم الخضراء.
+                </p>
+
+            </div>
+
+
+            <!-- الأهداف -->
+
+            <div class="bg-[#f8f8f5] rounded-[35px] p-10 shadow hover:shadow-2xl transition duration-500">
+
+                <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center text-4xl mb-8">
+                    🚀
+                </div>
+
+                <h3 class="text-3xl font-bold text-[#12372a] mb-5">
+                    أهدافنا
+                </h3>
+
+                <ul class="space-y-4 text-gray-600 leading-8">
+
+                    <li>✔ توفير منتجات زراعية بأعلى جودة.</li>
+
+                    <li>✔ تطوير خدمات التشجير وتنسيق الحدائق.</li>
+
+                    <li>✔ بناء علاقات طويلة الأمد مع العملاء.</li>
+
+                    <li>✔ المساهمة في زيادة المساحات الخضراء.</li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= FINAL CTA ================= -->
+
+<section class="relative py-28 overflow-hidden">
+
+    <!-- Background -->
+
+    <img
+        src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=2000&auto=format&fit=crop"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <!-- Overlay -->
+
+    <div class="absolute inset-0 bg-[#12372a]/85"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 text-center text-white">
+
+        <span class="inline-block bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full">
+
+            🌿 ابدأ مشروعك الأخضر اليوم
+
+        </span>
+
+        <h2 class="mt-8 text-5xl md:text-6xl font-bold leading-tight">
+
+            مستعد لإنشاء مساحة
+            <br>
+
+            خضراء مميزة؟
+
+        </h2>
+
+        <p class="mt-8 text-xl text-gray-200 max-w-3xl mx-auto leading-9">
+
+            سواء كنت تبحث عن أشجار مثمرة، نباتات زينة، مشروع تشجير،
+            أو تنسيق حديقة، فإن فريق مشتلة الأطلس جاهز لمساعدتك
+            وتقديم أفضل الحلول التي تناسب احتياجاتك.
+
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-6 mt-12">
+
+            <a href="{% url 'products' %}"
+               class="bg-green-600 hover:bg-green-700 px-10 py-5 rounded-xl font-bold text-lg transition duration-300 shadow-xl">
+
+                🌳 تصفح المنتجات
+
+            </a>
+
+            <a href="{% url 'contact' %}"
+               class="border-2 border-white hover:bg-white hover:text-[#12372a] px-10 py-5 rounded-xl font-bold text-lg transition duration-300">
+
+                📞 تواصل معنا
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

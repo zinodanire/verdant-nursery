@@ -1,0 +1,470 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <!-- Header -->
+
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-4xl font-bold text-[#0f5132]">
+
+                🌱 {% if edit %}تعديل المنتج{% else %}إضافة منتج جديد{% endif %}
+
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+
+                قم بإدخال جميع بيانات الشجرة ليظهر المنتج بشكل احترافي داخل المتجر.
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'dashboard_products' %}"
+           class="bg-gray-100 hover:bg-gray-200 px-6 py-3 rounded-xl">
+
+            رجوع
+
+        </a>
+
+    </div>
+
+
+<form method="POST"
+      enctype="multipart/form-data"
+      class="space-y-8">
+
+{% csrf_token %}
+
+
+
+<!-- ================= BASIC ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8">
+
+<h2 class="text-2xl font-bold text-green-800 mb-8">
+
+📦 المعلومات الأساسية
+
+</h2>
+
+<div class="grid lg:grid-cols-2 gap-6">
+
+<div>
+
+<label class="font-semibold mb-2 block">
+الفئة
+</label>
+
+{{ form.category }}
+
+</div>
+
+<div>
+
+<label class="font-semibold mb-2 block">
+السعر
+</label>
+
+{{ form.price }}
+
+</div>
+
+<div>
+
+<label class="font-semibold mb-2 block">
+الاسم بالعربية
+</label>
+
+{{ form.name_ar }}
+
+</div>
+
+<div>
+
+<label class="font-semibold mb-2 block">
+الاسم بالفرنسية
+</label>
+
+{{ form.name_fr }}
+
+</div>
+
+<div class="lg:col-span-2">
+
+<label class="font-semibold mb-2 block">
+الوصف بالعربية
+</label>
+
+{{ form.description_ar }}
+
+</div>
+
+<div class="lg:col-span-2">
+
+<label class="font-semibold mb-2 block">
+الوصف بالفرنسية
+</label>
+
+{{ form.description_fr }}
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= IMAGE ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8">
+
+<h2 class="text-2xl font-bold text-green-800 mb-8">
+
+🖼 صورة المنتج
+
+</h2>
+
+<div class="grid lg:grid-cols-2 gap-10 items-center">
+
+<div>
+
+{{ form.image }}
+
+</div>
+
+<div>
+
+<img
+id="preview"
+src="https://via.placeholder.com/500x400?text=Preview"
+class="rounded-2xl shadow w-full h-80 object-cover">
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= TREE INFORMATION ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8">
+
+    <h2 class="text-2xl font-bold text-green-800 mb-8">
+
+        🌳 معلومات الشجرة
+
+    </h2>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                عمر الشجرة
+            </label>
+
+            {{ form.age }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الارتفاع
+            </label>
+
+            {{ form.height }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                المنشأ
+            </label>
+
+            {{ form.origin }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                نوع التربة
+            </label>
+
+            {{ form.soil_type }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                المناخ المناسب
+            </label>
+
+            {{ form.climate }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الإضاءة
+            </label>
+
+            {{ form.light }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الري
+            </label>
+
+            {{ form.watering }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                المنطقة المناسبة
+            </label>
+
+            {{ form.region }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                موسم الزراعة
+            </label>
+
+            {{ form.planting_season }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                سرعة النمو
+            </label>
+
+            {{ form.growth_rate }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الاستخدام
+            </label>
+
+            {{ form.usage }}
+
+        </div>
+
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                اللون
+            </label>
+
+            {{ form.color }}
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= PRODUCT FEATURES ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8">
+
+    <h2 class="text-2xl font-bold text-green-800 mb-8">
+
+        ⭐ خصائص المنتج
+
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.is_featured }}
+            <span>منتج مميز</span>
+        </label>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.is_new }}
+            <span>منتج جديد</span>
+        </label>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.best_seller }}
+            <span>الأكثر مبيعًا</span>
+        </label>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.evergreen }}
+            <span>دائم الخضرة</span>
+        </label>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.fruiting }}
+            <span>مثمر</span>
+        </label>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+            {{ form.fragrance }}
+            <span>عطري</span>
+        </label>
+
+    </div>
+
+</div>
+
+
+<!-- ================= STOCK ================= -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8">
+
+    <h2 class="text-2xl font-bold text-green-800 mb-8">
+
+        📦 معلومات المخزون
+
+    </h2>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الكمية المتوفرة
+            </label>
+
+            {{ form.stock }}
+
+        </div>
+
+        <div>
+
+            <label class="font-semibold block mb-2">
+                الحد الأدنى للطلب
+            </label>
+
+            {{ form.minimum_order_quantity }}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="flex justify-end gap-4 pb-10">
+
+    <a href="{% url 'dashboard_products' %}"
+       class="px-8 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 transition">
+
+        إلغاء
+
+    </a>
+
+    <button type="submit"
+            class="px-10 py-3 rounded-xl bg-green-700 text-white hover:bg-green-800 transition font-bold">
+
+        💾 حفظ المنتج
+
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+
+<script>
+
+const imageInput = document.querySelector('input[type=file]');
+
+const preview = document.getElementById('preview');
+
+if(imageInput){
+
+    imageInput.addEventListener('change',function(){
+
+        if(this.files.length){
+
+            preview.src = URL.createObjectURL(this.files[0]);
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+<style>
+
+input,
+textarea,
+select{
+
+width:100%;
+padding:14px;
+border:1px solid #d1d5db;
+border-radius:14px;
+transition:.25s;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+outline:none;
+border-color:#16a34a;
+box-shadow:0 0 0 4px rgba(22,163,74,.15);
+
+}
+
+input[type=checkbox]{
+
+width:20px;
+height:20px;
+
+}
+
+textarea{
+
+min-height:150px;
+
+}
+
+</style>
+
+{% endblock %}

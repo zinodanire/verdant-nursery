@@ -1,0 +1,81 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block content %}
+
+
+<h1 class="text-3xl font-bold mb-8">
+الإحصائيات
+</h1>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+
+
+
+<div class="bg-white p-6 rounded-xl shadow">
+
+<h2 class="text-gray-500">
+عدد الطلبات
+</h2>
+
+<p class="text-3xl font-bold text-green-700 mt-3">
+{{ total_orders }}
+</p>
+
+</div>
+
+
+
+
+<div class="bg-white p-6 rounded-xl shadow">
+
+<h2 class="text-gray-500">
+إجمالي المبيعات
+</h2>
+
+<p class="text-3xl font-bold text-green-700 mt-3">
+{{ total_sales }} DA
+</p>
+
+</div>
+
+
+
+
+
+<div class="bg-white p-6 rounded-xl shadow">
+
+<h2 class="text-gray-500">
+طلبات قيد المراجعة
+</h2>
+
+<p class="text-3xl font-bold text-yellow-600 mt-3">
+{{ pending_orders }}
+</p>
+
+</div>
+
+
+
+
+
+<div class="bg-white p-6 rounded-xl shadow">
+
+<h2 class="text-gray-500">
+طلبات مكتملة
+</h2>
+
+<p class="text-3xl font-bold text-blue-600 mt-3">
+{{ completed_orders }}
+</p>
+
+</div>
+
+
+
+</div>
+
+
+{% endblock %}

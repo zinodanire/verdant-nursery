@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<div class="max-w-xl mx-auto py-20 text-center">
+
+
+    <h1 class="text-3xl font-bold mb-6">
+        هل تريد حذف المنتج؟
+    </h1>
+
+
+    <p class="mb-8">
+        {{ product.name_ar }}
+    </p>
+
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <button
+            class="bg-red-600 text-white px-6 py-3 rounded-lg"
+        >
+            نعم، حذف
+        </button>
+
+
+        <a
+            href="{% url 'dashboard_products' %}"
+            class="bg-gray-500 text-white px-6 py-3 rounded-lg ml-3"
+        >
+            إلغاء
+        </a>
+
+
+    </form>
+
+
+</div>
+
+
+{% endblock %}

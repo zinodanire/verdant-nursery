@@ -1,0 +1,166 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto py-10 px-6">
+
+    <div class="flex justify-between items-center mb-8">
+
+        <h1 class="text-3xl font-bold">
+            تفاصيل الطلب #{{ order.id }}
+        </h1>
+
+
+        <a href="{% url 'print_order' order.id %}"
+           target="_blank"
+           class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg">
+
+            🖨️ طباعة الطلب
+
+        </a>
+
+    </div>
+
+
+
+    <div class="bg-white shadow rounded-xl p-6 mb-8">
+
+        <h2 class="text-xl font-bold mb-5">
+            معلومات الزبون
+        </h2>
+
+
+        <div class="grid md:grid-cols-2 gap-4">
+
+            <p>
+                <b>الاسم:</b>
+                {{ order.customer_name }}
+            </p>
+
+
+            <p>
+                <b>الهاتف:</b>
+                {{ order.phone }}
+            </p>
+
+
+            <p>
+                <b>الولاية:</b>
+                {{ order.wilaya }}
+            </p>
+
+
+            <p>
+                <b>البلدية:</b>
+                {{ order.commune }}
+            </p>
+
+
+            <p class="md:col-span-2">
+                <b>العنوان:</b>
+                {{ order.address }}
+            </p>
+
+
+            {% if order.notes %}
+
+            <p class="md:col-span-2">
+                <b>ملاحظات:</b>
+                {{ order.notes }}
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <div class="bg-white shadow rounded-xl p-6">
+
+        <h2 class="text-xl font-bold mb-5">
+            المنتجات
+        </h2>
+
+
+        <table class="w-full border">
+
+
+            <tr class="bg-gray-100">
+
+                <th class="p-3 border">
+                    المنتج
+                </th>
+
+
+                <th class="p-3 border">
+                    الكمية
+                </th>
+
+
+                <th class="p-3 border">
+                    السعر
+                </th>
+
+
+                <th class="p-3 border">
+                    المجموع
+                </th>
+
+
+            </tr>
+
+
+
+            {% for item in order.items.all %}
+
+
+            <tr>
+
+                <td class="p-3 border">
+                    {{ item.product_name }}
+                </td>
+
+
+                <td class="p-3 border text-center">
+                    {{ item.quantity }}
+                </td>
+
+
+                <td class="p-3 border">
+                    {{ item.price }} DA
+                </td>
+
+
+                <td class="p-3 border">
+                    {{ item.subtotal }} DA
+                </td>
+
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        </table>
+
+
+
+        <div class="text-right mt-6 text-2xl font-bold">
+
+            المجموع:
+            {{ order.total_price }} DA
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

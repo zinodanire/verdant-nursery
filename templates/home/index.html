@@ -1,0 +1,1421 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+
+{% block title %}
+{% translate "Verdant Legacy | Pépinière" %}
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+<!-- HERO -->
+
+<section class="relative h-[750px] overflow-hidden">
+
+
+    <img
+        src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2000&q=90"
+        class="absolute inset-0 w-full h-full object-cover"
+        alt="Nursery">
+
+
+    <div class="absolute inset-0 bg-black/50"></div>
+
+
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center">
+
+
+        <div class="text-white max-w-3xl">
+
+
+
+            <span class="uppercase tracking-[0.35em] text-green-300">
+
+                {% translate "Premium Nursery" %}
+
+            </span>
+
+
+
+
+            <h1 class="text-6xl md:text-7xl font-bold mt-6 leading-tight">
+
+
+                {% translate "ازرع الجمال..." %}
+
+                <br>
+
+                {% translate "واصنع حديقة أحلامك" %}
+
+
+            </h1>
+
+
+
+
+
+            <p class="mt-8 text-xl text-gray-200">
+
+
+                {% translate "نوفر أفضل الأشجار والنباتات الطبيعية مع خدمة توصيل واستشارة زراعية احترافية." %}
+
+
+            </p>
+
+
+
+
+
+            <div class="mt-10 flex gap-5">
+
+
+
+                <a href="/products/"
+                   class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl font-semibold transition">
+
+
+                    {% translate "اكتشف الأشجار" %}
+
+
+                </a>
+
+
+
+
+
+                <a href="/custom-request/"
+                   class="border border-white px-8 py-4 rounded-xl hover:bg-white hover:text-black transition">
+
+
+                    {% translate "طلب خاص" %}
+
+
+                </a>
+
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- CATEGORIES -->
+
+
+<section class="py-20">
+
+
+
+<div class="max-w-7xl mx-auto px-6">
+
+
+
+<div class="text-center mb-12">
+
+
+
+
+
+<h2 class="text-5xl font-bold text-[#012d1d]">
+
+
+{% translate "أقسام المشتلة" %}
+
+
+</h2>
+
+
+
+
+
+<p class="text-gray-600 mt-4">
+
+
+{% translate "اكتشف مجموعتنا المتنوعة من الأشجار والنباتات" %}
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid md:grid-cols-3 gap-8">
+
+
+
+
+
+{% for category in categories %}
+
+
+
+
+
+<a href="/products/?category={{ category.id }}"
+class="group rounded-2xl overflow-hidden shadow-lg relative">
+
+
+
+
+
+
+{% if category.image %}
+
+
+
+
+<img
+src="{{ category.image.url }}"
+class="h-80 w-full object-cover group-hover:scale-110 transition duration-500">
+
+
+
+
+
+{% else %}
+
+
+
+
+<img
+src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover">
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+
+
+
+
+
+<h3 class="text-white text-3xl font-bold">
+
+
+
+{{ category.name_ar }}
+
+
+
+</h3>
+
+
+
+
+
+</div>
+
+
+
+
+
+</a>
+
+
+
+
+
+
+{% empty %}
+
+
+
+
+
+<p class="text-center col-span-3 text-gray-500 text-xl">
+
+
+{% translate "لا توجد أقسام حاليا" %}
+
+
+</p>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+<!-- PRODUCTS -->
+
+
+<section class="py-20 bg-gray-50">
+
+
+<div class="max-w-7xl mx-auto px-6">
+
+
+
+<div class="flex justify-between items-center mb-12">
+
+
+
+<div>
+
+
+
+<h2 class="text-5xl font-bold text-[#012d1d]">
+
+
+{% translate "الأشجار المميزة" %}
+
+
+</h2>
+
+
+
+
+
+<p class="text-gray-600 mt-3">
+
+
+{% translate "اختر من بين أفضل الأشجار والنباتات المتوفرة لدينا." %}
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+<a href="/products/"
+class="text-green-700 font-bold hover:underline">
+
+
+
+{% translate "عرض الكل" %} →
+
+
+</a>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+
+
+
+
+{% for product in products %}
+
+
+
+
+
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
+
+
+
+
+
+{% if product.image %}
+
+
+
+
+
+<img
+src="{{ product.image.url }}"
+class="h-64 w-full object-cover">
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<img
+src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=900&q=80"
+class="h-64 w-full object-cover">
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+<div class="p-6">
+
+
+
+
+
+<h3 class="text-2xl font-bold text-[#012d1d]">
+
+
+
+{{ product.name_ar }}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="text-gray-600 mt-3">
+
+
+
+{{ product.description_ar|truncatechars:90 }}
+
+
+
+</p>
+
+
+
+
+
+
+
+<div class="mt-5 flex justify-between items-center">
+
+
+
+
+
+<span class="text-2xl font-bold text-green-700">
+
+
+
+{{ product.price }} DA
+
+
+
+</span>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mt-6 flex gap-3">
+
+
+
+
+
+<a href="/products/{{ product.id }}/"
+class="flex-1 text-center bg-[#012d1d] text-white py-3 rounded-xl hover:bg-green-800 transition">
+
+
+
+
+
+{% translate "اكتشف المزيد" %}
+
+
+
+
+
+</a>
+
+
+
+
+
+
+
+<a href="/cart/add/{{ product.id }}/"
+class="px-5 py-3 rounded-xl bg-green-600 text-white hover:bg-green-700 transition">
+
+
+
+🛒
+
+
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% empty %}
+
+
+
+
+
+<div class="col-span-4 text-center py-16">
+
+
+
+
+
+<h3 class="text-3xl font-bold text-gray-500">
+
+
+
+{% translate "لا توجد منتجات حالياً" %}
+
+
+
+</h3>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+<!-- AFTER SALES SERVICES -->
+
+
+<section class="py-24 bg-white">
+
+
+<div class="max-w-7xl mx-auto px-6">
+
+
+
+
+
+<div class="text-center mb-16">
+
+
+
+
+
+<span class="text-green-600 font-semibold tracking-widest uppercase">
+
+
+{% translate "Premium Support" %}
+
+
+</span>
+
+
+
+
+
+
+<h2 class="text-5xl font-bold text-[#012d1d] mt-4">
+
+
+
+{% translate "خدمات ما بعد البيع – مجاناً" %}
+
+
+
+</h2>
+
+
+
+
+
+
+<p class="text-gray-600 mt-5 text-lg max-w-3xl mx-auto">
+
+
+
+{% translate "حرصاً منا على نجاح مشروعكم الزراعي وتحقيق أفضل النتائج، نوفر لكم متابعة مجانية لمدة عام كامل بعد شراء الأشجار." %}
+
+
+
+</p>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+
+
+
+
+
+
+<!-- SERVICE 1 -->
+
+
+
+<div class="group bg-gray-50 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition">
+
+
+
+<img
+src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=900&q=80"
+class="h-56 w-full object-cover group-hover:scale-105 transition duration-500">
+
+
+
+
+
+<div class="p-7">
+
+
+
+
+
+<div class="text-4xl mb-4">
+
+
+🌱
+
+
+</div>
+
+
+
+
+
+
+<h3 class="text-2xl font-bold text-[#012d1d]">
+
+
+
+{% translate "برنامج التسميد" %}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-4 text-gray-600 leading-relaxed">
+
+
+
+{% translate "إعداد برنامج تسميد متكامل ومخصص حسب احتياجات الحقل لضمان نمو قوي وإنتاج أفضل." %}
+
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SERVICE 2 -->
+
+
+
+<div class="group bg-gray-50 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition">
+
+
+
+<img
+src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
+class="h-56 w-full object-cover group-hover:scale-105 transition duration-500">
+
+
+
+
+
+<div class="p-7">
+
+
+
+
+
+<div class="text-4xl mb-4">
+
+
+👨‍🌾
+
+
+</div>
+
+
+
+
+
+
+<h3 class="text-2xl font-bold text-[#012d1d]">
+
+
+
+{% translate "المتابعة التقنية" %}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-4 text-gray-600 leading-relaxed">
+
+
+
+{% translate "متابعة دورية وتقديم الاستشارات الزراعية طوال الموسم لمساعدتك في اتخاذ القرارات الصحيحة." %}
+
+
+
+</p>
+
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SERVICE 3 -->
+
+
+
+<div class="group bg-gray-50 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition">
+
+
+
+<img
+src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80"
+class="h-56 w-full object-cover group-hover:scale-105 transition duration-500">
+
+
+
+
+
+<div class="p-7">
+
+
+
+
+
+<div class="text-4xl mb-4">
+
+
+🛡️
+
+
+</div>
+
+
+
+
+
+
+<h3 class="text-2xl font-bold text-[#012d1d]">
+
+
+
+{% translate "الحماية والعلاج" %}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-4 text-gray-600 leading-relaxed">
+
+
+
+{% translate "وضع برنامج وقائي وعلاجي لمكافحة الأمراض والآفات والحفاظ على صحة الأشجار." %}
+
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SERVICE 4 -->
+
+
+
+<div class="group bg-gray-50 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition">
+
+
+
+<img
+src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1200&q=80"
+class="h-56 w-full object-cover">
+
+
+
+
+
+<div class="p-7">
+
+
+
+
+
+<div class="text-4xl mb-4">
+
+
+💧
+
+
+</div>
+
+
+
+
+
+
+<h3 class="text-2xl font-bold text-[#012d1d]">
+
+
+
+{% translate "إرشادات الري" %}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-4 text-gray-600 leading-relaxed">
+
+
+
+{% translate "تحديد مواعيد وكميات السقي المناسبة حسب مراحل نمو الأشجار." %}
+
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mt-16 bg-[#012d1d] rounded-3xl p-10 text-center text-white">
+
+
+
+
+
+<h3 class="text-3xl font-bold">
+
+
+
+{% translate "نحن لا نبيع الشتلات فقط" %}
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-4 text-green-100 text-lg max-w-3xl mx-auto">
+
+
+
+{% translate "نرافق مشروعك الزراعي خطوة بخطوة حتى تصل أشجارك إلى أفضل نمو وإنتاج." %}
+
+
+
+</p>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+</section>
+<!-- CTA -->
+
+
+<section class="py-24 bg-[#012d1d] text-white">
+
+
+<div class="max-w-5xl mx-auto text-center px-6">
+
+
+
+
+
+<h2 class="text-5xl font-bold">
+
+
+{% translate "لم تجد الشجرة التي تبحث عنها؟" %}
+
+
+</h2>
+
+
+
+
+
+
+<p class="mt-6 text-green-100 text-lg">
+
+
+
+{% translate "أرسل لنا طلباً خاصاً وسنوفر لك النوع المناسب حسب احتياجاتك." %}
+
+
+
+</p>
+
+
+
+
+
+
+<a href="/custom-request/"
+class="inline-block mt-10 bg-green-600 hover:bg-green-700 px-10 py-4 rounded-xl font-bold transition">
+
+
+
+{% translate "إرسال طلب خاص" %}
+
+
+
+</a>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- WHATSAPP -->
+
+
+<a href="https://wa.me/213000000000"
+class="fixed bottom-6 right-6 w-16 h-16 rounded-full bg-green-600 text-white flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition">
+
+
+💬
+
+
+</a>
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+<footer class="bg-[#001f14] text-white pt-16 pb-10">
+
+
+
+
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+
+
+
+
+
+
+<div>
+
+
+
+
+
+<h3 class="text-3xl font-bold">
+
+
+
+Verdant Legacy
+
+
+
+</h3>
+
+
+
+
+
+
+<p class="mt-5 text-green-100 leading-relaxed">
+
+
+
+{% translate "مشتلة متخصصة في إنتاج الأشجار والنباتات الطبيعية وتقديم حلول زراعية احترافية للمشاريع والأفراد." %}
+
+
+
+</p>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div>
+
+
+
+
+
+<h4 class="text-xl font-bold mb-5">
+
+
+
+{% translate "روابط سريعة" %}
+
+
+
+</h4>
+
+
+
+
+
+
+
+<ul class="space-y-3 text-green-100">
+
+
+
+
+
+
+<li>
+
+<a href="/" class="hover:text-white transition">
+
+
+{% translate "الرئيسية" %}
+
+
+</a>
+
+</li>
+
+
+
+
+
+
+
+<li>
+
+<a href="/products/" class="hover:text-white transition">
+
+
+{% translate "المنتجات" %}
+
+
+</a>
+
+</li>
+
+
+
+
+
+
+
+<li>
+
+<a href="/custom-request/" class="hover:text-white transition">
+
+
+{% translate "طلب خاص" %}
+
+
+</a>
+
+</li>
+
+
+
+
+
+
+
+<li>
+
+<a href="/contact/" class="hover:text-white transition">
+
+
+{% translate "اتصل بنا" %}
+
+
+</a>
+
+</li>
+
+
+
+
+
+
+</ul>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div>
+
+
+
+
+
+<h4 class="text-xl font-bold mb-5">
+
+
+
+{% translate "تابعنا" %}
+
+
+
+</h4>
+
+
+
+
+
+
+
+
+<div class="flex gap-5 text-3xl">
+
+
+
+
+
+<a href="#"
+class="hover:text-blue-400 transition">
+
+
+<i class="fab fa-facebook"></i>
+
+
+</a>
+
+
+
+
+
+
+<a href="#"
+class="hover:text-pink-400 transition">
+
+
+<i class="fab fa-instagram"></i>
+
+
+</a>
+
+
+
+
+
+
+<a href="#"
+class="hover:text-gray-300 transition">
+
+
+<i class="fab fa-tiktok"></i>
+
+
+</a>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<p class="mt-8 text-green-100">
+
+
+
+© 2026 Verdant Legacy
+
+
+
+</p>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+{% endblock %}

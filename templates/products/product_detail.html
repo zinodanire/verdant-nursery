@@ -1,0 +1,1051 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ product.name_ar }} | Verdant Legacy
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="bg-[#faf8f3] py-20">
+
+<div class="max-w-7xl mx-auto px-6">
+
+
+<div class="grid lg:grid-cols-2 gap-16 items-center"
+dir="rtl">
+
+
+<!-- IMAGE -->
+
+<div class="relative">
+
+
+<div class="rounded-[45px] overflow-hidden shadow-2xl bg-white">
+
+
+<img
+
+src="{{ product.image.url }}"
+
+alt="{{ product.name_ar }}"
+
+class="w-full h-[650px] object-cover"
+
+>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- PRODUCT INFO -->
+
+<div class="space-y-8">
+
+
+
+<div>
+
+
+<p class="text-green-700 font-medium text-lg">
+
+{{ product.category.name_ar }}
+
+</p>
+
+
+
+<h1 class="text-6xl font-serif font-bold text-[#12372a] mt-4 leading-tight">
+
+{{ product.name_ar }}
+
+</h1>
+
+
+</div>
+
+
+
+
+
+
+<p class="text-gray-600 text-xl leading-9">
+
+{{ product.description_ar|truncatewords:30 }}
+
+</p>
+
+
+
+
+
+
+<div class="flex items-center gap-5">
+
+
+<span class="text-4xl font-bold text-[#12372a]">
+
+{{ product.price }} دج
+
+</span>
+
+
+
+{% if product.stock > 0 %}
+
+<span class="px-5 py-2 rounded-full bg-green-100 text-green-700">
+
+متوفر
+
+</span>
+
+
+{% else %}
+
+<span class="px-5 py-2 rounded-full bg-red-100 text-red-700">
+
+غير متوفر
+
+</span>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ORDER -->
+
+<div class="border-t border-gray-200 pt-8">
+
+
+
+<div class="flex justify-between text-gray-600 mb-6">
+
+
+<span>
+
+الحد الأدنى للطلب
+
+</span>
+
+
+<strong class="text-[#12372a]">
+
+{{ product.minimum_order_quantity }} شجرة
+
+</strong>
+
+
+</div>
+
+
+
+
+
+<form method="POST"
+
+action="{% url 'add_to_cart' product.id %}"
+
+class="flex flex-wrap gap-4">
+
+
+{% csrf_token %}
+
+
+
+<input
+
+type="number"
+
+name="quantity"
+
+value="{{ product.minimum_order_quantity }}"
+
+min="{{ product.minimum_order_quantity }}"
+
+max="{{ product.stock }}"
+
+class="border border-gray-300 rounded-xl px-5 py-4 w-32"
+
+>
+
+
+
+<button
+
+type="submit"
+
+class="bg-[#12372a] hover:bg-green-800 text-white px-10 py-4 rounded-xl font-semibold transition"
+
+>
+
+إضافة للسلة
+
+</button>
+
+
+
+<a
+
+href="https://wa.me/21377922409"
+
+class="border border-[#12372a] text-[#12372a] px-10 py-4 rounded-xl font-semibold hover:bg-[#12372a] hover:text-white transition"
+
+>
+
+واتساب
+
+</a>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!-- ================= SPECIFICATIONS ================= -->
+
+<section class="bg-[#faf8f3] pb-20">
+
+<div class="max-w-7xl mx-auto px-6"
+dir="rtl">
+
+
+<div class="bg-white rounded-[35px] shadow-sm p-10">
+
+
+
+<div class="mb-10">
+
+<h2 class="text-4xl font-serif font-bold text-[#12372a]">
+
+تفاصيل الشجرة
+
+</h2>
+
+
+<p class="text-gray-500 mt-3">
+
+معلومات أساسية تساعدك على معرفة خصائص هذه الشجرة.
+
+</p>
+
+</div>
+
+
+
+
+
+
+<div class="grid md:grid-cols-2 gap-x-16">
+
+
+
+
+
+<!-- ITEM -->
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+العمر
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.age|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+الارتفاع
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.height|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+المنشأ
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.origin|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+نوع التربة
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.soil_type|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+المناخ المناسب
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.climate|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="flex justify-between py-5 border-b border-gray-100">
+
+
+<span class="text-gray-500">
+
+المنطقة المناسبة
+
+</span>
+
+
+<span class="font-semibold text-[#12372a]">
+
+{{ product.region|default:"غير محدد" }}
+
+</span>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!-- ================= CARE SECTION ================= -->
+
+
+<section class="bg-[#faf8f3] pb-20">
+
+
+<div class="max-w-7xl mx-auto px-6"
+dir="rtl">
+
+
+
+<div class="mb-12 text-center">
+
+
+<h2 class="text-4xl font-serif font-bold text-[#12372a]">
+
+العناية بالشجرة
+
+</h2>
+
+
+<p class="text-gray-500 mt-4 text-lg">
+
+إرشادات أساسية للحفاظ على نمو صحي وجمال دائم.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid md:grid-cols-3 gap-8">
+
+
+
+
+
+
+<!-- LIGHT -->
+
+<div class="bg-white rounded-[35px] p-8 text-center shadow-sm">
+
+
+<div class="w-16 h-16 mx-auto rounded-full bg-green-50 flex items-center justify-center text-3xl">
+
+☀️
+
+</div>
+
+
+
+<h3 class="text-xl font-bold text-[#12372a] mt-6">
+
+الإضاءة
+
+</h3>
+
+
+
+<p class="text-gray-600 mt-4 leading-8">
+
+
+{% if product.light == "full_sun" %}
+
+تحتاج إلى شمس كاملة للحصول على أفضل نمو.
+
+{% elif product.light == "partial_shade" %}
+
+تنمو بشكل جيد في مكان نصف مظلل.
+
+{% elif product.light == "shade" %}
+
+مناسبة للأماكن قليلة الإضاءة.
+
+{% else %}
+
+غير محدد
+
+{% endif %}
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- WATER -->
+
+
+<div class="bg-white rounded-[35px] p-8 text-center shadow-sm">
+
+
+<div class="w-16 h-16 mx-auto rounded-full bg-green-50 flex items-center justify-center text-3xl">
+
+💧
+
+</div>
+
+
+
+<h3 class="text-xl font-bold text-[#12372a] mt-6">
+
+الري
+
+</h3>
+
+
+
+<p class="text-gray-600 mt-4 leading-8">
+
+
+
+{% if product.watering == "low" %}
+
+تحتاج إلى كمية قليلة من الماء.
+
+{% elif product.watering == "medium" %}
+
+تحتاج إلى ري معتدل ومنتظم.
+
+{% elif product.watering == "high" %}
+
+تحتاج إلى ري متكرر.
+
+{% else %}
+
+غير محدد
+
+{% endif %}
+
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PLANTING -->
+
+
+<div class="bg-white rounded-[35px] p-8 text-center shadow-sm">
+
+
+<div class="w-16 h-16 mx-auto rounded-full bg-green-50 flex items-center justify-center text-3xl">
+
+🌱
+
+</div>
+
+
+
+<h3 class="text-xl font-bold text-[#12372a] mt-6">
+
+موسم الزراعة
+
+</h3>
+
+
+
+<p class="text-gray-600 mt-4 leading-8">
+
+
+{{ product.planting_season|default:"غير محدد" }}
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+<!-- ================= ABOUT & TRUST ================= -->
+
+
+<section class="bg-[#faf8f3] pb-20">
+
+
+<div class="max-w-7xl mx-auto px-6"
+dir="rtl">
+
+
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+
+
+
+
+<!-- DESCRIPTION -->
+
+
+<div class="lg:col-span-2 bg-white rounded-[40px] p-10 shadow-sm">
+
+
+<h2 class="text-4xl font-serif font-bold text-[#12372a] mb-6">
+
+عن هذه الشجرة
+
+</h2>
+
+
+
+<p class="text-gray-600 text-lg leading-10">
+
+{{ product.description_ar }}
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- TRUST -->
+
+
+<div class="bg-[#12372a] rounded-[40px] p-10 text-white">
+
+
+<h2 class="text-2xl font-bold mb-8">
+
+لماذا نحن؟
+
+</h2>
+
+
+
+<div class="space-y-7">
+
+
+
+
+
+<div class="flex gap-4 items-start">
+
+
+<div class="text-3xl">
+
+🌿
+
+</div>
+
+
+<div>
+
+<h3 class="font-bold text-lg">
+
+أشجار مختارة
+
+</h3>
+
+
+<p class="text-green-100 text-sm mt-2">
+
+نختار أفضل الأشجار قبل عرضها للبيع.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="flex gap-4 items-start">
+
+
+<div class="text-3xl">
+
+🚚
+
+</div>
+
+
+<div>
+
+<h3 class="font-bold text-lg">
+
+توصيل آمن
+
+</h3>
+
+
+<p class="text-green-100 text-sm mt-2">
+
+تجهيز الأشجار بطريقة تحافظ على جودتها.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="flex gap-4 items-start">
+
+
+<div class="text-3xl">
+
+👨‍🌾
+
+</div>
+
+
+<div>
+
+<h3 class="font-bold text-lg">
+
+خبرة زراعية
+
+</h3>
+
+
+<p class="text-green-100 text-sm mt-2">
+
+نساعدك في اختيار النوع المناسب.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!-- ================= RELATED PRODUCTS ================= -->
+
+
+<section class="bg-[#faf8f3] pb-24">
+
+
+<div class="max-w-7xl mx-auto px-6"
+dir="rtl">
+
+
+
+<div class="mb-12">
+
+
+<h2 class="text-4xl font-serif font-bold text-[#12372a]">
+
+قد يعجبك أيضاً
+
+</h2>
+
+
+<p class="text-gray-500 mt-3">
+
+اكتشف أشجاراً أخرى من مجموعتنا.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+
+
+
+
+{% for item in product.category.products.all %}
+
+
+{% if item.id != product.id %}
+
+
+
+<div class="bg-white rounded-[30px] overflow-hidden shadow-sm hover:shadow-xl transition">
+
+
+
+<a href="{% url 'product_detail' item.id %}">
+
+
+
+<img
+
+src="{{ item.image.url }}"
+
+alt="{{ item.name_ar }}"
+
+class="w-full h-64 object-cover"
+
+>
+
+
+
+
+<div class="p-6">
+
+
+<h3 class="text-xl font-bold text-[#12372a]">
+
+{{ item.name_ar }}
+
+</h3>
+
+
+
+<p class="text-green-700 font-bold mt-3">
+
+{{ item.price }} دج
+
+</p>
+
+
+</div>
+
+
+</a>
+
+
+</div>
+
+
+
+
+{% endif %}
+
+
+
+{% empty %}
+
+
+<p class="text-gray-500">
+
+لا توجد منتجات مشابهة.
+
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ================= FINAL CTA ================= -->
+
+
+<section class="bg-[#faf8f3] pb-24">
+
+
+<div class="max-w-7xl mx-auto px-6"
+dir="rtl">
+
+
+<div class="bg-[#12372a] rounded-[45px] p-14 text-center text-white">
+
+
+
+<h2 class="text-4xl font-serif font-bold">
+
+جاهز لإضافة هذه الشجرة إلى حديقتك؟
+
+</h2>
+
+
+
+<p class="text-green-100 text-lg mt-5 max-w-2xl mx-auto leading-8">
+
+تواصل معنا للحصول على معلومات أكثر حول الزراعة، التوصيل، والكمية المناسبة لاحتياجاتك.
+
+</p>
+
+
+
+
+
+
+<div class="flex justify-center flex-wrap gap-5 mt-10">
+
+
+
+<a
+
+href="https://wa.me/21377922409"
+
+target="_blank"
+
+class="bg-green-600 hover:bg-green-500 px-10 py-4 rounded-xl font-bold transition"
+
+>
+
+تواصل واتساب
+
+</a>
+
+
+
+
+
+<a
+
+href="{% url 'contact' %}"
+
+class="bg-white text-[#12372a] hover:bg-gray-100 px-10 py-4 rounded-xl font-bold transition"
+
+>
+
+طلب استشارة
+
+</a>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+{% endblock %}

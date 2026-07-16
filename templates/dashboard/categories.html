@@ -1,0 +1,82 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block content %}
+
+
+<div class="p-8">
+
+
+<h1 class="text-3xl font-bold mb-8">
+الفئات
+</h1>
+
+
+<a href="{% url 'category_create' %}"
+class="bg-green-700 text-white px-6 py-3 rounded-xl">
+
+إضافة فئة
+
+</a>
+
+
+
+<div class="mt-8 space-y-4">
+
+
+{% for category in categories %}
+
+
+<div class="bg-white shadow rounded-xl p-5 flex justify-between">
+
+
+<div>
+
+<h2 class="font-bold text-xl">
+
+{{category.name_ar}}
+
+</h2>
+
+
+<p>
+
+{{category.name_fr}}
+
+</p>
+
+
+</div>
+
+
+
+<form method="POST"
+action="{% url 'category_delete' category.id %}">
+
+{% csrf_token %}
+
+<button
+class="bg-red-600 text-white px-4 py-2 rounded-xl">
+
+حذف
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+</div>
+
+
+</div>
+
+
+{% endblock %}

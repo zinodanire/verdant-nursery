@@ -1,0 +1,253 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+{% block title %}
+لوحة التحكم - مشتلة الأطلس
+{% endblock %}
+</title>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+<link rel="stylesheet" href="{% static 'css/dashboard/dashboard.css' %}">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+</head>
+
+
+
+<body class="bg-[#f7f5ef]">
+
+
+
+<div class="flex min-h-screen">
+
+
+
+<!-- Sidebar -->
+
+<aside class="w-72 bg-[#012d1d] text-white fixed right-0 top-0 bottom-0 p-6">
+
+
+<div class="text-center mb-10">
+
+
+<div class="w-20 h-20 mx-auto rounded-full bg-green-700 flex items-center justify-center">
+
+<i class="fa-solid fa-tree text-4xl"></i>
+
+</div>
+
+
+<h1 class="text-2xl font-bold mt-4">
+مشتلة الأطلس
+</h1>
+
+
+<p class="text-green-300 text-sm">
+لوحة الإدارة
+</p>
+
+
+</div>
+
+
+
+
+<nav class="space-y-3">
+
+
+<a href="{% url 'dashboard_home' %}"
+class="dashboard-link">
+
+<i class="fa-solid fa-house"></i>
+
+الرئيسية
+
+</a>
+
+
+
+<a href="{% url 'dashboard_products' %}"
+class="dashboard-link">
+
+<i class="fa-solid fa-seedling"></i>
+
+المنتجات
+
+</a>
+
+
+
+
+<a href="{% url 'product_create' %}"
+class="dashboard-link">
+
+<i class="fa-solid fa-plus"></i>
+
+إضافة شجرة
+
+</a>
+
+
+
+
+
+<a href="{% url 'dashboard_orders' %}"
+class="dashboard-link">
+
+<i class="fa-solid fa-box"></i>
+
+الطلبات
+
+</a>
+
+
+
+
+
+<a href="#"
+class="dashboard-link">
+
+<i class="fa-solid fa-chart-line"></i>
+
+المبيعات
+
+</a>
+
+
+
+
+
+<a href="#"
+class="dashboard-link">
+
+<i class="fa-solid fa-gear"></i>
+
+الإعدادات
+
+</a>
+
+
+
+</nav>
+
+
+</aside>
+
+
+
+
+
+
+<!-- Main -->
+
+
+<main class="flex-1 mr-72 p-8">
+
+
+
+<!-- Top bar -->
+
+<div class="bg-white rounded-2xl shadow p-5 mb-8 flex justify-between items-center">
+
+
+<div>
+
+<h2 class="text-3xl font-bold text-[#012d1d]">
+
+{% block page_title %}
+
+لوحة التحكم
+
+{% endblock %}
+
+</h2>
+
+
+<p class="text-gray-500">
+
+مرحبا بك في إدارة المشتلة
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="flex items-center gap-4">
+
+
+<button class="w-12 h-12 rounded-full bg-green-100">
+
+<i class="fa-solid fa-bell text-green-700"></i>
+
+</button>
+
+
+
+<div class="text-right">
+
+<p class="font-bold">
+
+{{ request.user.username }}
+
+</p>
+
+
+<p class="text-sm text-gray-500">
+
+مدير المشتلة
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+{% block content %}
+
+{% endblock %}
+
+
+
+
+</main>
+
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
