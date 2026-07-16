@@ -12,11 +12,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Security
 # ----------------------------------------------------
 
-SECRET_KEY = "django-insecure-change-this-key
+SECRET_KEY = "django-insecure-change-this-key"
 
 DEBUG = False
 
-ALLOWED_HOSTS = ["*"]
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".onrender.com",
+]
+
 
 # ----------------------------------------------------
 # Applications
@@ -25,29 +31,19 @@ ALLOWED_HOSTS = ["*"]
 INSTALLED_APPS = [
 
     "django.contrib.admin",
-
     "django.contrib.auth",
-
     "django.contrib.contenttypes",
-
     "django.contrib.sessions",
-
     "django.contrib.messages",
-
     "django.contrib.staticfiles",
 
 
     # Project apps
     "core",
-
     "products",
-
     "cart",
-
     "orders",
-
     "dashboard",
-
     "accounts",
 
 ]
@@ -62,9 +58,10 @@ MIDDLEWARE = [
 
     "django.middleware.security.SecurityMiddleware",
 
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
 
-    # نظام اللغات
     "django.middleware.locale.LocaleMiddleware",
 
     "django.middleware.common.CommonMiddleware",
@@ -100,13 +97,10 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
 
         "DIRS": [
-
             BASE_DIR / "templates",
-
         ],
 
         "APP_DIRS": True,
-
 
         "OPTIONS": {
 
@@ -118,8 +112,6 @@ TEMPLATES = [
 
                 "django.contrib.messages.context_processors.messages",
 
-
-                # إعدادات الموقع من Dashboard
                 "core.context_processors.site_settings",
 
             ],
@@ -165,18 +157,15 @@ AUTH_PASSWORD_VALIDATORS = [
         "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
 
-
     {
         "NAME":
         "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
 
-
     {
         "NAME":
         "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
-
 
     {
         "NAME":
@@ -188,14 +177,12 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # ----------------------------------------------------
-# Internationalization (Arabic / French)
+# Internationalization
 # ----------------------------------------------------
 
-# اللغة الافتراضية
 LANGUAGE_CODE = "ar"
 
 
-# اللغات المتوفرة
 LANGUAGES = [
 
     ("ar", "العربية"),
@@ -205,7 +192,6 @@ LANGUAGES = [
 ]
 
 
-# مكان ملفات الترجمة
 LOCALE_PATHS = [
 
     BASE_DIR / "locale",
@@ -215,15 +201,12 @@ LOCALE_PATHS = [
 
 USE_I18N = True
 
-
 USE_TZ = True
 
 
 TIME_ZONE = "Africa/Algiers"
 
 
-
-# حفظ اللغة في الكوكيز
 LANGUAGE_COOKIE_NAME = "django_language"
 
 
@@ -270,4 +253,3 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ----------------------------------------------------
 
 LOGIN_URL = "login"
-STATIC_ROOT = BASE_DIR / "staticfiles"
