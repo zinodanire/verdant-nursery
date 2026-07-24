@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+حسابي
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<section class="min-h-screen bg-gray-50 py-16">
+
+
+<div class="max-w-6xl mx-auto px-6">
+
+
+
+<div class="bg-white rounded-3xl shadow-xl p-8">
+
+
+
+<!-- Header -->
+
+<div class="flex flex-col md:flex-row items-center gap-6 mb-10">
+
+
+<div class="w-28 h-28 rounded-full bg-green-700 flex items-center justify-center shadow-lg">
+
+<i class="fa-solid fa-user text-white text-5xl"></i>
+
+</div>
+
+
+
+<div class="text-center md:text-right">
+
+
+<h1 class="text-3xl font-bold text-green-900">
+
+{{ user.first_name }} {{ user.last_name }}
+
+</h1>
+
+
+<p class="text-gray-500 mt-2">
+
+{{ user.email }}
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Informations -->
+
+
+<div class="grid md:grid-cols-3 gap-6">
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+الاسم الكامل
+</p>
+
+<h3 class="font-bold text-green-900">
+
+{{ user.first_name }} {{ user.last_name }}
+
+</h3>
+
+</div>
+
+
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+البريد الإلكتروني
+</p>
+
+<h3 class="font-bold break-all">
+
+{{ user.email }}
+
+</h3>
+
+</div>
+
+
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+رقم الهاتف
+</p>
+
+
+<h3 class="font-bold">
+
+
+{% if user.profile.phone %}
+
+{{ user.profile.phone }}
+
+{% else %}
+
+غير موجود
+
+{% endif %}
+</h3>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+تاريخ التسجيل
+</p>
+
+
+<h3 class="font-bold">
+
+{{ user.date_joined|date:"Y-m-d" }}
+
+</h3>
+
+
+</div>
+
+
+
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+عدد الطلبات
+</p>
+
+
+<h3 class="font-bold text-2xl text-green-700">
+
+{{ orders.count }}
+
+</h3>
+
+
+</div>
+
+
+
+
+
+
+<div class="bg-green-50 rounded-2xl p-6">
+
+<p class="text-gray-500 mb-2">
+اسم المستخدم
+</p>
+
+
+<h3 class="font-bold">
+
+{{ user.username }}
+
+</h3>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Buttons -->
+
+
+<div class="mt-10 flex flex-wrap gap-4">
+
+
+
+<a href="{% url 'accounts:edit_profile' %}"
+
+class="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-full transition">
+
+
+<i class="fa-solid fa-pen"></i>
+
+تعديل معلوماتي
+
+
+</a>
+
+
+
+
+
+<a href="{% url 'orders:my_orders' %}"
+
+class="bg-green-700 hover:bg-green-800 text-white px-7 py-3 rounded-full transition">
+
+
+<i class="fa-solid fa-box"></i>
+
+طلباتي
+
+
+</a>
+
+
+
+
+
+
+
+<a href="{% url 'accounts:logout' %}"
+
+class="bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full transition">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+تسجيل الخروج
+
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Orders -->
+
+
+<div class="bg-white rounded-3xl shadow-xl p-8 mt-8">
+
+
+<h2 class="text-2xl font-bold text-green-900 mb-6">
+
+آخر الطلبات
+
+</h2>
+
+
+
+
+{% if orders %}
+
+
+
+<div class="space-y-5">
+
+
+
+{% for order in orders|slice:":5" %}
+
+
+
+<div class="border rounded-2xl p-5 flex flex-col md:flex-row justify-between gap-4 hover:shadow-md transition">
+
+
+
+<div>
+
+
+<h3 class="font-bold text-lg">
+
+الطلب رقم #{{ order.id }}
+
+</h3>
+
+
+<p class="text-gray-500">
+
+{{ order.created_at|date:"Y-m-d H:i" }}
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="text-right">
+
+
+<p class="font-bold text-lg">
+
+{{ order.total_price }} DA
+
+</p>
+
+
+
+<span class="inline-block mt-2 bg-green-100 text-green-700 px-4 py-1 rounded-full">
+
+{{ order.get_status_display }}
+
+</span>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="text-center text-gray-500 py-10">
+
+
+<i class="fa-solid fa-box-open text-4xl mb-4"></i>
+
+
+<p>
+لا توجد طلبات حاليا
+</p>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+{% endblock %}

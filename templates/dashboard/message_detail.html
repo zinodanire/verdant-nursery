@@ -1,0 +1,111 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}
+تفاصيل الرسالة
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">
+تفاصيل الرسالة
+</h1>
+
+<div class="bg-white rounded-xl shadow p-8">
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                الاسم الكامل
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.name }}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                البريد الإلكتروني
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.email }}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                رقم الهاتف
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.phone }}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                الولاية
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.wilaya.name }}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                البلدية
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.commune.name }}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-gray-600 mb-2">
+                تاريخ الإرسال
+            </h3>
+
+            <div class="bg-gray-100 rounded-lg p-3">
+                {{ message.created_at|date:"d/m/Y H:i" }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-8">
+
+        <h3 class="font-bold text-gray-600 mb-3">
+            الرسالة
+        </h3>
+
+        <div class="bg-gray-100 rounded-xl p-5 leading-8">
+            {{ message.message|linebreaks }}
+        </div>
+
+    </div>
+
+    <div class="flex gap-4 mt-8">
+
+        <a href="{% url 'dashboard_messages' %}"
+           class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-xl">
+
+            رجوع
+
+        </a>
+
+        <a href="{% url 'dashboard_message_delete' message.id %}"
+           class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl">
+
+            حذف الرسالة
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

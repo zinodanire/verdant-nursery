@@ -1,278 +1,363 @@
-{% load i18n %}
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200">
 
+<div class="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
 
-<nav class="fixed top-0 left-0 right-0 z-50 
-bg-white/80 backdrop-blur-xl 
-border-b border-gray-100 shadow-sm">
 
+<!-- Logo -->
 
-    <div class="max-w-7xl mx-auto px-6 py-3 
-    flex items-center justify-between">
+<a href="/" class="flex items-center gap-3">
 
+<div class="w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-lg flex items-center justify-center">
 
+{% if site_settings and site_settings.logo %}
 
-        <!-- Logo -->
+<img
+    src="{{ site_settings.logo.url }}"
+    alt="{{ site_settings.site_name_ar }}"
+    class="w-full h-full object-cover">
 
-        <a href="{% url 'home' %}" 
-        class="flex items-center gap-3 group">
+{% else %}
 
+<i class="fa-solid fa-tree text-green-700 text-xl"></i>
 
-            <div class="w-12 h-12 
-            bg-gradient-to-br from-green-600 to-green-800
-            rounded-2xl flex items-center justify-center
-            text-white shadow-lg
-            group-hover:scale-105 transition">
+{% endif %}
 
+</div>
 
-                <span class="material-symbols-outlined text-3xl">
-                    park
-                </span>
 
+<div>
+<h2 class="text-xl font-bold text-green-900">
 
-            </div>
+{% if site_settings %}
 
+{{ site_settings.site_name_ar }}
 
+{% else %}
 
-            <div>
+Atlas Nursery
 
+{% endif %}
 
-                <h1 class="font-bold text-xl 
-                text-green-900 leading-none">
+</h2>
 
-                    {% translate "Atlas Nursery" %}
+<p class="text-xs text-gray-500">
 
-                </h1>
+{% if site_settings %}
 
+{{ site_settings.site_name_fr }}
 
-                <p class="text-xs text-green-600 mt-1">
+{% else %}
 
-                    {% translate "Blida" %}
+Premium Nursery
 
-                </p>
+{% endif %}
 
+</p>
 
-            </div>
+</div>
 
+</a>
 
-        </a>
 
 
+<!-- Desktop Menu -->
 
+<div class="hidden lg:flex items-center gap-8 font-medium">
 
 
+<a href="/" class="hover:text-green-700 transition">
+Home
+</a>
 
 
+<a href="/products/" class="hover:text-green-700 transition">
+Products
+</a>
 
-        <!-- Desktop Menu -->
 
+<a href="/services/" class="hover:text-green-700 transition">
+Services
+</a>
 
-        <div class="hidden md:flex items-center gap-8 
-        font-medium text-gray-700">
 
+<a href="/about/" class="hover:text-green-700 transition">
+About
+</a>
 
 
+<a href="/contact/" class="hover:text-green-700 transition">
+Contact
+</a>
 
 
-            <a href="{% url 'home' %}"
-            class="hover:text-green-700 transition">
+</div>
 
-                {% translate "Home" %}
 
-            </a>
 
 
 
+<!-- Account -->
 
+<div class="hidden lg:flex items-center gap-4">
 
-            <a href="{% url 'products' %}"
-            class="hover:text-green-700 transition">
 
-                {% translate "Products" %}
+{% if user.is_authenticated %}
 
-            </a>
 
 
+<a href="{% url 'accounts:profile' %}"
+class="flex items-center gap-2 text-green-800 font-medium">
 
+<i class="fa-solid fa-user"></i>
 
+{{ user.first_name }}
 
-            <a href="{% url 'services' %}"
-            class="hover:text-green-700 transition">
+</a>
 
-                {% translate "Services" %}
 
-            </a>
 
+<a href="{% url 'orders:my_orders' %}"
+class="text-green-700 hover:text-green-900">
 
+طلباتي
 
+</a>
 
 
-            <a href="{% url 'about' %}"
-            class="hover:text-green-700 transition">
 
-                {% translate "About" %}
 
-            </a>
+<a href="{% url 'accounts:logout' %}"
+class="text-red-600 hover:text-red-800">
 
+تسجيل الخروج
 
+</a>
 
 
 
-            <a href="{% url 'contact' %}"
-            class="hover:text-green-700 transition">
+{% else %}
 
-                {% translate "Contact" %}
 
-            </a>
 
+<a href="{% url 'accounts:login' %}"
+class="text-green-800 font-medium">
 
+تسجيل الدخول
 
+</a>
 
 
 
+<a href="{% url 'accounts:register' %}"
+class="bg-green-700 text-white px-5 py-3 rounded-full">
 
+إنشاء حساب
 
+</a>
 
-            <!-- Languages -->
 
 
-            <div class="flex items-center gap-2 
-            bg-gray-100 rounded-full p-1">
+{% endif %}
 
 
 
-                <!-- Arabic -->
+<a href="https://wa.me/{{ site_settings.whatsapp }}"
 
-                <form action="{% url 'set_language' %}" method="post">
 
-                    {% csrf_token %}
+target="_blank"
+class="flex items-center gap-2 bg-green-700 text-white px-5 py-3 rounded-full">
 
-                    <input type="hidden" name="language" value="ar">
 
+<i class="fa-brands fa-whatsapp"></i>
 
-                    <button type="submit"
-                    class="px-3 py-1.5 rounded-full text-sm transition
-                    {% if LANGUAGE_CODE == 'ar' %}
-                    bg-green-700 text-white shadow
-                    {% else %}
-                    hover:bg-white
-                    {% endif %}">
+WhatsApp
 
 
-                        🇩🇿 عربي
+</a>
 
 
-                    </button>
+</div>
 
 
-                </form>
 
 
 
+<button id="menuBtn"
+class="lg:hidden text-3xl text-green-800">
 
+<i class="fa-solid fa-bars"></i>
 
+</button>
 
 
 
-                <!-- French -->
-
-
-                <form action="{% url 'set_language' %}" method="post">
-
-                    {% csrf_token %}
-
-                    <input type="hidden" name="language" value="fr">
-
-
-                    <button type="submit"
-                    class="px-3 py-1.5 rounded-full text-sm transition
-                    {% if LANGUAGE_CODE == 'fr' %}
-                    bg-green-700 text-white shadow
-                    {% else %}
-                    hover:bg-white
-                    {% endif %}">
-
-
-                        🇫🇷 FR
-
-
-                    </button>
-
-
-                </form>
-
-
-            </div>
-
-
-
-
-
-        </div>
-
-
-
-
-
-
-
-
-
-        <!-- WhatsApp -->
-
-
-        <a href="https://wa.me/21377922409"
-        target="_blank"
-        class="hidden md:flex items-center gap-2
-        bg-green-700 text-white
-        px-5 py-3 rounded-full
-        hover:bg-green-900
-        transition shadow-lg hover:scale-105">
-
-
-            <span class="material-symbols-outlined">
-                chat
-            </span>
-
-
-            {% translate "WhatsApp" %}
-
-
-        </a>
-
-
-
-
-
-
-
-
-
-        <!-- Mobile Button -->
-
-
-        <button class="md:hidden 
-        text-green-800">
-
-
-            <span class="material-symbols-outlined text-3xl">
-
-                menu
-
-            </span>
-
-
-        </button>
-
-
-
-    </div>
-
+</div>
 
 </nav>
 
 
+<div class="h-20"></div>
 
 
-<!-- Navbar spacing -->
 
-<div class="h-24"></div>
+
+
+<!-- Mobile Menu -->
+
+<div id="mobileMenu"
+class="fixed inset-0 bg-black/40 z-[999] hidden">
+
+
+<div id="mobilePanel"
+class="absolute right-0 top-0 h-full w-80 bg-white shadow-2xl translate-x-full transition-transform duration-300">
+
+
+
+<div class="flex items-center justify-between p-6 border-b">
+
+
+<h2 class="text-2xl font-bold text-green-800">
+Atlas Nursery
+</h2>
+
+
+
+<button id="closeMenu"
+class="text-3xl">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="p-6 flex flex-col gap-3">
+
+
+<a href="/" class="p-4 rounded-xl hover:bg-green-50">
+Home
+</a>
+
+
+<a href="/products/" class="p-4 rounded-xl hover:bg-green-50">
+Products
+</a>
+
+
+<a href="/services/" class="p-4 rounded-xl hover:bg-green-50">
+Services
+</a>
+
+
+<a href="/about/" class="p-4 rounded-xl hover:bg-green-50">
+About
+</a>
+
+
+<a href="/contact/" class="p-4 rounded-xl hover:bg-green-50">
+Contact
+</a>
+
+
+
+
+{% if user.is_authenticated %}
+
+
+
+<div class="border-t pt-4 mt-4">
+
+
+<div class="flex items-center gap-2 text-green-800 font-bold mb-3">
+
+<i class="fa-solid fa-user"></i>
+
+{{ user.first_name }}
+
+</div>
+
+
+
+
+<a href="{% url 'accounts:profile' %}"
+class="block p-3 hover:bg-green-50 rounded-xl">
+
+حسابي
+
+</a>
+
+
+
+
+
+<a href="{% url 'orders:my_orders' %}"
+   class="block p-3 hover:bg-green-50 rounded-xl">
+
+    <i class="fa-solid fa-box"></i>
+
+    طلباتي
+
+</a>
+
+<a href="{% url 'accounts:logout' %}"
+class="block p-3 text-red-600">
+
+تسجيل الخروج
+
+</a>
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<a href="{% url 'accounts:login' %}"
+class="p-4 rounded-xl bg-green-50">
+
+تسجيل الدخول
+
+</a>
+
+
+
+<a href="{% url 'accounts:register' %}"
+class="p-4 rounded-xl bg-green-700 text-white text-center">
+
+إنشاء حساب
+
+</a>
+
+
+
+{% endif %}
+
+
+
+
+
+<a href="https://wa.me/{{ site_settings.whatsapp }}"
+target="_blank"
+class="flex items-center gap-3 p-4 rounded-xl bg-green-700 text-white">
+
+<i class="fa-brands fa-whatsapp text-xl"></i>
+
+WhatsApp
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</div>

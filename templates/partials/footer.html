@@ -1,3 +1,327 @@
-<footer class="bg-green-900 text-white py-10 text-center">
-    <p>© 2026 مشتل الأطلس البليدي</p>
+<footer class="bg-[#0b3d2e] text-white mt-24">
+
+<div class="max-w-7xl mx-auto px-6 py-16">
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
+
+<!-- ==========================
+        Logo
+========================== -->
+
+<div>
+
+<div class="flex items-center gap-4 mb-5">
+
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-white flex items-center justify-center shadow-lg">
+
+{% if site_settings and site_settings.logo %}
+
+<img
+    src="{{ site_settings.logo.url }}"
+    alt="{{ site_settings.site_name_ar }}"
+    class="w-full h-full object-cover">
+
+{% else %}
+
+<i class="fa-solid fa-tree text-3xl text-green-700"></i>
+
+{% endif %}
+
+</div>
+
+<div>
+
+<h2 class="text-3xl font-bold">
+
+{% if site_settings %}
+
+{{ site_settings.site_name_ar }}
+
+{% else %}
+
+Atlas Nursery
+
+{% endif %}
+
+</h2>
+
+<p class="text-green-200 text-sm mt-1">
+
+{% if site_settings %}
+
+{{ site_settings.site_name_fr }}
+
+{% else %}
+
+Premium Nursery
+
+{% endif %}
+
+</p>
+
+</div>
+
+</div>
+
+<p class="text-green-100 leading-8">
+
+متخصصون في بيع الأشجار المثمرة،
+وأشجار الزينة، والنباتات، والخدمات الزراعية
+بأفضل جودة وأسعار مناسبة.
+
+</p>
+
+</div>
+
+<!-- ==========================
+        Quick Links
+========================== -->
+
+<div>
+
+<h3 class="font-bold text-xl mb-5">
+
+روابط سريعة
+
+</h3>
+
+<ul class="space-y-3">
+
+<li>
+
+<a href="/" class="hover:text-green-300 transition">
+
+الرئيسية
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/products/" class="hover:text-green-300 transition">
+
+المنتجات
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/services/" class="hover:text-green-300 transition">
+
+الخدمات
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/about/" class="hover:text-green-300 transition">
+
+من نحن
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/contact/" class="hover:text-green-300 transition">
+
+اتصل بنا
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- ==========================
+        Contact
+========================== -->
+
+<div>
+
+<h3 class="font-bold text-xl mb-5">
+
+تواصل معنا
+
+</h3>
+
+<div class="space-y-4">
+
+{% if site_settings.address %}
+
+<p class="flex items-start gap-3">
+
+<i class="fa-solid fa-location-dot mt-1"></i>
+
+<span>
+
+{{ site_settings.address }}
+
+</span>
+
+</p>
+
+{% endif %}
+
+{% if site_settings.phone %}
+
+<p class="flex items-center gap-3">
+
+<i class="fa-solid fa-phone"></i>
+
+<span>
+
+{{ site_settings.phone }}
+
+</span>
+
+</p>
+
+{% endif %}
+
+{% if site_settings.email %}
+
+<p class="flex items-center gap-3">
+
+<i class="fa-solid fa-envelope"></i>
+
+<span>
+
+{{ site_settings.email }}
+
+</span>
+
+</p>
+
+{% endif %}
+</div>
+
+</div>
+
+<!-- ==========================
+        Social Media
+========================== -->
+
+<div>
+
+<h3 class="font-bold text-xl mb-5">
+
+تابعنا
+
+</h3>
+
+<div class="flex flex-wrap gap-4 text-2xl">
+
+{% if site_settings.facebook %}
+<a href="{{ site_settings.facebook }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-facebook"></i>
+
+</a>
+{% endif %}
+
+{% if site_settings.instagram %}
+<a href="{{ site_settings.instagram }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+{% endif %}
+
+{% if site_settings.tiktok %}
+<a href="{{ site_settings.tiktok }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-tiktok"></i>
+
+</a>
+{% endif %}
+
+{% if site_settings.youtube %}
+<a href="{{ site_settings.youtube }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-youtube"></i>
+
+</a>
+{% endif %}
+
+{% if site_settings.linkedin %}
+<a href="{{ site_settings.linkedin }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-linkedin"></i>
+
+</a>
+{% endif %}
+
+{% if site_settings.whatsapp %}
+<a href="https://wa.me/{{ site_settings.whatsapp }}"
+   target="_blank"
+   class="hover:text-green-300 transition">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+        Copyright
+========================== -->
+
+<div class="border-t border-green-700 mt-12 pt-8">
+
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+<p class="text-green-200 text-center md:text-start">
+
+© {% now "Y" %}
+
+{% if site_settings %}
+
+{{ site_settings.site_name_ar }}
+
+{% else %}
+
+Atlas Nursery
+
+{% endif %}
+
+- جميع الحقوق محفوظة.
+
+</p>
+
+<div class="text-green-300 text-sm">
+
+تم تطوير الموقع بعناية ❤️
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </footer>

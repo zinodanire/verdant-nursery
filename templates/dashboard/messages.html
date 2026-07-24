@@ -1,0 +1,111 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}
+الرسائل
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">
+    رسائل العملاء
+</h1>
+
+<div class="bg-white rounded-xl shadow overflow-hidden">
+
+    <table class="w-full text-right">
+
+        <thead class="bg-green-700 text-white">
+
+            <tr>
+
+                <th class="p-4">الاسم</th>
+
+                <th class="p-4">البريد الإلكتروني</th>
+
+                <th class="p-4">التاريخ</th>
+
+                <th class="p-4">الحالة</th>
+
+                <th class="p-4">الإجراءات</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for message in messages_list %}
+
+            <tr class="border-b hover:bg-gray-50">
+
+                <td class="p-4">
+                    {{ message.name }}
+                </td>
+
+                <td class="p-4">
+                    {{ message.email }}
+                </td>
+
+                <td class="p-4">
+                    {{ message.created_at|date:"Y-m-d H:i" }}
+                </td>
+
+                <td class="p-4">
+
+                    {% if message.is_read %}
+
+                        <span class="text-green-700 font-bold">
+                            تمت القراءة
+                        </span>
+
+                    {% else %}
+
+                        <span class="text-red-600 font-bold">
+                            جديدة
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td class="p-4">
+
+                    <a href="{% url 'dashboard_message_detail' message.id %}"
+                       class="bg-blue-600 text-white px-3 py-2 rounded-lg">
+
+                        عرض
+
+                    </a>
+
+                    <a href="{% url 'dashboard_message_delete' message.id %}"
+                       class="bg-red-600 text-white px-3 py-2 rounded-lg mr-2">
+
+                        حذف
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="5" class="text-center p-8 text-gray-500">
+
+                    لا توجد رسائل.
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

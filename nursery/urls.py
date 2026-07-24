@@ -1,107 +1,83 @@
 from django.contrib import admin
-
 from django.urls import path, include
-
-from django.conf.urls.i18n import i18n_patterns
-
 from django.conf import settings
-
 from django.conf.urls.static import static
-
-
-
+from django.conf.urls.i18n import i18n_patterns
 
 
 urlpatterns = [
 
     path(
         "i18n/",
-        include("django.conf.urls.i18n")
+        include("django.conf.urls.i18n"),
     ),
 
 ]
 
 
-
-
-
-
 urlpatterns += i18n_patterns(
 
-
-    path(
-        "admin/",
-        admin.site.urls
-    ),
-
-
-
+    # =============================
+    # Home
+    # =============================
     path(
         "",
-        include("core.urls")
+        include("dashboard.core.urls"),
     ),
 
+    # =============================
+    # Admin
+    # =============================
+    path(
+        "admin/",
+        admin.site.urls,
+    ),
 
-
+    # =============================
+    # Products
+    # =============================
     path(
         "products/",
-        include("products.urls")
+        include("products.urls"),
     ),
 
-
-
+    # =============================
+    # Cart
+    # =============================
     path(
         "cart/",
-        include("cart.urls")
+        include("cart.urls"),
     ),
 
-
-
+    # =============================
+    # Orders
+    # =============================
     path(
         "orders/",
-        include("orders.urls")
+        include("orders.urls"),
     ),
 
-
-
+    # =============================
+    # Accounts
+    # =============================
     path(
         "accounts/",
-        include("accounts.urls")
+        include("accounts.urls"),
     ),
 
-
-
+    # =============================
+    # Dashboard
+    # =============================
     path(
-        "dashboard/",
-        include("dashboard.urls")
+        "redouane-panel-94KxT8vL/",
+        include("dashboard.urls"),
     ),
-
 
 )
 
 
-
-
-
-
-
 if settings.DEBUG:
-
-
     urlpatterns += static(
-
         settings.MEDIA_URL,
-
-        document_root=settings.MEDIA_ROOT
-
-    )
-
-
-
-    urlpatterns += static(
-
-        settings.STATIC_URL,
-
-        document_root=settings.STATIC_ROOT
-
+        document_root=settings.MEDIA_ROOT,
     )

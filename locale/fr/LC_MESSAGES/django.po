@@ -1,27 +1,34 @@
-#
 msgid ""
 msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "مشتل الأطلس"
-msgstr "Pépinière Atlas"
-
-msgid "البليدي"
-msgstr "Blida"
-
-msgid "الرئيسية"
+msgid "Home"
 msgstr "Accueil"
 
-msgid "المنتجات"
+msgid "Products"
 msgstr "Produits"
 
-msgid "خدماتنا"
-msgstr "Nos services"
-
-msgid "من نحن"
-msgstr "À propos"
-
-msgid "اتصل بنا"
+msgid "Contact"
 msgstr "Contact"
 
-msgid "واتساب"
-msgstr "WhatsApp"
+msgid "Cart"
+msgstr "Panier"
+
+msgid "Login"
+msgstr "Connexion"
+
+msgid "Register"
+msgstr "Créer un compte"
+
+msgid "Search"
+msgstr "Recherche"
+
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+msgid "Price"
+msgstr "Prix"
+
+msgid "Description"
+msgstr "Description"

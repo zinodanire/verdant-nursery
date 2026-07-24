@@ -1,11 +1,8 @@
 {% extends "base.html" %}
 
-
 {% block title %}
 السلة | Verdant Legacy
 {% endblock %}
-
-
 
 {% block content %}
 
@@ -13,32 +10,24 @@
 
 <div class="max-w-6xl mx-auto px-6">
 
-
 <h1 class="text-4xl font-bold text-[#012d1d] mb-10">
 سلة المشتريات
 </h1>
 
-
-
 {% if items %}
 
-
 <div class="space-y-6">
-
 
 {% for item in items %}
 
 <div class="bg-white rounded-3xl shadow p-6 flex flex-col md:flex-row justify-between items-center gap-6">
 
-
 <div class="flex items-center gap-6">
-
 
 <img
 src="{{ item.product.image.url }}"
 class="w-32 h-32 rounded-2xl object-cover"
 >
-
 
 <div>
 
@@ -46,59 +35,37 @@ class="w-32 h-32 rounded-2xl object-cover"
 {{ item.product.name_ar }}
 </h2>
 
-
 <p class="text-green-700 font-bold mt-2">
 {{ item.product.price }} دج
 </p>
 
-
 </div>
 
 </div>
-
-
-
 
 <div class="flex items-center gap-4">
 
-
-<form method="POST" action="{% url 'update_cart' item.id %}">
+<form method="POST" action="{% url 'cart:update_cart' item.id %}">
 
 {% csrf_token %}
 
-
 <input
-
 type="number"
-
 name="quantity"
-
 value="{{ item.quantity }}"
-
 min="{{ item.product.minimum_order_quantity }}"
-
 max="{{ item.product.stock }}"
-
 class="w-24 border rounded-xl px-3 py-2"
-
 >
-
 
 <button
-
+type="submit"
 class="bg-green-700 text-white px-4 py-2 rounded-xl"
-
 >
-
 تحديث
-
 </button>
 
-
 </form>
-
-
-
 
 <div class="font-bold text-xl">
 
@@ -106,38 +73,22 @@ class="bg-green-700 text-white px-4 py-2 rounded-xl"
 
 </div>
 
-
-
-
 <a
-
-href="{% url 'remove_from_cart' item.id %}"
-
+href="{% url 'cart:remove_from_cart' item.id %}"
 class="bg-red-600 text-white px-4 py-2 rounded-xl"
-
 >
-
 حذف
-
 </a>
 
-
 </div>
 
-
 </div>
-
 
 {% endfor %}
 
-
 </div>
 
-
-
-
 <div class="mt-10 bg-white rounded-3xl shadow p-8">
-
 
 <h2 class="text-3xl font-bold">
 
@@ -151,26 +102,16 @@ class="bg-red-600 text-white px-4 py-2 rounded-xl"
 
 </h2>
 
-
 <a
-
-href="{% url 'checkout' %}"
-
+href="{% url 'orders:checkout' %}"
 class="inline-block mt-6 bg-[#012d1d] text-white px-8 py-3 rounded-xl"
-
 >
-
 إتمام الطلب
-
 </a>
-
 
 </div>
 
-
-
 {% else %}
-
 
 <div class="bg-white rounded-3xl p-10 text-center shadow">
 
@@ -178,20 +119,16 @@ class="inline-block mt-6 bg-[#012d1d] text-white px-8 py-3 rounded-xl"
 السلة فارغة
 </h2>
 
-<a href="/products/" class="text-green-700">
+<a href="{% url 'products:product_list' %}" class="text-green-700">
 العودة للمنتجات
 </a>
 
 </div>
 
-
 {% endif %}
-
-
 
 </div>
 
 </section>
-
 
 {% endblock %}

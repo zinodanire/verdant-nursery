@@ -18,11 +18,21 @@
 <section class="relative h-[750px] overflow-hidden">
 
 
-    <img
-        src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2000&q=90"
-        class="absolute inset-0 w-full h-full object-cover"
-        alt="Nursery">
+    {% if site_settings.hero_image %}
 
+<img
+    src="{{ site_settings.hero_image.url }}"
+    class="absolute inset-0 w-full h-full object-cover"
+    alt="{{ site_settings.site_name_ar }}">
+
+{% else %}
+
+<img
+    src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2000&q=90"
+    class="absolute inset-0 w-full h-full object-cover"
+    alt="Nursery">
+
+{% endif %}
 
     <div class="absolute inset-0 bg-black/50"></div>
 
@@ -34,12 +44,20 @@
         <div class="text-white max-w-3xl">
 
 
+         <span class="uppercase tracking-[0.35em] text-green-300 font-semibold">
 
-            <span class="uppercase tracking-[0.35em] text-green-300">
+{% if site_settings %}
 
-                {% translate "Premium Nursery" %}
+{{ site_settings.site_name_ar }}
 
-            </span>
+{% else %}
+
+{% translate "Premium Nursery" %}
+
+{% endif %}
+
+</span>
+            
 
 
 
@@ -89,14 +107,18 @@
 
 
 
-                <a href="/custom-request/"
-                   class="border border-white px-8 py-4 rounded-xl hover:bg-white hover:text-black transition">
+                {% if site_settings.orders_enabled %}
 
+<a
+    href="{% url 'orders:custom_request' %}"
+    class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-bold transition">
 
-                    {% translate "طلب خاص" %}
+🌳 {% translate "طلب شجرة غير متوفرة" %}
 
+</a>
 
-                </a>
+{% endif %}
+    
 
 
 
@@ -1076,20 +1098,14 @@ class="h-56 w-full object-cover">
 
 
 
+<div class="mt-6 flex justify-center">
+    <a href="{% url 'orders:custom_request' %}"
+       class="inline-flex items-center justify-center border border-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-[#012d1d] transition duration-300">
 
-<a href="/custom-request/"
-class="inline-block mt-10 bg-green-600 hover:bg-green-700 px-10 py-4 rounded-xl font-bold transition">
+        {% translate "طلب خاص" %}
 
-
-
-{% translate "إرسال طلب خاص" %}
-
-
-
-</a>
-
-
-
+    </a>
+</div>
 
 
 </div>
@@ -1108,7 +1124,7 @@ class="inline-block mt-10 bg-green-600 hover:bg-green-700 px-10 py-4 rounded-xl 
 <!-- WHATSAPP -->
 
 
-<a href="https://wa.me/213000000000"
+<a href="https://wa.me/213779622409"
 class="fixed bottom-6 right-6 w-16 h-16 rounded-full bg-green-600 text-white flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition">
 
 
@@ -1253,18 +1269,6 @@ Verdant Legacy
 
 
 
-<li>
-
-<a href="/custom-request/" class="hover:text-white transition">
-
-
-{% translate "طلب خاص" %}
-
-
-</a>
-
-</li>
-
 
 
 
@@ -1323,59 +1327,37 @@ Verdant Legacy
 
 
 
+<div class="flex items-center justify-center gap-5 mt-6">
 
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=100087469376995"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center hover:scale-110 transition duration-300">
 
+        <i class="fa-brands fa-facebook-f"></i>
 
+    </a>
 
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/pepiniere_atlas_blidi?igsh=MXdpd2k2Z2UzYWwyNA=="
+       target="_blank"
+       rel="noopener noreferrer"
+       class="w-11 h-11 rounded-full bg-pink-600 text-white flex items-center justify-center hover:scale-110 transition duration-300">
 
-<div class="flex gap-5 text-3xl">
+        <i class="fa-brands fa-instagram"></i>
 
+    </a>
 
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@redouanetchalabi09?_r=1&_t=ZN-980dgGee9Re"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition duration-300">
 
+        <i class="fa-brands fa-tiktok"></i>
 
-
-<a href="#"
-class="hover:text-blue-400 transition">
-
-
-<i class="fab fa-facebook"></i>
-
-
-</a>
-
-
-
-
-
-
-<a href="#"
-class="hover:text-pink-400 transition">
-
-
-<i class="fab fa-instagram"></i>
-
-
-</a>
-
-
-
-
-
-
-<a href="#"
-class="hover:text-gray-300 transition">
-
-
-<i class="fab fa-tiktok"></i>
-
-
-</a>
-
-
-
-
-
-
+    </a>
 
 </div>
 
@@ -1385,7 +1367,11 @@ class="hover:text-gray-300 transition">
 
 
 
-<p class="mt-8 text-green-100">
+
+
+
+
+
 
 
 

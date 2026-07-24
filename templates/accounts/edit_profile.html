@@ -1,0 +1,142 @@
+```html
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+{% trans "تعديل الحساب" %} | Verdant Legacy
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-[#f7f8f4] py-16">
+
+    <div class="max-w-3xl mx-auto px-6">
+
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+            <div class="bg-[#12372A] px-8 py-8">
+
+                <h1 class="text-3xl font-bold text-white">
+                    {% trans "تعديل الحساب" %}
+                </h1>
+
+                <p class="text-green-100 mt-2">
+                    {% trans "يمكنك تعديل معلوماتك الشخصية." %}
+                </p>
+
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="p-8 space-y-8">
+
+                {% csrf_token %}
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="rounded-xl px-5 py-4 bg-green-100 text-green-800">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+                {% if user_form.non_field_errors %}
+
+                    <div class="rounded-xl bg-red-100 text-red-700 p-4">
+
+                        {{ user_form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-[#12372A] mb-5">
+                        {% trans "المعلومات الشخصية" %}
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+
+                        <div>
+                            <label class="font-semibold mb-2 block">
+                                {{ user_form.first_name.label }}
+                            </label>
+                            {{ user_form.first_name }}
+                            {{ user_form.first_name.errors }}
+                        </div>
+
+                        <div>
+                            <label class="font-semibold mb-2 block">
+                                {{ user_form.last_name.label }}
+                            </label>
+                            {{ user_form.last_name }}
+                            {{ user_form.last_name.errors }}
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="font-semibold mb-2 block">
+                                {{ user_form.email.label }}
+                            </label>
+                            {{ user_form.email }}
+                            {{ user_form.email.errors }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-[#12372A] mb-5">
+                        {% trans "معلومات التواصل" %}
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+
+                        <div>
+                            <label class="font-semibold mb-2 block">
+                                {{ phone_form.phone.label }}
+                            </label>
+                            {{ phone_form.phone }}
+                            {{ phone_form.phone.errors }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+
+                    <button
+                        type="submit"
+                        class="bg-[#12372A] hover:bg-[#0d291f] text-white font-bold px-8 py-3 rounded-xl transition"
+                    >
+                        {% trans "حفظ التعديلات" %}
+                    </button>
+
+                    <a
+                        href="{% url 'accounts:profile' %}"
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-8 py-3 rounded-xl transition"
+                    >
+                        {% trans "إلغاء" %}
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

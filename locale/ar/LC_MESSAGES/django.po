@@ -1,27 +1,34 @@
-#
 msgid ""
 msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "مشتل الأطلس"
-msgstr "مشتل الأطلس"
-
-msgid "البليدي"
-msgstr "البليدي"
-
-msgid "الرئيسية"
+msgid "Home"
 msgstr "الرئيسية"
 
-msgid "المنتجات"
+msgid "Products"
 msgstr "المنتجات"
 
-msgid "خدماتنا"
-msgstr "خدماتنا"
-
-msgid "من نحن"
-msgstr "من نحن"
-
-msgid "اتصل بنا"
+msgid "Contact"
 msgstr "اتصل بنا"
 
-msgid "واتساب"
-msgstr "واتساب"
+msgid "Cart"
+msgstr "السلة"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Register"
+msgstr "إنشاء حساب"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Add to cart"
+msgstr "إضافة إلى السلة"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Description"
+msgstr "الوصف"

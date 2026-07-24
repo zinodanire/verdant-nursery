@@ -9,28 +9,18 @@
 
 {% block content %}
 
-<section class="min-h-screen flex items-center justify-center bg-[#fbf9f6] px-6">
+
+<section class="min-h-screen bg-gray-50 flex items-center justify-center py-20">
 
 
-<div class="bg-white shadow-xl rounded-3xl p-10 w-full max-w-md">
+<div class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-lg">
 
 
 <h1 class="text-3xl font-bold text-green-900 text-center mb-8">
-لوحة تحكم المشتلة
+
+تسجيل الدخول
+
 </h1>
-
-
-
-{% if error %}
-
-<div class="bg-red-100 text-red-700 p-3 rounded-xl mb-5 text-center">
-
-{{ error }}
-
-</div>
-
-{% endif %}
-
 
 
 
@@ -42,32 +32,43 @@
 
 <div class="mb-5">
 
-<label class="block mb-2 font-semibold">
-اسم المستخدم
+
+<label class="block mb-2 text-gray-700 font-medium">
+
+البريد الإلكتروني
+
 </label>
+
 
 <input
 
-type="text"
+type="email"
 
-name="username"
+name="email"
 
-class="w-full border rounded-xl px-4 py-3"
+placeholder="example@email.com"
 
 required
 
+class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+
 >
+
 
 </div>
 
 
 
 
-<div class="mb-6">
+<div class="mb-5">
 
-<label class="block mb-2 font-semibold">
+
+<label class="block mb-2 text-gray-700 font-medium">
+
 كلمة المرور
+
 </label>
+
 
 <input
 
@@ -75,13 +76,17 @@ type="password"
 
 name="password"
 
-class="w-full border rounded-xl px-4 py-3"
+placeholder="********"
 
 required
 
+class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+
 >
 
+
 </div>
+
 
 
 
@@ -90,11 +95,11 @@ required
 
 type="submit"
 
-class="w-full bg-green-700 hover:bg-green-900 text-white py-3 rounded-xl font-bold transition"
+class="w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800 transition font-bold"
 
 >
 
-دخول
+تسجيل الدخول
 
 </button>
 
@@ -103,10 +108,37 @@ class="w-full bg-green-700 hover:bg-green-900 text-white py-3 rounded-xl font-bo
 </form>
 
 
+
+
+
+<p class="text-center mt-6 text-gray-600">
+
+
+ليس لديك حساب؟
+
+
+<a
+
+href="{% url 'accounts:register' %}"
+
+class="text-green-700 font-bold"
+
+>
+
+إنشاء حساب
+
+</a>
+
+
+</p>
+
+
+
 </div>
 
 
 </section>
+
 
 
 {% endblock %}

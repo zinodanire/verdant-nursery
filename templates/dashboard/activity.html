@@ -1,0 +1,128 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block content %}
+
+<div class="p-6">
+
+
+<h1 class="text-2xl font-bold mb-6">
+سجل النشاط
+</h1>
+
+
+<div class="overflow-x-auto">
+
+
+<table class="w-full border">
+
+
+<thead>
+
+<tr class="bg-gray-100">
+
+<th class="p-3 border">
+المستخدم
+</th>
+
+
+<th class="p-3 border">
+العملية
+</th>
+
+
+<th class="p-3 border">
+التفاصيل
+</th>
+
+
+<th class="p-3 border">
+IP
+</th>
+
+
+<th class="p-3 border">
+التاريخ
+</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+{% for log in logs %}
+
+<tr>
+
+
+<td class="p-3 border">
+
+{{ log.user }}
+
+</td>
+
+
+<td class="p-3 border">
+
+{{ log.get_action_display }}
+
+</td>
+
+
+<td class="p-3 border">
+
+{{ log.description }}
+
+</td>
+
+
+<td class="p-3 border">
+
+{{ log.ip_address }}
+
+</td>
+
+
+<td class="p-3 border">
+
+{{ log.created_at }}
+
+</td>
+
+
+</tr>
+
+
+{% empty %}
+
+<tr>
+
+<td colspan="5" class="p-4 text-center">
+
+لا يوجد نشاط
+
+</td>
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+{% endblock %}

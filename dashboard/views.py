@@ -1,67 +1,227 @@
-from functools import wraps
-
 from django.shortcuts import (
     render,
-    get_object_or_404,
     redirect,
+    get_object_or_404,
 )
 
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
+from django.http import HttpResponse
+
+from django.contrib.auth import (
+    authenticate,
+    login,
+    logout,
+)
+
 from django.contrib import messages
+
+from django.db.models import (
+    Sum,
+    Count,
+)
+
+from django.db.models.functions import TruncMonth
+
+from django.utils import timezone
+
+from functools import wraps
 
 from products.models import (
     Product,
     Category,
 )
 
-from orders.models import Order
+from orders.models import (
+    Order,
+    CustomRequest,
+)
+
+from .models import (
+    ActivityLog,
+    SiteSettings,
+    Expense,
+)
 
 from .forms import (
     ProductForm,
+    CategoryForm,
     SiteSettingsForm,
+    ProductImageFormSet,
+    ProductVideoForm,
+    ProductBulkPriceFormSet,
 )
 
-from .models import SiteSettings
-
-
 # ==================================================
-# SELLER PERMISSION
+# DASHBOARD PERMISSION
 # ==================================================
 
-def seller_required(view_func):
+def admin_required(view_func):
 
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
 
-        if not request.user.is_superuser:
-            raise PermissionDenied
+        if not request.user.is_authenticated:
 
-        return view_func(request, *args, **kwargs)
+            return redirect(
+                "dashboard_login"
+            )
+
+
+        if not request.user.is_staff:
+
+            logout(request)
+
+            return redirect(
+                "dashboard_login"
+            )
+
+
+        return view_func(
+            request,
+            *args,
+            **kwargs
+        )
+
 
     return wrapper
+
+
+
+
+
+# ==================================================
+# LOGIN
+# ==================================================
+
+def dashboard_login(request):
+
+    if request.user.is_authenticated and request.user.is_staff:
+
+        return redirect(
+            "dashboard"
+        )
+
+
+    if request.method == "POST":
+
+        username = request.POST.get(
+            "username"
+        )
+
+        password = request.POST.get(
+            "password"
+        )
+
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password,
+        )
+
+
+        if user and user.is_staff:
+
+            login(
+                request,
+                user
+            )
+
+
+            return redirect(
+                "dashboard"
+            )
+
+
+        messages.error(
+            request,
+            "بيانات الدخول غير صحيحة."
+        )
+
+
+    return render(
+        request,
+        "dashboard/login.html"
+    )
+
+
+
+
+
+# ==================================================
+# LOGOUT
+# ==================================================
+
+@admin_required
+def dashboard_logout(request):
+
+    logout(request)
+
+
+    return redirect(
+        "dashboard_login"
+    )
+
+
+
 
 
 # ==================================================
 # DASHBOARD HOME
 # ==================================================
-
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def dashboard_home(request):
+
+    # ==========================
+    # COUNTERS
+    # ==========================
 
     products_count = Product.objects.count()
 
     orders_count = Order.objects.count()
 
-    total_sales = sum(
-        order.total_price
-        for order in Order.objects.all()
-    )
+    custom_requests_count = CustomRequest.objects.count()
+
+    # ==========================
+    # SALES
+    # ==========================
+
+    total_sales = Order.objects.aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
+
+    # ==========================
+    # EXPENSES
+    # ==========================
+
+    total_expenses = Expense.objects.aggregate(
+        total=Sum("amount")
+    )["total"] or 0
+
+    # ==========================
+    # NET PROFIT
+    # ==========================
+
+    net_profit = total_sales - total_expenses
+
+    # ==========================
+    # LATEST ORDERS
+    # ==========================
 
     latest_orders = Order.objects.order_by(
         "-created_at"
     )[:5]
+
+    # ==========================
+    # LATEST CUSTOM REQUESTS
+    # ==========================
+
+    latest_custom_requests = CustomRequest.objects.order_by(
+        "-id"
+    )[:5]
+
+    # ==========================
+    # RENDER
+    # ==========================
 
     return render(
         request,
@@ -69,68 +229,79 @@ def dashboard_home(request):
         {
             "products_count": products_count,
             "orders_count": orders_count,
+            "custom_requests_count": custom_requests_count,
+
             "total_sales": total_sales,
+            "total_expenses": total_expenses,
+            "net_profit": net_profit,
+
             "latest_orders": latest_orders,
+            "latest_custom_requests": latest_custom_requests,
         }
     )
-
-
 # ==================================================
-# ORDERS LIST
+# ORDERS
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def orders_list(request):
 
-    orders = Order.objects.order_by(
+    orders = Order.objects.all().order_by(
         "-created_at"
     )
 
-    search = request.GET.get("search")
+
+    search = request.GET.get(
+        "search"
+    )
+
 
     if search:
+
         orders = orders.filter(
             customer_name__icontains=search
         )
 
-    if request.method == "POST":
 
-        order = get_object_or_404(
-            Order,
-            id=request.POST.get("order_id")
-        )
-
-        order.status = request.POST.get("status")
-
-        order.save()
-
-        messages.success(
-            request,
-            "تم تحديث حالة الطلب بنجاح."
-        )
-
-        return redirect(
-            "dashboard_orders"
-        )
 
     stats = {
 
-        "pending": Order.objects.filter(
-            status="pending"
-        ).count(),
+        "pending":
+            Order.objects.filter(
+                status="pending"
+            ).count(),
 
-        "confirmed": Order.objects.filter(
-            status="confirmed"
-        ).count(),
 
-        "cancelled": Order.objects.filter(
-            status="cancelled"
-        ).count(),
+        "confirmed":
+            Order.objects.filter(
+                status="confirmed"
+            ).count(),
 
-        "total": Order.objects.count(),
+
+        "shipping":
+            Order.objects.filter(
+                status="shipping"
+            ).count(),
+
+
+        "completed":
+            Order.objects.filter(
+                status="completed"
+            ).count(),
+
+
+        "cancelled":
+            Order.objects.filter(
+                status="cancelled"
+            ).count(),
+
+
+        "total":
+            Order.objects.count(),
 
     }
+
+
 
     return render(
         request,
@@ -140,18 +311,19 @@ def orders_list(request):
             "stats": stats,
         }
     )
-    # ==================================================
-# ORDER DETAIL
-# ==================================================
 
-@login_required(login_url="login")
-@seller_required
+
+
+
+
+@admin_required
 def order_detail(request, order_id):
 
     order = get_object_or_404(
         Order,
         id=order_id
     )
+
 
     return render(
         request,
@@ -162,18 +334,54 @@ def order_detail(request, order_id):
     )
 
 
-# ==================================================
-# PRINT ORDER
-# ==================================================
 
-@login_required(login_url="login")
-@seller_required
+
+
+@admin_required
+def order_delete(request, order_id):
+
+    order = get_object_or_404(
+        Order,
+        id=order_id
+    )
+
+
+    if request.method == "POST":
+
+        order.delete()
+
+
+        messages.success(
+            request,
+            "تم حذف الطلب."
+        )
+
+
+        return redirect(
+            "dashboard_orders"
+        )
+
+
+    return render(
+        request,
+        "dashboard/order_delete.html",
+        {
+            "order": order
+        }
+    )
+
+
+
+
+
+@admin_required
 def print_order(request, order_id):
 
     order = get_object_or_404(
         Order,
         id=order_id
     )
+
 
     return render(
         request,
@@ -182,25 +390,29 @@ def print_order(request, order_id):
             "order": order
         }
     )
-
-
-# ==================================================
+    # ==================================================
 # PRODUCTS LIST
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def products_list(request):
 
-    products = Product.objects.all()
+    products = Product.objects.all().order_by(
+        "-id"
+    )
 
-    search = request.GET.get("search")
+
+    search = request.GET.get(
+        "search"
+    )
+
 
     if search:
 
         products = products.filter(
             name_ar__icontains=search
         )
+
 
     return render(
         request,
@@ -209,12 +421,16 @@ def products_list(request):
             "products": products
         }
     )
-    # ==================================================
+
+
+
+
+
+# ==================================================
 # CREATE PRODUCT
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def product_create(request):
 
     if request.method == "POST":
@@ -224,38 +440,108 @@ def product_create(request):
             request.FILES
         )
 
-        if form.is_valid():
+        image_formset = ProductImageFormSet(
+            request.POST,
+            request.FILES
+        )
 
-            form.save()
+        bulk_formset = ProductBulkPriceFormSet(
+            request.POST
+        )
+
+        video_form = ProductVideoForm(
+            request.POST,
+            request.FILES
+        )
+
+
+        if (
+            form.is_valid()
+            and image_formset.is_valid()
+            and bulk_formset.is_valid()
+            and video_form.is_valid()
+        ):
+
+
+            product = form.save()
+
+
+            image_formset.instance = product
+            image_formset.save()
+
+
+            bulk_formset.instance = product
+            bulk_formset.save()
+
+
+            video = video_form.save(
+                commit=False
+            )
+
+
+            video.product = product
+
+
+            if video.video:
+
+                video.save()
+
+
+
+            ActivityLog.objects.create(
+                user=request.user,
+                action="create",
+                description=f"تم إضافة المنتج: {product.name_ar}",
+                ip_address=request.META.get(
+                    "REMOTE_ADDR"
+                ),
+            )
+
 
             messages.success(
                 request,
-                "تمت إضافة المنتج بنجاح."
+                "تمت إضافة المنتج."
             )
+
 
             return redirect(
                 "dashboard_products"
             )
 
+
+
     else:
 
         form = ProductForm()
+
+        image_formset = ProductImageFormSet()
+
+        bulk_formset = ProductBulkPriceFormSet()
+
+        video_form = ProductVideoForm()
+
+
 
     return render(
         request,
         "dashboard/product_create.html",
         {
-            "form": form
+            "form": form,
+            "image_formset": image_formset,
+            "bulk_formset": bulk_formset,
+            "video_form": video_form,
         }
     )
+
+
+
 
 
 # ==================================================
 # UPDATE PRODUCT
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def product_update(request, product_id):
 
     product = get_object_or_404(
@@ -263,7 +549,17 @@ def product_update(request, product_id):
         id=product_id
     )
 
+
+    video_instance = getattr(
+        product,
+        "video",
+        None
+    )
+
+
+
     if request.method == "POST":
+
 
         form = ProductForm(
             request.POST,
@@ -271,41 +567,128 @@ def product_update(request, product_id):
             instance=product
         )
 
-        if form.is_valid():
 
-            form.save()
+        image_formset = ProductImageFormSet(
+            request.POST,
+            request.FILES,
+            instance=product
+        )
+
+
+        bulk_formset = ProductBulkPriceFormSet(
+            request.POST,
+            instance=product
+        )
+
+
+        video_form = ProductVideoForm(
+            request.POST,
+            request.FILES,
+            instance=video_instance
+        )
+
+
+
+        if (
+            form.is_valid()
+            and image_formset.is_valid()
+            and bulk_formset.is_valid()
+            and video_form.is_valid()
+        ):
+
+
+            product = form.save()
+
+
+            image_formset.save()
+
+            bulk_formset.save()
+
+
+
+            video = video_form.save(
+                commit=False
+            )
+
+
+            video.product = product
+
+
+            if video.video:
+
+                video.save()
+
+
+
+            ActivityLog.objects.create(
+                user=request.user,
+                action="update",
+                description=f"تم تعديل المنتج: {product.name_ar}",
+                ip_address=request.META.get(
+                    "REMOTE_ADDR"
+                ),
+            )
+
+
 
             messages.success(
                 request,
-                "تم تعديل المنتج بنجاح."
+                "تم تحديث المنتج."
             )
+
 
             return redirect(
                 "dashboard_products"
             )
 
+
+
     else:
+
 
         form = ProductForm(
             instance=product
         )
+
+
+        image_formset = ProductImageFormSet(
+            instance=product
+        )
+
+
+        bulk_formset = ProductBulkPriceFormSet(
+            instance=product
+        )
+
+
+        video_form = ProductVideoForm(
+            instance=video_instance
+        )
+
+
+
 
     return render(
         request,
         "dashboard/product_create.html",
         {
             "form": form,
-            "edit": True
+            "image_formset": image_formset,
+            "bulk_formset": bulk_formset,
+            "video_form": video_form,
+            "edit": True,
         }
     )
+
+
+
 
 
 # ==================================================
 # DELETE PRODUCT
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def product_delete(request, product_id):
 
     product = get_object_or_404(
@@ -313,18 +696,39 @@ def product_delete(request, product_id):
         id=product_id
     )
 
+
     if request.method == "POST":
+
+
+        name = product.name_ar
+
 
         product.delete()
 
+
+
+        ActivityLog.objects.create(
+            user=request.user,
+            action="delete",
+            description=f"تم حذف المنتج: {name}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            ),
+        )
+
+
+
         messages.success(
             request,
-            "تم حذف المنتج بنجاح."
+            "تم حذف المنتج."
         )
+
 
         return redirect(
             "dashboard_products"
         )
+
+
 
     return render(
         request,
@@ -333,23 +737,21 @@ def product_delete(request, product_id):
             "product": product
         }
     )
-    # ==================================================
-# CATEGORIES
+
+
+
+
+
+# ==================================================
+# CATEGORIES LIST
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def categories_list(request):
 
-    categories = Category.objects.all().order_by("id")
+    categories = Category.objects.all()
 
-    search = request.GET.get("search")
 
-    if search:
-
-        categories = categories.filter(
-            name_ar__icontains=search
-        )
 
     return render(
         request,
@@ -360,29 +762,78 @@ def categories_list(request):
     )
 
 
-@login_required(login_url="login")
-@seller_required
+
+
+
+# ==================================================
+# CREATE CATEGORY
+# ==================================================
+
+@admin_required
 def category_create(request):
 
     if request.method == "POST":
 
-        Category.objects.create(
-            name_ar=request.POST.get("name_ar"),
-            name_fr=request.POST.get("name_fr"),
-            image=request.FILES.get("image")
+
+        form = CategoryForm(
+            request.POST,
+            request.FILES
         )
 
-        return redirect("dashboard_categories")
+
+        if form.is_valid():
+
+
+            category = form.save()
+
+
+
+            ActivityLog.objects.create(
+                user=request.user,
+                action="create",
+                description=f"تم إضافة التصنيف: {category.name_ar}",
+                ip_address=request.META.get(
+                    "REMOTE_ADDR"
+                ),
+            )
+
+
+
+            messages.success(
+                request,
+                "تمت إضافة التصنيف."
+            )
+
+
+
+            return redirect(
+                "dashboard_categories"
+            )
+
+
+    else:
+
+        form = CategoryForm()
+
+
 
     return render(
         request,
-        "dashboard/category_create.html"
+        "dashboard/category_create.html",
+        {
+            "form": form
+        }
     )
 
-    
 
-@login_required(login_url="login")
-@seller_required
+
+
+
+# ==================================================
+# DELETE CATEGORY
+# ==================================================
+
+@admin_required
 def category_delete(request, category_id):
 
     category = get_object_or_404(
@@ -390,18 +841,41 @@ def category_delete(request, category_id):
         id=category_id
     )
 
+
+
     if request.method == "POST":
+
+
+        name = category.name_ar
+
 
         category.delete()
 
+
+
+        ActivityLog.objects.create(
+            user=request.user,
+            action="delete",
+            description=f"تم حذف التصنيف: {name}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            ),
+        )
+
+
+
         messages.success(
             request,
-            "تم حذف القسم بنجاح."
+            "تم حذف التصنيف."
         )
+
+
 
         return redirect(
             "dashboard_categories"
         )
+
+
 
     return render(
         request,
@@ -414,78 +888,256 @@ def category_delete(request, category_id):
 # STATISTICS
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def statistics_view(request):
 
-    total_orders = Order.objects.count()
+    now = timezone.now()
 
-    total_sales = sum(
-        order.total_price
-        for order in Order.objects.all()
+    today = now.date()
+
+    month_start = today.replace(
+        day=1
     )
 
-    pending_orders = Order.objects.filter(
-        status="pending"
+    year_start = today.replace(
+        month=1,
+        day=1
+    )
+
+
+    orders = Order.objects.all()
+
+
+    completed_orders = orders.filter(
+        status="completed"
+    )
+
+
+
+    # ==============================
+    # ORDERS
+    # ==============================
+
+    total_orders = orders.count()
+
+
+    today_orders = orders.filter(
+        created_at__date=today
     ).count()
 
-    confirmed_orders = Order.objects.filter(
-        status="confirmed"
+
+    month_orders = orders.filter(
+        created_at__date__gte=month_start
     ).count()
 
-    cancelled_orders = Order.objects.filter(
-        status="cancelled"
+
+    year_orders = orders.filter(
+        created_at__date__gte=year_start
     ).count()
+
+
+
+    # ==============================
+    # SALES
+    # ==============================
+
+    total_sales = completed_orders.aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
+
+
+
+    today_sales = completed_orders.filter(
+        created_at__date=today
+    ).aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
+
+
+
+    month_sales = completed_orders.filter(
+        created_at__date__gte=month_start
+    ).aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
+
+
+
+    year_sales = completed_orders.filter(
+        created_at__date__gte=year_start
+    ).aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
+
+
+
+
+    # ==============================
+    # EXPENSES
+    # ==============================
+
+    total_expenses = Expense.objects.aggregate(
+        total=Sum("amount")
+    )["total"] or 0
+
+
+
+    month_expenses = Expense.objects.filter(
+    created_at__date__gte=month_start
+).aggregate(
+    total=Sum("amount")
+)["total"] or 0
+
+
+
+    net_profit = (
+        total_sales -
+        total_expenses
+    )
+
+
+
+    # ==============================
+    # TOP CUSTOMERS
+    # ==============================
+
+    top_customers = completed_orders.values(
+        "customer_name",
+        "phone"
+    ).annotate(
+        orders_count=Count("id"),
+        total_spent=Sum("total_price")
+    ).order_by(
+        "-total_spent"
+    )[:10]
+
+
+
+    # ==============================
+    # TOP PRODUCTS
+    # ==============================
+
+    from orders.models import OrderItem
+
+
+    top_products = OrderItem.objects.filter(
+        order__status="completed"
+    ).values(
+        "product_name"
+    ).annotate(
+        quantity=Sum("quantity")
+    ).order_by(
+        "-quantity"
+    )[:10]
+
+
+    
+        # ==============================
+    # MONTHLY CHART
+    # ==============================
+
+    monthly_sales = completed_orders.annotate(
+        month=TruncMonth("created_at")
+    ).values(
+        "month"
+    ).annotate(
+        total=Sum("total_price")
+    ).order_by("month")
+
+    chart_labels = [
+        item["month"].strftime("%m/%Y")
+        for item in monthly_sales
+    ]
+
+    chart_values = [
+        float(item["total"] or 0)
+        for item in monthly_sales
+    ]
 
     return render(
         request,
         "dashboard/statistics.html",
         {
             "total_orders": total_orders,
+            "today_orders": today_orders,
+            "month_orders": month_orders,
+            "year_orders": year_orders,
+
             "total_sales": total_sales,
-            "pending_orders": pending_orders,
-            "confirmed_orders": confirmed_orders,
-            "cancelled_orders": cancelled_orders,
-        }
-    )
-    # ==================================================
+            "today_sales": today_sales,
+            "month_sales": month_sales,
+            "year_sales": year_sales,
+
+            "total_expenses": total_expenses,
+            "month_expenses": month_expenses,
+            "net_profit": net_profit,
+
+            "top_customers": top_customers,
+            "top_products": top_products,
+
+            "monthly_sales": list(monthly_sales),
+            "chart_labels": chart_labels,
+            "chart_values": chart_values,
+            }
+   
+          )
+
+
+
+# ==================================================
 # SETTINGS
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
+@admin_required
 def settings_view(request):
 
-    settings, created = SiteSettings.objects.get_or_create(
+    settings_obj, created = SiteSettings.objects.get_or_create(
         id=1
     )
+
 
     if request.method == "POST":
 
         form = SiteSettingsForm(
             request.POST,
             request.FILES,
-            instance=settings
+            instance=settings_obj
         )
+
 
         if form.is_valid():
 
             form.save()
 
+
+            ActivityLog.objects.create(
+                user=request.user,
+                action="update",
+                description="تم تحديث إعدادات الموقع",
+                ip_address=request.META.get(
+                    "REMOTE_ADDR"
+                ),
+            )
+
+
             messages.success(
                 request,
-                "تم حفظ إعدادات الموقع بنجاح."
+                "تم حفظ الإعدادات."
             )
+
 
             return redirect(
                 "dashboard_settings"
             )
 
+
     else:
 
         form = SiteSettingsForm(
-            instance=settings
+            instance=settings_obj
         )
+
+
 
     return render(
         request,
@@ -495,36 +1147,392 @@ def settings_view(request):
         }
     )
 
+
+
+
+
 # ==================================================
-# DELETE ORDER
+# CUSTOM REQUESTS
 # ==================================================
 
-@login_required(login_url="login")
-@seller_required
-def order_delete(request, order_id):
+@admin_required
+def custom_requests_list(request):
 
-    order = get_object_or_404(
-        Order,
-        id=order_id
+    requests_list = CustomRequest.objects.all().order_by(
+        "-id"
     )
 
-    if request.method == "POST":
-
-        order.delete()
-
-        messages.success(
-            request,
-            "تم حذف الطلبية بنجاح."
-        )
-
-        return redirect(
-            "dashboard_orders"
-        )
 
     return render(
         request,
-        "dashboard/order_delete.html",
+        "dashboard/custom_requests.html",
         {
-            "order": order
+            "requests_list": requests_list
+        }
+    )
+
+
+
+
+
+# ==================================================
+# DELETE CUSTOM REQUEST
+# ==================================================
+
+@admin_required
+def custom_request_delete(request, request_id):
+
+    custom_request = get_object_or_404(
+        CustomRequest,
+        id=request_id
+    )
+
+
+    if request.method == "POST":
+
+        custom_request.delete()
+
+
+        messages.success(
+            request,
+            "تم حذف الطلب."
+        )
+
+
+        return redirect(
+            "dashboard_custom_requests"
+        )
+
+
+
+    return render(
+        request,
+        "dashboard/custom_request_delete.html",
+        {
+            "custom_request": custom_request
+        }
+    )
+    # ==================================================
+# MESSAGES
+# ==================================================
+
+@admin_required
+def messages_list(request):
+
+    return render(
+        request,
+        "dashboard/messages.html",
+        {
+            "messages_list": []
+        }
+    )
+
+
+
+
+
+@admin_required
+def message_detail(request, message_id):
+
+    return render(
+        request,
+        "dashboard/message_detail.html",
+        {
+            "message": None
+        }
+    )
+
+
+
+
+
+@admin_required
+def message_delete(request, message_id):
+
+    messages.success(
+        request,
+        "تم حذف الرسالة."
+    )
+
+
+    return redirect(
+        "dashboard_messages"
+    )
+
+
+
+
+
+# ==================================================
+# ACTIVITY LOGS
+# ==================================================
+
+@admin_required
+def activity_logs(request):
+
+    logs = ActivityLog.objects.all().select_related(
+        "user"
+    ).order_by(
+        "-created_at"
+    )
+
+
+    return render(
+        request,
+        "dashboard/activity.html",
+        {
+            "logs": logs
+        }
+    )
+
+
+# ==================================================
+# EXPENSES LIST
+# ==================================================
+
+@admin_required
+def expenses_list(request):
+
+    expenses = Expense.objects.all().order_by("-created_at")
+
+    # ==========================
+    # SEARCH
+    # ==========================
+
+    search = request.GET.get("search")
+
+    if search:
+        expenses = expenses.filter(
+            title__icontains=search
+        )
+
+    # ==========================
+    # CATEGORY FILTER
+    # ==========================
+
+    category = request.GET.get("category")
+
+    if category:
+        expenses = expenses.filter(
+            category=category
+        )
+
+    # ==========================
+    # TOTALS
+    # ==========================
+
+    total_expenses = expenses.aggregate(
+        total=Sum("amount")
+    )["total"] or 0
+
+    total_count = expenses.count()
+
+    today = timezone.now().date()
+
+    today_expenses = expenses.filter(
+        created_at__date=today
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or 0
+
+    month_expenses = expenses.filter(
+        created_at__year=today.year,
+        created_at__month=today.month
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or 0
+
+    return render(
+        request,
+        "dashboard/expenses.html",
+        {
+            "expenses": expenses,
+            "total_expenses": total_expenses,
+            "today_expenses": today_expenses,
+            "month_expenses": month_expenses,
+            "total_count": total_count,
+            "categories": Expense.CATEGORY_CHOICES,
+            "selected_category": category,
+            "search": search,
+        }
+    )
+
+# ==================================================
+# CREATE EXPENSE
+# ==================================================
+
+@admin_required
+def expense_create(request):
+
+    if request.method == "POST":
+
+        title = request.POST.get(
+            "title"
+        )
+
+        amount = request.POST.get(
+            "amount"
+        )
+
+        category = request.POST.get(
+            "category"
+        )
+
+        description = request.POST.get(
+            "description"
+        )
+
+
+        Expense.objects.create(
+
+            title=title,
+
+            amount=amount,
+
+            category=category,
+
+            description=description,
+
+        )
+
+
+        messages.success(
+            request,
+            "تم إضافة المصروف بنجاح."
+        )
+
+
+        return redirect(
+            "dashboard_expenses"
+        )
+
+
+    categories = Expense.CATEGORY_CHOICES
+
+
+    return render(
+        request,
+        "dashboard/expense_create.html",
+        {
+            "categories": categories
+        }
+    )
+
+
+
+# ==================================================
+# EXPENSE DETAIL
+# ==================================================
+
+@admin_required
+def expense_detail(request, expense_id):
+
+    expense = get_object_or_404(
+        Expense,
+        id=expense_id
+    )
+
+
+    return render(
+        request,
+        "dashboard/expense_detail.html",
+        {
+            "expense": expense
+        }
+    )
+
+
+
+# ==================================================
+# UPDATE EXPENSE
+# ==================================================
+
+@admin_required
+def expense_update(request, expense_id):
+
+    expense = get_object_or_404(
+        Expense,
+        id=expense_id
+    )
+
+
+    if request.method == "POST":
+
+        expense.title = request.POST.get(
+            "title"
+        )
+
+        expense.amount = request.POST.get(
+            "amount"
+        )
+
+        expense.category = request.POST.get(
+            "category"
+        )
+
+        expense.description = request.POST.get(
+            "description"
+        )
+
+
+        expense.save()
+
+
+        messages.success(
+            request,
+            "تم تعديل المصروف بنجاح."
+        )
+
+
+        return redirect(
+            "dashboard_expenses"
+        )
+
+
+    return render(
+        request,
+        "dashboard/expense_edit.html",
+        {
+            "expense": expense,
+            "categories": Expense.CATEGORY_CHOICES
+        }
+    )
+
+
+
+# ==================================================
+# DELETE EXPENSE
+# ==================================================
+
+@admin_required
+def expense_delete(request, expense_id):
+
+    expense = get_object_or_404(
+        Expense,
+        id=expense_id
+    )
+
+
+    if request.method == "POST":
+
+        expense.delete()
+
+
+        messages.success(
+            request,
+            "تم حذف المصروف بنجاح."
+        )
+
+
+        return redirect(
+            "dashboard_expenses"
+        )
+
+
+    return render(
+        request,
+        "dashboard/expense_delete.html",
+        {
+            "expense": expense
         }
     )

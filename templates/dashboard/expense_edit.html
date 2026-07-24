@@ -1,0 +1,578 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+.edit-page{
+    min-height:100vh;
+    padding:35px 0;
+}
+
+/*=========================
+        HEADER
+=========================*/
+
+.page-header{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:30px;
+
+    background:linear-gradient(135deg,#f59e0b,#f97316);
+
+    padding:40px;
+
+    color:#fff;
+
+    margin-bottom:30px;
+
+    box-shadow:0 20px 45px rgba(249,115,22,.18);
+
+}
+
+.page-header::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    top:-110px;
+
+    right:-80px;
+
+}
+
+.page-header::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.05);
+
+    left:-40px;
+
+    bottom:-60px;
+
+}
+
+.page-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.18);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    backdrop-filter:blur(12px);
+
+}
+
+.page-icon i{
+
+    font-size:38px;
+
+}
+
+.page-title{
+
+    font-size:33px;
+
+    font-weight:700;
+
+}
+
+.page-subtitle{
+
+    margin-top:8px;
+
+    opacity:.9;
+
+}
+
+/*=========================
+        CARD
+=========================*/
+
+.main-card{
+
+    border:none;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    background:white;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+
+}
+
+.main-card-header{
+
+    padding:28px 35px;
+
+    border-bottom:1px solid #edf2f7;
+
+}
+
+.main-card-title{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#2d3748;
+
+}
+
+.main-card-subtitle{
+
+    color:#6c757d;
+
+    margin-top:6px;
+
+}
+
+.main-card-body{
+
+    padding:40px;
+
+}
+
+/*=========================
+        INPUTS
+=========================*/
+
+.form-label{
+
+    font-weight:700;
+
+    color:#374151;
+
+    margin-bottom:10px;
+
+}
+
+.form-control,
+.form-select{
+
+    min-height:58px;
+
+    border-radius:16px;
+
+    border:2px solid #edf2f7;
+
+    transition:.3s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#f59e0b;
+
+    box-shadow:0 0 0 .2rem rgba(245,158,11,.15);
+
+}
+
+textarea.form-control{
+
+    min-height:170px;
+
+    resize:none;
+
+}
+
+.input-wrapper{
+
+    position:relative;
+
+}
+
+.input-wrapper i{
+
+    position:absolute;
+
+    top:20px;
+
+    right:18px;
+
+    color:#f59e0b;
+
+    font-size:18px;
+
+}
+
+.input-wrapper input,
+.input-wrapper textarea,
+.input-wrapper select{
+
+    padding-right:50px;
+
+}
+
+.section-title{
+
+    font-size:19px;
+
+    font-weight:700;
+
+    color:#374151;
+
+    margin-bottom:25px;
+
+}
+
+</style>
+
+<div class="container-fluid edit-page">
+
+<div class="row justify-content-center">
+
+<div class="col-xl-10">
+
+<div class="page-header">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<div class="d-flex align-items-center">
+
+<div class="page-icon">
+
+<i class="fas fa-pen-to-square"></i>
+
+</div>
+
+<div class="ms-4">
+
+<div class="page-title">
+
+تعديل المصروف
+
+</div>
+
+<div class="page-subtitle">
+
+قم بتعديل بيانات المصروف ثم احفظ التغييرات ليتم تحديث التقارير المالية مباشرة.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+<span class="badge bg-white text-warning px-4 py-3 rounded-pill fs-6">
+
+<i class="fas fa-pen me-2"></i>
+
+وضع التعديل
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="main-card">
+
+<div class="main-card-header">
+
+<div class="main-card-title">
+
+تعديل بيانات المصروف
+
+</div>
+
+<div class="main-card-subtitle">
+
+يمكنك تحديث جميع المعلومات الخاصة بهذا المصروف.
+
+</div>
+
+</div>
+
+<div class="main-card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="section-title">
+
+المعلومات الأساسية
+
+</div>
+<div class="row">
+
+    <!-- اسم المصروف -->
+
+    <div class="col-12">
+
+        <div class="mb-4">
+
+            <label class="form-label">
+
+                اسم المصروف
+
+            </label>
+
+            <div class="input-wrapper">
+
+                <i class="fas fa-tag"></i>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    value="{{ expense.title }}"
+                    placeholder="مثال: شراء أشجار زيتون"
+                    required>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- المبلغ -->
+
+    <div class="col-md-6">
+
+        <div class="mb-4">
+
+            <label class="form-label">
+
+                المبلغ
+
+            </label>
+
+            <div class="input-group">
+
+                <span class="input-group-text bg-warning text-white border-0 px-4 rounded-start-4">
+
+                    <i class="fas fa-coins"></i>
+
+                </span>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="amount"
+                    class="form-control border-start-0"
+                    value="{{ expense.amount }}"
+                    required>
+
+                <span class="input-group-text rounded-end-4 fw-bold">
+
+                    دج
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- التصنيف -->
+
+    <div class="col-md-6">
+
+        <div class="mb-4">
+
+            <label class="form-label">
+
+                التصنيف
+
+            </label>
+
+            <div class="input-wrapper">
+
+                <i class="fas fa-layer-group"></i>
+
+                <select
+                    name="category"
+                    class="form-select">
+
+                    {% for value,label in categories %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if expense.category == value %}selected{% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- تنبيه -->
+
+<div class="alert border-0 rounded-4 p-4 mb-5"
+     style="background:#fff8eb;">
+
+    <div class="d-flex">
+
+        <div class="me-3">
+
+            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center"
+                 style="width:55px;height:55px;">
+
+                <i class="fas fa-lightbulb"></i>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h6 class="fw-bold mb-2">
+
+                تنبيه
+
+            </h6>
+
+            <p class="text-muted mb-0">
+
+                سيتم تحديث بيانات هذا المصروف مباشرة بعد الضغط على زر
+                <strong>حفظ التعديلات</strong>، وستنعكس التغييرات في التقارير المالية والإحصائيات.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="section-title">
+
+تفاصيل إضافية
+
+</div>
+
+<div class="mb-4">
+
+    <label class="form-label">
+
+        الوصف
+
+    </label>
+
+    <div class="input-wrapper">
+
+        <i class="fas fa-align-left"></i>
+
+        <textarea
+            name="description"
+            class="form-control"
+            placeholder="اكتب أي تفاصيل إضافية...">{{ expense.description }}</textarea>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+
+    <!-- زر الرجوع -->
+
+    <a href="{% url 'dashboard_expenses' %}"
+       class="btn btn-light border rounded-4 px-4 py-3 shadow-sm">
+
+        <i class="fas fa-arrow-right me-2"></i>
+
+        الرجوع إلى المصروفات
+
+    </a>
+
+    <!-- زر الحفظ -->
+
+    <button
+        type="submit"
+        class="btn text-white rounded-4 px-5 py-3 shadow-lg"
+        style="
+            background:linear-gradient(135deg,#f59e0b,#f97316);
+            border:none;
+            min-width:220px;
+            font-weight:700;
+            transition:.3s;
+        "
+        onmouseover="
+            this.style.transform='translateY(-3px)';
+            this.style.boxShadow='0 15px 35px rgba(249,115,22,.30)';
+        "
+        onmouseout="
+            this.style.transform='translateY(0)';
+            this.style.boxShadow='';
+        ">
+
+        <i class="fas fa-floppy-disk me-2"></i>
+
+        حفظ التعديلات
+
+    </button>
+
+</div>
+
+</form>
+
+</div> <!-- main-card-body -->
+
+</div> <!-- main-card -->
+
+</div> <!-- col -->
+
+</div> <!-- row -->
+
+</div> <!-- container -->
+
+{% endblock %}

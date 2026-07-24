@@ -1,0 +1,392 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- ========================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================= -->
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+        <div>
+
+            <h1 class="text-3xl font-bold text-gray-800">
+                إدارة المصاريف
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                متابعة جميع مصاريف المشتلة وإدارتها بسهولة.
+            </p>
+
+        </div>
+
+        <div class="flex gap-3">
+
+            <a href="{% url 'dashboard_expense_create' %}"
+               class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl shadow transition">
+
+                ➕ إضافة مصروف
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STATISTICS -->
+    <!-- ========================= -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+        <!-- TOTAL -->
+
+        <div class="bg-white rounded-2xl shadow p-6 border-r-4 border-red-500">
+
+            <p class="text-gray-500">
+                إجمالي المصاريف
+            </p>
+
+            <h2 class="text-3xl font-bold text-red-600 mt-3">
+
+                {{ total_expenses }} DA
+
+            </h2>
+
+        </div>
+
+
+        <!-- COUNT -->
+
+        <div class="bg-white rounded-2xl shadow p-6 border-r-4 border-blue-500">
+
+            <p class="text-gray-500">
+
+                عدد العمليات
+
+            </p>
+
+            <h2 class="text-3xl font-bold text-blue-600 mt-3">
+
+                {{ expenses|length }}
+
+            </h2>
+
+        </div>
+
+
+        <!-- TODAY -->
+
+        <div class="bg-white rounded-2xl shadow p-6 border-r-4 border-yellow-500">
+
+            <p class="text-gray-500">
+
+                مصاريف اليوم
+
+            </p>
+
+            <h2 class="text-2xl font-bold text-yellow-600 mt-3">
+
+                {% if expenses %}
+                    {{ expenses.0.amount }} DA
+                {% else %}
+                    0 DA
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+
+        <!-- LAST UPDATE -->
+
+        <div class="bg-white rounded-2xl shadow p-6 border-r-4 border-green-500">
+
+            <p class="text-gray-500">
+
+                آخر تحديث
+
+            </p>
+
+            <h2 class="text-lg font-bold text-green-600 mt-3">
+
+                {% if expenses %}
+                    {{ expenses.0.created_at|date:"Y-m-d H:i" }}
+                {% else %}
+                    ---
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- SEARCH -->
+    <!-- ========================= -->
+
+    <div class="bg-white rounded-2xl shadow p-5">
+
+        <div class="grid md:grid-cols-3 gap-4">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="ابحث عن مصروف..."
+                class="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+            >
+
+            <select
+                id="categoryFilter"
+                class="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500">
+
+                <option value="">كل الأنواع</option>
+
+                <option value="شراء منتجات">
+                    شراء منتجات
+                </option>
+
+                <option value="مصاريف التوصيل">
+                    مصاريف التوصيل
+                </option>
+
+                <option value="إعلانات وتسويق">
+                    إعلانات وتسويق
+                </option>
+
+                <option value="رواتب">
+                    رواتب
+                </option>
+
+                <option value="صيانة">
+                    صيانة
+                </option>
+
+                <option value="أخرى">
+                    أخرى
+                </option>
+
+            </select>
+
+            <button
+                onclick="clearFilters()"
+                class="bg-gray-700 hover:bg-black text-white rounded-xl">
+
+                إعادة تعيين
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TABLE -->
+    <!-- ========================= -->
+
+    <div class="bg-white rounded-2xl shadow overflow-hidden">
+
+        <div class="p-6 border-b">
+
+            <h2 class="text-xl font-bold">
+
+                قائمة المصاريف
+
+            </h2>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-right">
+
+                <thead class="bg-gray-100">
+
+                    <tr>
+
+                        <th class="p-4">#</th>
+
+                        <th class="p-4">
+                            الاسم
+                        </th>
+
+                        <th class="p-4">
+                            النوع
+                        </th>
+
+                        <th class="p-4">
+                            المبلغ
+                        </th>
+
+                        <th class="p-4">
+                            التاريخ
+                        </th>
+
+                        <th class="p-4 text-center">
+                            الإجراءات
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="expenseTable">
+                    {% for expense in expenses %}
+
+<tr class="border-b hover:bg-gray-50 transition expense-row">
+
+    <td class="p-4 text-gray-500">
+        {{ forloop.counter }}
+    </td>
+
+    <td class="p-4 font-semibold expense-title">
+        {{ expense.title }}
+    </td>
+
+    <td class="p-4 expense-category">
+
+        <span class="px-3 py-1 rounded-full bg-gray-100 text-sm">
+
+            {{ expense.get_category_display }}
+
+        </span>
+
+    </td>
+
+    <td class="p-4 text-red-600 font-bold">
+
+        {{ expense.amount }} DA
+
+    </td>
+
+    <td class="p-4 text-gray-600">
+
+        {{ expense.created_at|date:"Y-m-d H:i" }}
+
+    </td>
+
+    <td class="p-4">
+
+        <div class="flex justify-center gap-3">
+
+            <a href="{% url 'dashboard_expense_detail' expense.id %}"
+               class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded-lg transition"
+               title="عرض">
+
+                👁
+
+            </a>
+
+            <a href="{% url 'dashboard_expense_update' expense.id %}"
+               class="bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-lg transition"
+               title="تعديل">
+
+                ✏
+
+            </a>
+
+            <a href="{% url 'dashboard_expense_delete' expense.id %}"
+               class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg transition"
+               title="حذف">
+
+                🗑
+
+            </a>
+
+        </div>
+
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+    <td colspan="6" class="text-center py-12 text-gray-500">
+
+        <div class="text-5xl mb-3">
+            📂
+        </div>
+
+        <p class="text-lg">
+
+            لا توجد أي مصاريف حالياً
+
+        </p>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+const categoryFilter = document.getElementById("categoryFilter");
+
+function filterTable() {
+
+    const keyword = searchInput.value.toLowerCase();
+
+    const category = categoryFilter.value;
+
+    document.querySelectorAll(".expense-row").forEach(function(row){
+
+        const title = row.querySelector(".expense-title").innerText.toLowerCase();
+
+        const cat = row.querySelector(".expense-category").innerText.trim();
+
+        const matchTitle = title.includes(keyword);
+
+        const matchCategory = category === "" || cat === category;
+
+        if(matchTitle && matchCategory){
+
+            row.style.display="";
+
+        }else{
+
+            row.style.display="none";
+
+        }
+
+    });
+
+}
+
+searchInput.addEventListener("keyup", filterTable);
+
+categoryFilter.addEventListener("change", filterTable);
+
+function clearFilters(){
+
+    searchInput.value="";
+
+    categoryFilter.value="";
+
+    filterTable();
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,602 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fb;
+}
+
+.expense-page{
+    min-height:100vh;
+    padding:35px 0;
+}
+
+/*==========================
+        HEADER
+==========================*/
+
+.page-header{
+
+    position:relative;
+    overflow:hidden;
+
+    background:linear-gradient(135deg,#198754,#20c997);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    color:white;
+
+    margin-bottom:30px;
+
+    box-shadow:0 20px 45px rgba(25,135,84,.18);
+
+}
+
+.page-header::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+    right:-70px;
+    top:-90px;
+
+}
+
+.page-header::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.05);
+
+    left:-40px;
+    bottom:-70px;
+
+}
+
+.page-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.18);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    backdrop-filter:blur(12px);
+
+}
+
+.page-icon i{
+
+    font-size:38px;
+
+}
+
+.page-title{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.page-subtitle{
+
+    opacity:.9;
+
+    margin-top:8px;
+
+    font-size:15px;
+
+}
+
+/*==========================
+      CARD
+==========================*/
+
+.main-card{
+
+    border:none;
+
+    border-radius:28px;
+
+    background:white;
+
+    overflow:hidden;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+
+}
+
+.main-card-header{
+
+    padding:30px 35px;
+
+    border-bottom:1px solid #edf2f7;
+
+}
+
+.main-card-title{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#2d3748;
+
+}
+
+.main-card-subtitle{
+
+    color:#6c757d;
+
+    margin-top:6px;
+
+}
+
+.main-card-body{
+
+    padding:40px;
+
+}
+
+/*==========================
+      INFO BOX
+==========================*/
+
+.info-box{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    border:1px solid #eef2f7;
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.info-box:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+
+}
+
+.info-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:22px;
+
+    margin-bottom:20px;
+
+}
+
+.green{
+
+    background:linear-gradient(135deg,#198754,#20c997);
+
+}
+
+.blue{
+
+    background:linear-gradient(135deg,#0d6efd,#3fa9ff);
+
+}
+
+.orange{
+
+    background:linear-gradient(135deg,#fd7e14,#ffc107);
+
+}
+
+.purple{
+
+    background:linear-gradient(135deg,#6f42c1,#9b59b6);
+
+}
+
+.info-label{
+
+    color:#98a2b3;
+
+    font-size:14px;
+
+}
+
+.info-value{
+
+    font-size:23px;
+
+    font-weight:700;
+
+    color:#2d3748;
+
+    margin-top:10px;
+
+}
+
+.amount{
+
+    color:#198754;
+
+    font-size:30px;
+
+    font-weight:800;
+
+}
+
+</style>
+
+<div class="container-fluid expense-page">
+
+<div class="row justify-content-center">
+
+<div class="col-xl-10">
+
+<div class="page-header">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<div class="d-flex align-items-center">
+
+<div class="page-icon">
+
+<i class="fas fa-file-invoice-dollar"></i>
+
+</div>
+
+<div class="ms-4">
+
+<div class="page-title">
+
+تفاصيل المصروف
+
+</div>
+
+<div class="page-subtitle">
+
+عرض جميع المعلومات الخاصة بهذا المصروف مع إمكانية تعديله أو حذفه في أي وقت.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+<span class="badge bg-light text-success fs-6 px-4 py-3 rounded-pill">
+
+<i class="fas fa-circle-check me-2"></i>
+
+تم تسجيل المصروف
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="main-card">
+
+<div class="main-card-header">
+
+<div class="main-card-title">
+
+بيانات المصروف
+
+</div>
+
+<div class="main-card-subtitle">
+
+يمكنك مراجعة جميع المعلومات المسجلة لهذا المصروف.
+
+</div>
+
+</div>
+
+<div class="main-card-body">
+
+<div class="row g-4">
+    <!-- ===========================
+        اسم المصروف
+=========================== -->
+
+<div class="col-lg-6">
+
+    <div class="info-box">
+
+        <div class="info-icon green">
+
+            <i class="fas fa-tag"></i>
+
+        </div>
+
+        <div class="info-label">
+            اسم المصروف
+        </div>
+
+        <div class="info-value">
+            {{ expense.title }}
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        المبلغ
+=========================== -->
+
+<div class="col-lg-6">
+
+    <div class="info-box">
+
+        <div class="info-icon blue">
+
+            <i class="fas fa-coins"></i>
+
+        </div>
+
+        <div class="info-label">
+            قيمة المصروف
+        </div>
+
+        <div class="amount">
+            {{ expense.amount }} دج
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        النوع
+=========================== -->
+
+<div class="col-lg-6">
+
+    <div class="info-box">
+
+        <div class="info-icon orange">
+
+            <i class="fas fa-layer-group"></i>
+
+        </div>
+
+        <div class="info-label">
+            نوع المصروف
+        </div>
+
+        <div class="info-value">
+            {{ expense.get_category_display }}
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        التاريخ
+=========================== -->
+
+<div class="col-lg-6">
+
+    <div class="info-box">
+
+        <div class="info-icon purple">
+
+            <i class="far fa-calendar-alt"></i>
+
+        </div>
+
+        <div class="info-label">
+            تاريخ الإضافة
+        </div>
+
+        <div class="info-value" style="font-size:20px;">
+            {{ expense.created_at|date:"Y/m/d H:i" }}
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ===========================
+        الوصف
+=========================== -->
+
+<div class="mt-5">
+
+    <div class="info-box">
+
+        <div class="d-flex align-items-center mb-4">
+
+            <div class="info-icon green mb-0">
+
+                <i class="fas fa-align-left"></i>
+
+            </div>
+
+            <div class="ms-3">
+
+                <h5 class="fw-bold mb-1">
+                    تفاصيل المصروف
+                </h5>
+
+                <small class="text-muted">
+                    ملاحظات أو معلومات إضافية حول هذا المصروف.
+                </small>
+
+            </div>
+
+        </div>
+
+        {% if expense.description %}
+
+            <p class="text-muted mb-0"
+               style="
+                    line-height:2;
+                    font-size:15px;
+               ">
+
+                {{ expense.description }}
+
+            </p>
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="far fa-file-alt fa-3x text-secondary mb-3"></i>
+
+                <h6 class="fw-bold">
+                    لا توجد تفاصيل
+                </h6>
+
+                <p class="text-muted mb-0">
+                    لم يتم إضافة أي ملاحظات لهذا المصروف.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+
+    <!-- زر الرجوع -->
+
+    <a href="{% url 'dashboard_expenses' %}"
+       class="btn btn-light border rounded-4 px-4 py-3 shadow-sm">
+
+        <i class="fas fa-arrow-right me-2"></i>
+
+        الرجوع إلى قائمة المصروفات
+
+    </a>
+
+    <!-- الأزرار -->
+
+    <div class="d-flex gap-3">
+
+        <a href="{% url 'dashboard_expense_update' expense.id %}"
+           class="btn text-white rounded-4 px-4 py-3 shadow"
+           style="
+                background:linear-gradient(135deg,#f59e0b,#fbbf24);
+                border:none;
+                min-width:160px;
+                font-weight:600;
+                transition:.3s;
+           "
+           onmouseover="
+                this.style.transform='translateY(-3px)';
+                this.style.boxShadow='0 15px 35px rgba(245,158,11,.30)';
+           "
+           onmouseout="
+                this.style.transform='translateY(0)';
+                this.style.boxShadow='';
+           ">
+
+            <i class="fas fa-pen me-2"></i>
+
+            تعديل المصروف
+
+        </a>
+
+        <a href="{% url 'dashboard_expense_delete' expense.id %}"
+           class="btn text-white rounded-4 px-4 py-3 shadow"
+           style="
+                background:linear-gradient(135deg,#dc3545,#ff6b6b);
+                border:none;
+                min-width:160px;
+                font-weight:600;
+                transition:.3s;
+           "
+           onmouseover="
+                this.style.transform='translateY(-3px)';
+                this.style.boxShadow='0 15px 35px rgba(220,53,69,.30)';
+           "
+           onmouseout="
+                this.style.transform='translateY(0)';
+                this.style.boxShadow='';
+           ">
+
+            <i class="fas fa-trash-alt me-2"></i>
+
+            حذف المصروف
+
+        </a>
+
+    </div>
+
+</div>
+
+</div> <!-- main-card-body -->
+
+</div> <!-- main-card -->
+
+</div> <!-- col -->
+
+</div> <!-- row -->
+
+</div> <!-- container -->
+
+{% endblock %}

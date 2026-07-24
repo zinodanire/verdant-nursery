@@ -1,5 +1,30 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+from django.utils.translation import get_language, gettext_lazy as _
+from deep_translator import GoogleTranslator
 
+
+# ==================================================
+# AUTO TRANSLATE HELPER
+# ==================================================
+
+def auto_translate(text, target="fr", source="ar"):
+    """
+    يترجم النص تلقائياً من العربية للفرنسية (أو أي لغة أخرى).
+    إلا طاح الاتصال بالخدمة، كيرجع نص فارغ بلا ما يوقف الحفظ.
+    """
+    if not text:
+        return ""
+
+    try:
+        return GoogleTranslator(source=source, target=target).translate(text)
+    except Exception:
+        return ""
+
+
+# ==================================================
+# CATEGORY
+# ==================================================
 
 class Category(models.Model):
 
@@ -8,7 +33,8 @@ class Category(models.Model):
     )
 
     name_fr = models.CharField(
-        max_length=100
+        max_length=100,
+        blank=True,  # يترجم تلقائياً، مش إجباري تكتبه يدوياً
     )
 
     image = models.ImageField(
@@ -17,26 +43,40 @@ class Category(models.Model):
         null=True
     )
 
+    @property
+    def name(self):
+        """
+        يرجع الاسم حسب اللغة النشطة فالموقع (ar / fr).
+        """
+        if get_language() == "fr" and self.name_fr:
+            return self.name_fr
+        return self.name_ar
+
+    def save(self, *args, **kwargs):
+        if self.name_ar and not self.name_fr:
+            self.name_fr = auto_translate(self.name_ar)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name_ar
 
 
+# ==================================================
+# PRODUCT
+# ==================================================
+
 class Product(models.Model):
 
-    # ======================
-    # CHOICES
-    # ======================
-
     LIGHT_CHOICES = [
-        ("full_sun", "شمس كاملة"),
-        ("partial_shade", "نصف ظل"),
-        ("shade", "ظل"),
+        ("full_sun", _("شمس كاملة")),
+        ("partial_shade", _("نصف ظل")),
+        ("shade", _("ظل")),
     ]
 
     WATERING_CHOICES = [
-        ("low", "قليل"),
-        ("medium", "متوسط"),
-        ("high", "كثير"),
+        ("low", _("قليل")),
+        ("medium", _("متوسط")),
+        ("high", _("كثير")),
     ]
 
     # ======================
@@ -54,16 +94,20 @@ class Product(models.Model):
     )
 
     name_fr = models.CharField(
-        max_length=200
+        max_length=200,
+        blank=True,
     )
 
     description_ar = models.TextField()
 
-    description_fr = models.TextField()
+    description_fr = models.TextField(
+        blank=True,
+    )
 
     price = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=2,
+        verbose_name="السعر الأساسي"
     )
 
     image = models.ImageField(
@@ -79,122 +123,202 @@ class Product(models.Model):
     )
 
     # ======================
-    # TREE INFORMATION
+    # TREE DETAILS
     # ======================
 
-    age = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True
-    )
-
-    height = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True
-    )
-
-    origin = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
-
-    soil_type = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
-
-    climate = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
+    age = models.CharField(max_length=100, blank=True, null=True)
+    height = models.CharField(max_length=100, blank=True, null=True)
+    origin = models.CharField(max_length=200, blank=True, null=True)
+    soil_type = models.CharField(max_length=200, blank=True, null=True)
+    climate = models.CharField(max_length=200, blank=True, null=True)
 
     light = models.CharField(
         max_length=30,
         choices=LIGHT_CHOICES,
-        default="full_sun",
-        blank=True
+        default="full_sun"
     )
 
     watering = models.CharField(
         max_length=30,
         choices=WATERING_CHOICES,
-        default="medium",
-        blank=True
+        default="medium"
     )
 
-    region = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
+    region = models.CharField(max_length=200, blank=True, null=True)
+    planting_season = models.CharField(max_length=150, blank=True, null=True)
+    growth_rate = models.CharField(max_length=100, blank=True, null=True)
+    usage = models.CharField(max_length=200, blank=True, null=True)
+    color = models.CharField(max_length=100, blank=True, null=True)
 
-    planting_season = models.CharField(
-        max_length=150,
-        blank=True,
-        null=True
-    )
-
-    growth_rate = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True
-    )
-
-    usage = models.CharField(
-        max_length=200,
-        blank=True,
-        null=True
-    )
-
-    color = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True
-    )
-
-    fragrance = models.BooleanField(
-        default=False
-    )
-
-    evergreen = models.BooleanField(
-        default=False
-    )
-
-    fruiting = models.BooleanField(
-        default=False
-    )
+    fragrance = models.BooleanField(default=False)
+    evergreen = models.BooleanField(default=False)
+    fruiting = models.BooleanField(default=False)
 
     # ======================
     # FLAGS
     # ======================
 
-    is_featured = models.BooleanField(
-        default=False
-    )
+    is_featured = models.BooleanField(default=False)
+    is_new = models.BooleanField(default=False)
+    best_seller = models.BooleanField(default=False)
 
-    is_new = models.BooleanField(
-        default=False
-    )
-
-    best_seller = models.BooleanField(
-        default=False
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     # ======================
-    # DATES
+    # LANGUAGE-AWARE PROPERTIES
     # ======================
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    @property
+    def name(self):
+        if get_language() == "fr" and self.name_fr:
+            return self.name_fr
+        return self.name_ar
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    @property
+    def description(self):
+        if get_language() == "fr" and self.description_fr:
+            return self.description_fr
+        return self.description_ar
+
+    # ======================
+    # AUTO TRANSLATE ON SAVE
+    # ======================
+
+    def save(self, *args, **kwargs):
+        if self.name_ar and not self.name_fr:
+            self.name_fr = auto_translate(self.name_ar)
+
+        if self.description_ar and not self.description_fr:
+            self.description_fr = auto_translate(self.description_ar)
+
+        super().save(*args, **kwargs)
+
+    # ======================
+    # BULK PRICE
+    # ======================
+
+    def get_price_by_quantity(self, quantity):
+
+        bulk_price = self.bulk_prices.filter(
+            min_quantity__lte=quantity
+        ).filter(
+            models.Q(max_quantity__gte=quantity)
+            |
+            models.Q(max_quantity__isnull=True)
+        ).order_by(
+            "-min_quantity"
+        ).first()
+
+        if bulk_price:
+            return bulk_price.price
+
+        return self.price
 
     def __str__(self):
         return self.name_ar
+
+
+# ==================================================
+# BULK PRICING
+# ==================================================
+
+class ProductBulkPrice(models.Model):
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="bulk_prices"
+    )
+
+    min_quantity = models.PositiveIntegerField(
+        verbose_name="من كمية"
+    )
+
+    max_quantity = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        verbose_name="إلى كمية"
+    )
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        verbose_name="السعر للقطعة"
+    )
+
+    class Meta:
+        ordering = ["min_quantity"]
+
+    def __str__(self):
+        if self.max_quantity:
+            return f"{self.min_quantity} - {self.max_quantity} : {self.price} دج"
+        return f"{self.min_quantity}+ : {self.price} دج"
+
+
+# ==================================================
+# PRODUCT GALLERY (MAX 5 IMAGES)
+# ==================================================
+
+class ProductImage(models.Model):
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="gallery"
+    )
+
+    image = models.ImageField(
+        upload_to="products/gallery/"
+    )
+
+    order = models.PositiveIntegerField(
+        default=0
+    )
+
+    class Meta:
+        ordering = ["order"]
+
+    def clean(self):
+        """
+        يمنع إضافة أكثر من 5 صور لكل منتج
+        """
+        if self.product_id:
+            qs = ProductImage.objects.filter(product=self.product)
+
+            if self.pk:
+                qs = qs.exclude(pk=self.pk)
+
+            if qs.count() >= 5:
+                raise ValidationError(
+                    "لا يمكن إضافة أكثر من 5 صور لهذا المنتج."
+                )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.product.name_ar} - صورة {self.order}"
+
+
+# ==================================================
+# PRODUCT VIDEO
+# ==================================================
+
+class ProductVideo(models.Model):
+
+    product = models.OneToOneField(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="video"
+    )
+
+    video = models.FileField(
+        upload_to="products/videos/",
+        blank=True,
+        null=True
+    )
+
+    def __str__(self):
+        return self.product.name_ar
