@@ -40,10 +40,11 @@ class CartItem(models.Model):
         default=1
     )
 
+    def unit_price(self):
+        return self.product.get_price_by_quantity(self.quantity)
 
     def total_price(self):
-        return self.product.price * self.quantity
-
+        return self.unit_price() * self.quantity
 
     def __str__(self):
         return f"{self.product.name_ar} x {self.quantity}"

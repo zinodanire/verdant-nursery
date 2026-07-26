@@ -22,7 +22,6 @@ from .forms import (
 )
 
 
-
 # ==========================================
 # REGISTER
 # ==========================================
@@ -36,59 +35,53 @@ from .forms import (
 def register(request):
 
     if request.user.is_authenticated:
-        return redirect("/")
-
+        return redirect("home")
 
     if request.method == "POST":
 
         form = RegisterForm(request.POST)
 
-
         if form.is_valid():
 
             user = form.save()
 
-
-            # مهم جدا
             # أي حساب جديد = زبون عادي
             user.is_staff = False
             user.is_superuser = False
             user.save()
 
-
-            login(
+            # تسجيل الدخول مباشرة بعد إنشاء الحساب
+            user = authenticate(
                 request,
-                user
+                username=user.username,
+                password=form.cleaned_data["password1"],
             )
 
+            if user:
+                login(
+                    request,
+                    user,
+                    backend="django.contrib.auth.backends.ModelBackend",
+                )
 
             messages.success(
                 request,
                 "تم إنشاء حسابك بنجاح."
             )
 
-
-            return redirect(
-                "home"
-            )
-
+            return redirect("home")
 
     else:
 
         form = RegisterForm()
 
-
-
     return render(
         request,
         "accounts/register.html",
         {
-            "form": form
-        }
+            "form": form,
+        },
     )
-
-
-
 
 
 # ==========================================
@@ -103,33 +96,18 @@ def register(request):
 )
 def login_view(request):
 
-
     if request.user.is_authenticated:
 
-
         if request.user.is_staff:
+            return redirect("dashboard")
 
-            return redirect(
-                "dashboard"
-            )
-
-
-        return redirect("/")
-
+        return redirect("home")
 
     if request.method == "POST":
 
+        email = request.POST.get("email")
 
-        email = request.POST.get(
-            "email"
-        )
-
-
-        password = request.POST.get(
-            "password"
-        )
-
-
+        password = request.POST.get("password")
 
         user = authenticate(
             request,
@@ -137,54 +115,29 @@ def login_view(request):
             password=password,
         )
 
-
-
         if user:
 
-
-            login(
-                request,
-                user
-            )
-
+            login(request, user)
 
             messages.success(
                 request,
                 "تم تسجيل الدخول بنجاح."
             )
 
-
-
-            # المدير فقط
             if user.is_staff:
+                return redirect("dashboard")
 
-                return redirect(
-                    "dashboard"
-                )
-
-
-
-            # الزبون
-            return redirect(
-                "home"
-            )
-
-
+            return redirect("home")
 
         messages.error(
             request,
             "البريد الإلكتروني أو كلمة المرور غير صحيحة."
         )
 
-
-
     return render(
         request,
-        "accounts/login.html"
+        "accounts/login.html",
     )
-
-
-
 
 
 # ==========================================
@@ -195,19 +148,12 @@ def logout_view(request):
 
     logout(request)
 
-
     messages.success(
         request,
         "تم تسجيل الخروج."
     )
 
-
-    return redirect(
-        "home"
-    )
-
-
-
+    return redirect("home")
 
 
 # ==========================================
@@ -221,17 +167,13 @@ def profile(request):
         "-created_at"
     )
 
-
     return render(
         request,
         "accounts/profile.html",
         {
-            "orders": orders
-        }
+            "orders": orders,
+        },
     )
-
-
-
 
 
 # ==========================================
@@ -241,62 +183,43 @@ def profile(request):
 @login_required
 def edit_profile(request):
 
-
     profile = request.user.customerprofile
-
-
 
     if request.method == "POST":
 
-
         user_form = ProfileUpdateForm(
             request.POST,
-            instance=request.user
+            instance=request.user,
         )
-
 
         phone_form = ProfilePhoneForm(
             request.POST,
-            instance=profile
+            instance=profile,
         )
-
-
 
         if user_form.is_valid() and phone_form.is_valid():
 
-
             user_form.save()
-
             phone_form.save()
-
-
 
             messages.success(
                 request,
                 "تم تحديث معلوماتك بنجاح."
             )
 
-
-
             return redirect(
                 "accounts:profile"
             )
 
-
-
     else:
 
-
         user_form = ProfileUpdateForm(
-            instance=request.user
+            instance=request.user,
         )
-
 
         phone_form = ProfilePhoneForm(
-            instance=profile
+            instance=profile,
         )
-
-
 
     return render(
         request,
@@ -304,5 +227,5 @@ def edit_profile(request):
         {
             "user_form": user_form,
             "phone_form": phone_form,
-        }
+        },
     )

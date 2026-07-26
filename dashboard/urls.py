@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-
+app_name = 'dashboard'
 
 urlpatterns = [
 
@@ -112,7 +112,21 @@ urlpatterns = [
         views.product_delete,
         name="product_delete",
     ),
+     # =============================
+# Customers
+# =============================
 
+path(
+    "customers/",
+    views.customers_list,
+    name="dashboard_customers",
+),
+
+path(
+    "customers/<int:user_id>/",
+    views.customer_detail,
+    name="dashboard_customer_detail",
+),
 
 
     # =============================

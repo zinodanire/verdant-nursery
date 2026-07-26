@@ -1,34 +1,593 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Verdant Legacy
+# This file is distributed under the same license as the Verdant Legacy package.
+# Translator: فريق الترجمة <info@verdantlegacy.com>, 2026.
+#
 msgid ""
 msgstr ""
+"Project-Id-Version: Verdant Legacy\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-25 11:55+0200\n"
+"PO-Revision-Date: 2026-07-26 10:00+0100\n"
+"Last-Translator: فريق الترجمة <info@verdantlegacy.com>\n"
+"Language-Team: العربية <ar@li.org>\n"
 "Language: ar\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-msgid "Home"
+#: .\nursery\settings.py:151
+msgid "العربية"
+msgstr "العربية"
+
+#: .\nursery\settings.py:152
+msgid "Français"
+msgstr "الفرنسية"
+
+#: .\products\models.py:71
+msgid "شمس كاملة"
+msgstr "شمس كاملة"
+
+#: .\products\models.py:72
+msgid "نصف ظل"
+msgstr "نصف ظل"
+
+#: .\products\models.py:73
+msgid "ظل"
+msgstr "ظل"
+
+#: .\products\models.py:77
+msgid "قليل"
+msgstr "قليل"
+
+#: .\products\models.py:78
+msgid "متوسط"
+msgstr "متوسط"
+
+#: .\products\models.py:79
+msgid "كثير"
+msgstr "كثير"
+
+#: .\templates\accounts\edit_profile.html:6
+#: .\templates\accounts\edit_profile.html:20
+msgid "تعديل الحساب"
+msgstr "تعديل الحساب"
+
+#: .\templates\accounts\edit_profile.html:24
+msgid "يمكنك تعديل معلوماتك الشخصية."
+msgstr "يمكنك تعديل معلوماتك الشخصية."
+
+#: .\templates\accounts\edit_profile.html:60
+msgid "المعلومات الشخصية"
+msgstr "المعلومات الشخصية"
+
+#: .\templates\accounts\edit_profile.html:98
+msgid "معلومات التواصل"
+msgstr "معلومات التواصل"
+
+#: .\templates\accounts\edit_profile.html:121
+msgid "حفظ التعديلات"
+msgstr "حفظ التعديلات"
+
+#: .\templates\accounts\edit_profile.html:128
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#: .\templates\home\index.html:7
+msgid "Verdant Legacy | Pépinière"
+msgstr "Verdant Legacy | المشتلة"
+
+#: .\templates\home\index.html:55
+msgid "Premium Nursery"
+msgstr "مشتلة متميزة"
+
+#: .\templates\home\index.html:68
+msgid "ازرع الجمال..."
+msgstr "ازرع الجمال..."
+
+#: .\templates\home\index.html:72
+msgid "واصنع حديقة أحلامك"
+msgstr "واصنع حديقة أحلامك"
+
+#: .\templates\home\index.html:84
+msgid "نوفر أفضل الأشجار والنباتات الطبيعية مع خدمة توصيل واستشارة زراعية احترافية."
+msgstr "نوفر أفضل الأشجار والنباتات الطبيعية مع خدمة توصيل واستشارة زراعية احترافية."
+
+#: .\templates\home\index.html:101
+msgid "اكتشف الأشجار"
+msgstr "اكتشف الأشجار"
+
+#: .\templates\home\index.html:116
+msgid "طلب شجرة غير متوفرة"
+msgstr "طلب شجرة غير متوفرة"
+
+#: .\templates\home\index.html:163
+msgid "أقسام المشتلة"
+msgstr "أقسام المشتلة"
+
+#: .\templates\home\index.html:175
+msgid "اكتشف مجموعتنا المتنوعة من الأشجار والنباتات"
+msgstr "اكتشف مجموعتنا المتنوعة من الأشجار والنباتات"
+
+#: .\templates\home\index.html:286
+msgid "لا توجد أقسام حاليا"
+msgstr "لا توجد أقسام حالياً"
+
+#: .\templates\home\index.html:333
+msgid "الأشجار المميزة"
+msgstr "الأشجار المميزة"
+
+#: .\templates\home\index.html:345
+msgid "اختر من بين أفضل الأشجار والنباتات المتوفرة لدينا."
+msgstr "اختر من بين أفضل الأشجار والنباتات المتوفرة لدينا."
+
+#: .\templates\home\index.html:364
+msgid "عرض الكل"
+msgstr "عرض الكل"
+
+#: .\templates\home\index.html:516
+msgid "اكتشف المزيد"
+msgstr "اكتشف المزيد"
+
+#: .\templates\home\index.html:583
+msgid "لا توجد منتجات حالياً"
+msgstr "لا توجد منتجات حالياً"
+
+#: .\templates\home\index.html:639
+msgid "Premium Support"
+msgstr "دعم متميز"
+
+#: .\templates\home\index.html:653
+msgid "خدمات ما بعد البيع – مجاناً"
+msgstr "خدمات ما بعد البيع – مجاناً"
+
+#: .\templates\home\index.html:668
+msgid "حرصاً منا على نجاح مشروعكم الزراعي وتحقيق أفضل النتائج، نوفر لكم متابعة مجانية لمدة عام كامل بعد شراء الأشجار."
+msgstr "حرصاً منا على نجاح مشروعكم الزراعي وتحقيق أفضل النتائج، نوفر لكم متابعة مجانية لمدة عام كامل بعد شراء الأشجار."
+
+#: .\templates\home\index.html:736
+msgid "برنامج التسميد"
+msgstr "برنامج التسميد"
+
+#: .\templates\home\index.html:751
+msgid "إعداد برنامج تسميد متكامل ومخصص حسب احتياجات الحقل لضمان نمو قوي وإنتاج أفضل."
+msgstr "إعداد برنامج تسميد متكامل ومخصص حسب احتياجات الحقل لضمان نمو قوي وإنتاج أفضل."
+
+#: .\templates\home\index.html:813
+msgid "المتابعة التقنية"
+msgstr "المتابعة التقنية"
+
+#: .\templates\home\index.html:828
+msgid "متابعة دورية وتقديم الاستشارات الزراعية طوال الموسم لمساعدتك في اتخاذ القرارات الصحيحة."
+msgstr "متابعة دورية وتقديم الاستشارات الزراعية طوال الموسم لمساعدتك في اتخاذ القرارات الصحيحة."
+
+#: .\templates\home\index.html:891
+msgid "الحماية والعلاج"
+msgstr "الحماية والعلاج"
+
+#: .\templates\home\index.html:906
+msgid "وضع برنامج وقائي وعلاجي لمكافحة الأمراض والآفات والحفاظ على صحة الأشجار."
+msgstr "وضع برنامج وقائي وعلاجي لمكافحة الأمراض والآفات والحفاظ على صحة الأشجار."
+
+#: .\templates\home\index.html:968
+msgid "إرشادات الري"
+msgstr "إرشادات الري"
+
+#: .\templates\home\index.html:983
+msgid "تحديد مواعيد وكميات السقي المناسبة حسب مراحل نمو الأشجار."
+msgstr "تحديد مواعيد وكميات السقي المناسبة حسب مراحل نمو الأشجار."
+
+#: .\templates\home\index.html:1025
+msgid "نحن لا نبيع الشتلات فقط"
+msgstr "نحن لا نبيع الشتلات فقط"
+
+#: .\templates\home\index.html:1040
+msgid "نرافق مشروعك الزراعي خطوة بخطوة حتى تصل أشجارك إلى أفضل نمو وإنتاج."
+msgstr "نرافق مشروعك الزراعي خطوة بخطوة حتى تصل أشجارك إلى أفضل نمو وإنتاج."
+
+#: .\templates\home\index.html:1077
+msgid "لم تجد الشجرة التي تبحث عنها؟"
+msgstr "لم تجد الشجرة التي تبحث عنها؟"
+
+#: .\templates\home\index.html:1091
+msgid "أرسل لنا طلباً خاصاً وسنوفر لك النوع المناسب حسب احتياجاتك."
+msgstr "أرسل لنا طلباً خاصاً وسنوفر لك النوع المناسب حسب احتياجاتك."
+
+#: .\templates\home\index.html:1105
+msgid "طلب خاص"
+msgstr "طلب خاص"
+
+#: .\templates\home\index.html:1186
+msgid "مشتلة متخصصة في إنتاج الأشجار والنباتات الطبيعية وتقديم حلول زراعية احترافية للمشاريع والأفراد."
+msgstr "مشتلة متخصصة في إنتاج الأشجار والنباتات الطبيعية وتقديم حلول زراعية احترافية للمشاريع والأفراد."
+
+#: .\templates\home\index.html:1217
+msgid "روابط سريعة"
+msgstr "روابط سريعة"
+
+#: .\templates\home\index.html:1241 .\templates\partials\navbar.html:72
+#: .\templates\partials\navbar.html:283
+msgid "الرئيسية"
 msgstr "الرئيسية"
 
-msgid "Products"
+#: .\templates\home\index.html:1259 .\templates\partials\navbar.html:77
+#: .\templates\partials\navbar.html:288
+msgid "المنتجات"
 msgstr "المنتجات"
 
-msgid "Contact"
+#: .\templates\home\index.html:1283 .\templates\partials\navbar.html:92
+#: .\templates\partials\navbar.html:303
+msgid "اتصل بنا"
 msgstr "اتصل بنا"
 
-msgid "Cart"
-msgstr "السلة"
+#: .\templates\home\index.html:1322
+msgid "تابعنا"
+msgstr "تابعنا"
 
-msgid "Login"
+#: .\templates\partials\navbar.html:82 .\templates\partials\navbar.html:293
+msgid "الخدمات"
+msgstr "الخدمات"
+
+#: .\templates\partials\navbar.html:87 .\templates\partials\navbar.html:298
+msgid "من نحن"
+msgstr "من نحن"
+
+#: .\templates\partials\navbar.html:143 .\templates\partials\navbar.html:343
+msgid "طلباتي"
+msgstr "طلباتي"
+
+#: .\templates\partials\navbar.html:153 .\templates\partials\navbar.html:350
+msgid "تسجيل الخروج"
+msgstr "تسجيل الخروج"
+
+#: .\templates\partials\navbar.html:166 .\templates\partials\navbar.html:366
+msgid "تسجيل الدخول"
 msgstr "تسجيل الدخول"
 
-msgid "Register"
+#: .\templates\partials\navbar.html:175 .\templates\partials\navbar.html:375
+msgid "إنشاء حساب"
 msgstr "إنشاء حساب"
 
-msgid "Search"
-msgstr "بحث"
+#: .\templates\partials\navbar.html:267
+msgid "اللغة"
+msgstr "اللغة"
 
-msgid "Add to cart"
-msgstr "إضافة إلى السلة"
+#: .\templates\partials\navbar.html:330
+msgid "حسابي"
+msgstr "حسابي"
 
-msgid "Price"
-msgstr "السعر"
+#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
+msgid "Messages"
+msgstr "الرسائل"
 
-msgid "Description"
-msgstr "الوصف"
+#: .\venv\Lib\site-packages\django\contrib\sitemaps\apps.py:8
+msgid "Site Maps"
+msgstr "خرائط الموقع"
+
+#: .\venv\Lib\site-packages\django\contrib\staticfiles\apps.py:9
+msgid "Static Files"
+msgstr "الملفات الثابتة"
+
+#: .\venv\Lib\site-packages\django\contrib\syndication\apps.py:7
+msgid "Syndication"
+msgstr "التغذية"
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: .\venv\Lib\site-packages\django\core\paginator.py:33
+msgid "…"
+msgstr "…"
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:35
+msgid "That page number is not an integer"
+msgstr "رقم الصفحة ليس عدداً صحيحاً"
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:36
+msgid "That page number is less than 1"
+msgstr "رقم الصفحة أقل من 1"
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:37
+msgid "That page contains no results"
+msgstr "هذه الصفحة لا تحتوي على نتائج"
+
+#: .\venv\Lib\site-packages\django\core\validators.py:22
+msgid "Enter a valid value."
+msgstr "أدخل قيمة صحيحة."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:70
+msgid "Enter a valid domain name."
+msgstr "أدخل اسم نطاق صحيح."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:153
+#: .\venv\Lib\site-packages\django\forms\fields.py:773
+msgid "Enter a valid URL."
+msgstr "أدخل رابطاً صحيحاً."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:200
+msgid "Enter a valid integer."
+msgstr "أدخل عدداً صحيحاً."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:211
+msgid "Enter a valid email address."
+msgstr "أدخل بريداً إلكترونياً صحيحاً."
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: .\venv\Lib\site-packages\django\core\validators.py:289
+msgid "Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr "أدخل \"slug\" صحيحاً مكوناً من حروف وأرقام وشرطات سفلية أو عادية."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:297
+msgid "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or hyphens."
+msgstr "أدخل \"slug\" صحيحاً مكوناً من حروف يونيكود وأرقام وشرطات سفلية أو عادية."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:309
+#: .\venv\Lib\site-packages\django\core\validators.py:318
+#: .\venv\Lib\site-packages\django\core\validators.py:332
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2220
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr "أدخل عنوان %(protocol)s صحيحاً."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:311
+msgid "IPv4"
+msgstr "IPv4"
+
+#: .\venv\Lib\site-packages\django\core\validators.py:320
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:43
+msgid "IPv6"
+msgstr "IPv6"
+
+#: .\venv\Lib\site-packages\django\core\validators.py:334
+msgid "IPv4 or IPv6"
+msgstr "IPv4 أو IPv6"
+
+#: .\venv\Lib\site-packages\django\core\validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr "أدخل أرقاماً فقط مفصولة بفواصل."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr "تأكد من أن هذه القيمة هي %(limit_value)s (القيمة الحالية %(show_value)s)."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "تأكد من أن هذه القيمة أقل من أو تساوي %(limit_value)s."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "تأكد من أن هذه القيمة أكبر من أو تساوي %(limit_value)s."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr "تأكد من أن هذه القيمة من مضاعفات حجم الخطوة %(limit_value)s."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:441
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s, starting from %(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr "تأكد من أن هذه القيمة من مضاعفات حجم الخطوة %(limit_value)s، بدءاً من %(offset)s، مثل %(offset)s، %(valid_value1)s، %(valid_value2)s، وهكذا."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:473
+#, python-format
+msgid "Ensure this value has at least %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at least %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "تأكد من أن هذه القيمة تحتوي على صفر أحرف على الأقل (تحتوي حالياً على %(show_value)d)."
+msgstr[1] "تأكد من أن هذه القيمة تحتوي على حرف واحد على الأقل (تحتوي حالياً على %(show_value)d)."
+msgstr[2] "تأكد من أن هذه القيمة تحتوي على حرفين على الأقل (تحتوي حالياً على %(show_value)d)."
+msgstr[3] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأقل (تحتوي حالياً على %(show_value)d)."
+msgstr[4] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأقل (تحتوي حالياً على %(show_value)d)."
+msgstr[5] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأقل (تحتوي حالياً على %(show_value)d)."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:491
+#, python-format
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "تأكد من أن هذه القيمة تحتوي على صفر أحرف على الأكثر (تحتوي حالياً على %(show_value)d)."
+msgstr[1] "تأكد من أن هذه القيمة تحتوي على حرف واحد على الأكثر (تحتوي حالياً على %(show_value)d)."
+msgstr[2] "تأكد من أن هذه القيمة تحتوي على حرفين على الأكثر (تحتوي حالياً على %(show_value)d)."
+msgstr[3] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأكثر (تحتوي حالياً على %(show_value)d)."
+msgstr[4] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأكثر (تحتوي حالياً على %(show_value)d)."
+msgstr[5] "تأكد من أن هذه القيمة تحتوي على %(limit_value)d أحرف على الأكثر (تحتوي حالياً على %(show_value)d)."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:514
+#: .\venv\Lib\site-packages\django\forms\fields.py:364
+#: .\venv\Lib\site-packages\django\forms\fields.py:403
+msgid "Enter a number."
+msgstr "أدخل رقماً."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+msgstr[1] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+msgstr[2] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+msgstr[3] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+msgstr[4] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+msgstr[5] "تأكد من عدم وجود أكثر من %(max)s رقم إجمالاً."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+msgstr[1] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+msgstr[2] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+msgstr[3] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+msgstr[4] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+msgstr[5] "تأكد من عدم وجود أكثر من %(max)s منزلة عشرية."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:526
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural "Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+msgstr[1] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+msgstr[2] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+msgstr[3] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+msgstr[4] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+msgstr[5] "تأكد من عدم وجود أكثر من %(max)s رقم قبل الفاصلة العشرية."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:597
+#, python-format
+msgid "File extension “%(extension)s” is not allowed. Allowed extensions are: %(allowed_extensions)s."
+msgstr "امتداد الملف “%(extension)s” غير مسموح به. الامتدادات المسموحة: %(allowed_extensions)s."
+
+#: .\venv\Lib\site-packages\django\core\validators.py:659
+msgid "Null characters are not allowed."
+msgstr "الأحرف الفارغة غير مسموحة."
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1633
+#: .\venv\Lib\site-packages\django\forms\models.py:932
+msgid "and"
+msgstr "و"
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1635
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "%(model_name)s بهذا/هذه %(field_labels)s موجود بالفعل."
+
+#: .\venv\Lib\site-packages\django\db\models\constraints.py:20
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr "تم انتهاك القيد “%(name)s”."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:134
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr "القيمة %(value)r ليست خياراً صحيحاً."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:135
+msgid "This field cannot be null."
+msgstr "لا يمكن أن يكون هذا الحقل فارغاً (null)."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:136
+msgid "This field cannot be blank."
+msgstr "لا يمكن أن يكون هذا الحقل فارغاً."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:137
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr "%(model_name)s بهذا/هذه %(field_label)s موجود بالفعل."
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:141
+#, python-format
+msgid "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr "يجب أن يكون %(field_label)s فريداً لكل %(date_field_label)s %(lookup_type)s."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:180
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr "حقل من نوع: %(field_type)s"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1161
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr "يجب أن تكون القيمة “%(value)s” إما True أو False."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1162
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr "يجب أن تكون القيمة “%(value)s” إما True أو False أو None."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1164
+msgid "Boolean (Either True or False)"
+msgstr "منطقي (إما True أو False)"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1214
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr "نص (حتى %(max_length)s حرفاً)"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1216
+msgid "String (unlimited)"
+msgstr "نص (غير محدود)"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1325
+msgid "Comma-separated integers"
+msgstr "أعداد صحيحة مفصولة بفواصل"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1426
+#, python-format
+msgid "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD format."
+msgstr "القيمة “%(value)s” لها تنسيق تاريخ غير صحيح. يجب أن تكون بصيغة YYYY-MM-DD."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1430
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1565
+#, python-format
+msgid "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid date."
+msgstr "القيمة “%(value)s” لها التنسيق الصحيح (YYYY-MM-DD) لكنها تاريخ غير صحيح."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1434
+msgid "Date (without time)"
+msgstr "تاريخ (بدون وقت)"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1561
+#, python-format
+msgid "“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr "القيمة “%(value)s” لها تنسيق غير صحيح. يجب أن تكون بصيغة YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1569
+#, python-format
+msgid "“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]) but it is an invalid date/time."
+msgstr "القيمة “%(value)s” لها التنسيق الصحيح (YYYY-MM-DD HH:MM[:ss[.uuuuuu]][TZ]) لكنها تاريخ/وقت غير صحيح."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1574
+msgid "Date (with time)"
+msgstr "تاريخ (مع وقت)"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1701
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr "يجب أن تكون القيمة “%(value)s” عدداً عشرياً."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1703
+msgid "Decimal number"
+msgstr "عدد عشري"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1864
+#, python-format
+msgid "“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[.uuuuuu] format."
+msgstr "القيمة “%(value)s” لها تنسيق غير صحيح. يجب أن تكون بصيغة [DD] [[HH:]MM:]ss[.uuuuuu]."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1868
+msgid "Duration"
+msgstr "المدة"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1920
+msgid "Email address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1945
+msgid "File path"
+msgstr "مسار الملف"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2023
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr "يجب أن تكون القيمة “%(value)s” عدداً عشرياً (float)."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2025
+msgid "Floating point number"
+msgstr "عدد عشري"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2065
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr "يجب أن تكون القيمة “%(value)s” عدداً صحيحاً."
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2067
+msgid "Integer"
+msgstr "عدد صحيح"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2163
+msgid "Big (8 byte) integer"
+msgstr "عدد صحيح كبير (8 بايت)"
+
+#: .\venv\Lib\site-packages\django\db

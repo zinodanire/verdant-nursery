@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
-
+{% load site_tags %}
 {% block title %}
-منتجات المشتلة | مشتل الأطلس
+{% trans "منتجات المشتلة | مشتل الأطلس" %}
 {% endblock %}
 
 {% block content %}
@@ -22,31 +23,28 @@
         <nav class="text-green-200 mb-8 text-sm">
 
             <a href="{% url 'home' %}">
-                الرئيسية
+             {% translate_text "الرئيسية" "Accueil" %}
             </a>
 
             /
 
             <span>
-                المنتجات
+                {% translate_text "المنتجات" "Produits" %}
             </span>
 
         </nav>
 
         <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
 
-            اكتشف مجموعتنا
+            {% translate_text "اكتشف مجموعتنا" "Découvrez notre collection" %}
             <br>
-
-            من الأشجار والنباتات
+            {% translate_text "من الأشجار والنباتات" "d'arbres et de végétaux" %}
 
         </h1>
 
         <p class="mt-6 text-xl max-w-3xl text-gray-200">
 
-            نوفر أشجار الزينة والأشجار المثمرة
-            والنباتات المناسبة للمزارع والحدائق
-            مع ضمان الجودة وخدمة المتابعة.
+            {% translate_text "نوفر أشجار الزينة والأشجار المثمرة والنباتات المناسبة للمزارع والحدائق مع ضمان الجودة وخدمة المتابعة." "Nous fournissons des arbres ornementaux, des arbres fruitiers et des plantes adaptés aux fermes et aux jardins avec une assurance qualité et un service de suivi." %}
 
         </p>
 
@@ -62,7 +60,7 @@
 
                 <div class="text-green-200">
 
-                    منتج
+                    {% translate_text "منتج" "projet" %}
 
                 </div>
 
@@ -78,7 +76,7 @@
 
                 <div class="text-green-200">
 
-                    فئة
+                    {% translate_text "فئة" "catégorie" %}
 
                 </div>
 
@@ -89,9 +87,6 @@
     </div>
 
 </section>
-
-
-
 <!-- ================= MAIN ================= -->
 
 <section class="py-16 bg-[#f8faf8]">
@@ -99,7 +94,8 @@
 <div class="max-w-7xl mx-auto px-6">
 
 <div class="grid lg:grid-cols-4 gap-8">
-    <!-- ================= SIDEBAR ================= -->
+
+<!-- ================= SIDEBAR ================= -->
 
 <aside class="lg:col-span-1">
 
@@ -107,10 +103,9 @@
 
 <h2 class="text-2xl font-bold text-[#0f5132] mb-8">
 
-🔎 تصفية المنتجات
+🔎 {% translate_text "تصفية المنتجات" "Filtrer les produits" %}
 
 </h2>
-
 
 <form method="GET" class="space-y-6">
 
@@ -120,7 +115,7 @@
 
 <label class="font-semibold mb-2 block">
 
-بحث
+{% translate_text "بحث" "recherche" %}
 
 </label>
 
@@ -128,12 +123,10 @@
 type="text"
 name="q"
 value="{{ request.GET.q }}"
-placeholder="ابحث عن شجرة..."
+placeholder="{% trans 'ابحث عن شجرة...' %}"
 class="w-full rounded-xl border p-3">
 
 </div>
-
-
 
 <!-- Category -->
 
@@ -141,7 +134,7 @@ class="w-full rounded-xl border p-3">
 
 <label class="font-semibold mb-2 block">
 
-الفئة
+{% translate_text "الفئة" "Catégorie" %}
 
 </label>
 
@@ -150,20 +143,15 @@ name="category"
 class="w-full rounded-xl border p-3">
 
 <option value="">
-
-كل الفئات
-
+{% translate_text "كل الفئات" "Toutes les catégories" %}
 </option>
 
 {% for category in categories %}
 
 <option
 value="{{ category.id }}"
-{% if request.GET.category == category.id|stringformat:"s" %}
-selected
-{% endif %}>
-
-{{ category.name_ar }}
+{% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+{{ category|lang_field:"name" }}
 
 </option>
 
@@ -173,15 +161,13 @@ selected
 
 </div>
 
-
-
 <!-- Climate -->
 
 <div>
 
 <label class="font-semibold mb-2 block">
 
-المناخ
+{% translate_text "المناخ" "Climat" %}
 
 </label>
 
@@ -189,12 +175,10 @@ selected
 type="text"
 name="climate"
 value="{{ request.GET.climate }}"
-placeholder="مثال: متوسطي"
+placeholder="{% trans 'مثال: متوسطي' %}"
 class="w-full rounded-xl border p-3">
 
 </div>
-
-
 
 <!-- Soil -->
 
@@ -202,7 +186,7 @@ class="w-full rounded-xl border p-3">
 
 <label class="font-semibold mb-2 block">
 
-نوع التربة
+{% translate_text "نوع التربة" "Type de sol" %}
 
 </label>
 
@@ -210,12 +194,10 @@ class="w-full rounded-xl border p-3">
 type="text"
 name="soil"
 value="{{ request.GET.soil }}"
-placeholder="رملية..."
+placeholder="{% trans 'رملية...' %}"
 class="w-full rounded-xl border p-3">
 
 </div>
-
-
 
 <!-- Light -->
 
@@ -223,7 +205,7 @@ class="w-full rounded-xl border p-3">
 
 <label class="font-semibold mb-2 block">
 
-الإضاءة
+{% translate_text "الإضاءة" "Éclairage" %}
 
 </label>
 
@@ -232,34 +214,24 @@ name="light"
 class="w-full rounded-xl border p-3">
 
 <option value="">
-
-الكل
-
+{% translate_text "الكل" "tout le monde" %}
 </option>
 
 <option value="full_sun">
-
-شمس كاملة
-
+{% translate_text "شمس كاملة" "Plein soleil" %}
 </option>
 
 <option value="partial_shade">
-
-نصف ظل
-
+{% translate_text "نصف ظل" "Demi-ombre" %}
 </option>
 
 <option value="shade">
-
-ظل
-
+{% translate_text "ظل" "Ombre" %}
 </option>
 
 </select>
 
 </div>
-
-
 
 <!-- Water -->
 
@@ -267,7 +239,7 @@ class="w-full rounded-xl border p-3">
 
 <label class="font-semibold mb-2 block">
 
-الري
+{% translate_text "الري" "Irrigation" %}
 
 </label>
 
@@ -276,34 +248,24 @@ name="watering"
 class="w-full rounded-xl border p-3">
 
 <option value="">
-
-الكل
-
+{% translate_text "الكل" "tout le monde" %}
 </option>
 
 <option value="low">
-
-قليل
-
+{% translate_text "قليل" "un peu" %}
 </option>
 
 <option value="medium">
-
-متوسط
-
+{% translate_text "متوسط" "milieu" %}
 </option>
 
 <option value="high">
-
-كثير
-
+{% translate_text "كثير" "beaucoup" %}
 </option>
 
 </select>
 
 </div>
-
-
 
 <!-- Region -->
 
@@ -311,7 +273,7 @@ class="w-full rounded-xl border p-3">
 
 <label class="font-semibold mb-2 block">
 
-المنطقة
+{% translate_text "المنطقة" "Zone" %}
 
 </label>
 
@@ -319,27 +281,23 @@ class="w-full rounded-xl border p-3">
 type="text"
 name="region"
 value="{{ request.GET.region }}"
-placeholder="مثال: الشمال"
+placeholder="{% trans 'مثال: الشمال' %}"
 class="w-full rounded-xl border p-3">
 
 </div>
 
-
-
 <button
 class="w-full bg-green-700 hover:bg-green-800 text-white py-4 rounded-xl font-bold transition">
 
-تطبيق الفلاتر
+{% translate_text "تطبيق الفلاتر" "Appliquer des filtres" %}
 
 </button>
-
-
 
 <a
 href="{% url 'products' %}"
 class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
-إعادة التعيين
+{% translate_text "إعادة التعيين" "Réinitialiser" %}
 
 </a>
 
@@ -348,13 +306,9 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 </div>
 
 </aside>
-
-
-
-<!-- ================= PRODUCTS ================= -->
-
 <div class="lg:col-span-3">
-    <!-- ================= TOP BAR ================= -->
+
+<!-- ================= TOP BAR ================= -->
 
 <div class="bg-white rounded-3xl shadow-lg p-6 mb-8">
 
@@ -363,14 +317,13 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
         <div>
 
             <h2 class="text-3xl font-bold text-[#0f5132]">
-
-                جميع المنتجات
+        {% translate_text "جميع المنتجات" "Tous les produits" %}
 
             </h2>
 
             <p class="text-gray-500 mt-2">
 
-                تم العثور على
+                {% translate_text "تم العثور على" "a été trouvé" %}
 
                 <span class="font-bold text-green-700">
 
@@ -378,7 +331,7 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
                 </span>
 
-                منتج
+                {% translate_text "منتج" "projet" %}
 
             </p>
 
@@ -387,11 +340,11 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
         <form method="GET" class="flex gap-4">
 
             {% if request.GET.q %}
-                <input type="hidden" name="q" value="{{ request.GET.q }}">
+            <input type="hidden" name="q" value="{{ request.GET.q }}">
             {% endif %}
 
             {% if request.GET.category %}
-                <input type="hidden" name="category" value="{{ request.GET.category }}">
+            <input type="hidden" name="category" value="{{ request.GET.category }}">
             {% endif %}
 
             <select
@@ -399,28 +352,22 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
                 onchange="this.form.submit()"
                 class="rounded-xl border p-3">
 
-                <option value="">
-                    ترتيب المنتجات
+                <option value="">{% translate_text "ترتيب المنتجات" "Disposer les produits" %}</option>
+
+                <option value="new" {% if request.GET.sort == "new" %}selected{% endif %}>
+                    {% translate_text "الأحدث" "Dernier" %}
                 </option>
 
-                <option value="new"
-                    {% if request.GET.sort == "new" %}selected{% endif %}>
-                    الأحدث
+                <option value="price_low" {% if request.GET.sort == "price_low" %}selected{% endif %}>
+                    {% translate_text "السعر من الأقل" "Le prix est l'un des plus bas" %}
                 </option>
 
-                <option value="price_low"
-                    {% if request.GET.sort == "price_low" %}selected{% endif %}>
-                    السعر من الأقل
+                <option value="price_high" {% if request.GET.sort == "price_high" %}selected{% endif %}>
+                    {% translate_text "السعر من الأعلى" "Prix ​​d'en haut" %}
                 </option>
 
-                <option value="price_high"
-                    {% if request.GET.sort == "price_high" %}selected{% endif %}>
-                    السعر من الأعلى
-                </option>
-
-                <option value="name"
-                    {% if request.GET.sort == "name" %}selected{% endif %}>
-                    الاسم
+                <option value="name" {% if request.GET.sort == "name" %}selected{% endif %}>
+                    {% translate_text "الاسم" "le nom" %}
                 </option>
 
             </select>
@@ -431,101 +378,94 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
 </div>
 
-
-
 <!-- ================= PRODUCTS GRID ================= -->
 
 <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
 
 {% for product in products %}
+
 <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
 
-    <!-- الصورة -->
-    <div class="relative overflow-hidden">
+<div class="relative overflow-hidden">
 
-        {% if product.image %}
-            <img
-                src="{{ product.image.url }}"
-                alt="{{ product.name_ar }}"
-                class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
-        {% else %}
-            <img
-                src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
-                class="w-full h-72 object-cover">
-        {% endif %}
+{% if product.image %}
 
-        <!-- Badges -->
+<img
+src="{{ product.image.url }}"
+alt={{ product.name}}
+class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
 
-        <div class="absolute top-4 left-4 flex flex-col gap-2">
+{% else %}
 
-            {% if product.is_new %}
-            <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
-                جديد
-            </span>
-            {% endif %}
+<img
+src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
+class="w-full h-72 object-cover">
 
-            {% if product.is_featured %}
-            <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">
-                مميز
-            </span>
-            {% endif %}
+{% endif %}
 
-            {% if product.best_seller %}
-            <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
-                الأكثر مبيعًا
-            </span>
-            {% endif %}
+<div class="absolute top-4 left-4 flex flex-col gap-2">
 
-        </div>
+{% if product.is_new %}
+<span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
+{% translate_text "جديد" "nouveau" %}
+</span>
+{% endif %}
 
-    </div>
+{% if product.is_featured %}
+<span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">
+{% translate_text "مميز" "distinct" %}
+</span>
+{% endif %}
 
-    <!-- المحتوى -->
+{% if product.best_seller %}
+<span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
+{% translate_text "الأكثر مبيعًا" "best-seller" %}
+</span>
+{% endif %}
 
-    <div class="p-6">
+</div>
 
-        <div class="flex justify-between items-start">
+</div>
 
-            <div>
+<div class="p-6">
 
-                <h3 class="text-2xl font-bold text-[#0f5132]">
+<div class="flex justify-between items-start">
 
-                    {{ product.name_ar }}
+<div>
 
-                </h3>
+<h3 class="text-2xl font-bold text-[#0f5132]">
 
-                <p class="text-gray-500 mt-1">
+{{ product.category|lang_field:"name" }}
+</h3>
 
-                    {{ product.category.name_ar }}
+<p class="text-gray-500 mt-1">
+{{ product|lang_field:"name" }}
+</p>
 
-                </p>
+</div>
 
-            </div>
+<div class="text-right">
 
-            <div class="text-right">
+<div class="text-3xl font-bold text-green-700">
 
-                <div class="text-3xl font-bold text-green-700">
+{{ product.price }}
 
-                    {{ product.price }}
+</div>
 
-                </div>
+<div class="text-sm text-gray-500">
 
-                <div class="text-sm text-gray-500">
+{% translate_text "دج" "DJ" %}
 
-                    دج
+</div>
 
-                </div>
+</div>
 
-            </div>
+</div>
 
-        </div>
+<p class="mt-5 text-gray-600 leading-7">
 
-        <p class="mt-5 text-gray-600 leading-7">
-
-            {{ product.description_ar|truncatewords:18 }}
-
-        </p>
-
+{{ product|lang_field:"description"|truncatewords:18 }}
+</p>
         <!-- معلومات -->
 
         <div class="grid grid-cols-2 gap-4 mt-6 text-sm">
@@ -533,13 +473,11 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
             <div class="bg-green-50 rounded-xl p-3">
 
                 <div class="text-gray-500">
-                    العمر
+                    {% translate_text "العمر" "l'âge" %}
                 </div>
 
                 <div class="font-bold">
-
                     {{ product.age|default:"—" }}
-
                 </div>
 
             </div>
@@ -547,13 +485,11 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
             <div class="bg-green-50 rounded-xl p-3">
 
                 <div class="text-gray-500">
-                    الارتفاع
+                    {% translate_text "الارتفاع" "Hauteur" %}
                 </div>
 
                 <div class="font-bold">
-
                     {{ product.height|default:"—" }}
-
                 </div>
 
             </div>
@@ -561,13 +497,11 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
             <div class="bg-green-50 rounded-xl p-3">
 
                 <div class="text-gray-500">
-                    المناخ
+                    {% translate_text "المناخ" "Climat" %}
                 </div>
 
                 <div class="font-bold">
-
                     {{ product.climate|default:"—" }}
-
                 </div>
 
             </div>
@@ -575,20 +509,16 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
             <div class="bg-green-50 rounded-xl p-3">
 
                 <div class="text-gray-500">
-                    الحد الأدنى
+                    {% translate_text "الحد الأدنى" "minimum" %}
                 </div>
 
                 <div class="font-bold">
-
                     {{ product.minimum_order_quantity }}
-
                 </div>
 
             </div>
 
         </div>
-
-        <!-- المخزون -->
 
         <div class="mt-6 flex justify-between items-center">
 
@@ -596,7 +526,7 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
                 <span class="text-green-700 font-semibold">
 
-                    ✔ متوفر ({{ product.stock }})
+                    ✔ {% translate_text "متوفر" "Disponible" %} ({{ product.stock }})
 
                 </span>
 
@@ -604,7 +534,7 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
                 <span class="text-red-600 font-semibold">
 
-                    ✖ غير متوفر
+                    ✖ {% translate_text "غير متوفر" "indisponible" %}
 
                 </span>
 
@@ -612,30 +542,25 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
 
         </div>
 
-        <!-- الأزرار -->
-
         <div class="grid grid-cols-3 gap-3 mt-7">
 
-            <a
-                href="{% url 'product_detail' product.id %}"
-                class="text-center py-3 rounded-xl bg-[#0f5132] text-white hover:bg-green-700 transition">
+            <a href="{% url 'product_detail' product.id %}"
+               class="text-center py-3 rounded-xl bg-[#0f5132] text-white hover:bg-green-700 transition">
 
-                التفاصيل
-
-            </a>
-
-            <a
-                href="https://wa.me/21377922409?text=أريد الاستفسار عن {{ product.name_ar }}"
-                target="_blank"
-                class="text-center py-3 rounded-xl bg-green-500 text-white hover:bg-green-600 transition">
-
-                واتساب
+                {% translate_text "التفاصيل" "les détails" %}
 
             </a>
 
-            <a
-                href="/cart/add/{{ product.id }}/"
-                class="text-center py-3 rounded-xl border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition">
+            <a href="https://wa.me/21377922409?text={% trans 'أريد الاستفسار عن' %} 
+               target="_blank"
+               class="text-center py-3 rounded-xl bg-green-500 text-white hover:bg-green-600 transition">
+
+                {% translate_text "واتساب" "WhatsApp" %}
+
+            </a>
+
+            <a href="/cart/add/{{ product.id }}/"
+               class="text-center py-3 rounded-xl border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition">
 
                 🛒
 
@@ -646,40 +571,33 @@ class="block text-center mt-3 bg-gray-100 hover:bg-gray-200 py-4 rounded-xl">
     </div>
 
 </div>
+
 {% empty %}
 
 <div class="col-span-full">
 
     <div class="bg-white rounded-3xl shadow-lg p-16 text-center">
 
-        <div class="text-7xl mb-6">
-            🌱
-        </div>
+        <div class="text-7xl mb-6">🌱</div>
 
         <h2 class="text-3xl font-bold text-gray-700">
 
-            لا توجد منتجات مطابقة
+            {% translate_text "لا توجد منتجات مطابقة" "Il n'y a pas de produits correspondants" %}
 
         </h2>
 
         <p class="text-gray-500 mt-4">
 
-            جرّب تغيير الفلاتر أو البحث بكلمات أخرى.
+            {% translate_text "جرّب تغيير الفلاتر أو البحث بكلمات أخرى." "Essayez de changer les filtres ou de rechercher avec d'autres mots." %}
 
         </p>
 
         <a href="{% url 'products' %}"
            class="inline-block mt-8 bg-green-700 text-white px-8 py-3 rounded-xl hover:bg-green-800 transition">
 
-            عرض جميع المنتجات
+            {% translate_text "عرض جميع المنتجات" "Voir tous les produits" %}
 
         </a>
-        <a href="{% url 'custom_request' %}"
-class="px-5 py-3 bg-green-600 text-white rounded-xl">
-
-🌳 اطلب شجرة غير متوفرة
-
-</a>
 
     </div>
 
@@ -687,100 +605,37 @@ class="px-5 py-3 bg-green-600 text-white rounded-xl">
 
 {% endfor %}
 
-</div> <!-- End Products Grid -->
+</div>
 
-</div> <!-- End Right Side -->
+</div>
 
-</div> <!-- End Main Grid -->
+</div>
 
 </div>
 
 </section>
 
-
-<!-- ================= WHY CHOOSE US ================= -->
-
 <section class="py-20 bg-white">
 
-    <div class="max-w-7xl mx-auto px-6">
+<div class="max-w-7xl mx-auto px-6">
 
-        <div class="text-center mb-14">
+<div class="text-center mb-14">
 
-            <h2 class="text-5xl font-bold text-[#0f5132]">
+<h2 class="text-5xl font-bold text-[#0f5132]">
 
-                لماذا تختار مشتل الأطلس؟
+{% translate_text "لماذا تختار مشتل الأطلس؟" "Pourquoi choisir la Pépinière Atlas ?" %}
 
-            </h2>
+</h2>
 
-            <p class="text-gray-600 mt-4">
+<p class="text-gray-600 mt-4">
 
-                جودة، خبرة، ومرافقة حقيقية لنجاح مشروعك الزراعي.
+{% translate_text "جودة، خبرة، ومرافقة حقيقية لنجاح مشروعك الزراعي." "Qualité, expérience et véritable accompagnement pour la réussite de votre projet agricole." %}
 
-            </p>
+</p>
 
-        </div>
+</div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
-
-                <div class="text-5xl mb-4">🌳</div>
-
-                <h3 class="font-bold text-xl mb-3">
-                    شتلات عالية الجودة
-                </h3>
-
-                <p class="text-gray-600">
-                    يتم اختيار أفضل الشتلات لضمان نمو قوي وإنتاج ممتاز.
-                </p>
-
-            </div>
-
-            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
-
-                <div class="text-5xl mb-4">🚚</div>
-
-                <h3 class="font-bold text-xl mb-3">
-                    توصيل آمن
-                </h3>
-
-                <p class="text-gray-600">
-                    نقل الشتلات بعناية للحفاظ على جودتها حتى وصولها.
-                </p>
-
-            </div>
-
-            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
-
-                <div class="text-5xl mb-4">👨‍🌾</div>
-
-                <h3 class="font-bold text-xl mb-3">
-                    استشارات مجانية
-                </h3>
-
-                <p class="text-gray-600">
-                    متابعة وإرشادات زراعية بعد الشراء لمدة عام.
-                </p>
-
-            </div>
-
-            <div class="bg-[#f8faf8] rounded-3xl p-8 text-center">
-
-                <div class="text-5xl mb-4">⭐</div>
-
-                <h3 class="font-bold text-xl mb-3">
-                    خبرة واحترافية
-                </h3>
-
-                <p class="text-gray-600">
-                    سنوات من الخبرة في إنتاج وتسويق مختلف أنواع الأشجار.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 </section>
 

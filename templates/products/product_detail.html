@@ -1,57 +1,87 @@
 {% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
 
 {% block title %}
 {{ product.name_ar }} | Verdant Legacy
 {% endblock %}
 
+
+
 {% block content %}
+
 
 <section class="bg-[#f6f8f3] py-20">
 
 <div class="max-w-7xl mx-auto px-6">
 
-<div class="grid lg:grid-cols-2 gap-14 items-start" dir="rtl">
+
+<div class="grid lg:grid-cols-2 gap-14 items-start"
+     dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+
+
 
 <!-- ================================================= -->
-<!-- LEFT SIDE -->
+<!-- IMAGE SIDE -->
 <!-- ================================================= -->
+
 
 <div class="space-y-6">
 
+
+
 <div class="bg-white rounded-[32px] overflow-hidden shadow-xl">
 
+
 {% if product.image %}
+
 
 <img
 id="mainImage"
 src="{{ product.image.url }}"
-alt="{{ product.name_ar }}"
+alt="{% if LANGUAGE_CODE == 'ar' %}{{ product.name_ar }}{% else %}{{ product.name_fr }}{% endif %}"
 class="w-full h-[650px] object-cover duration-300"
 >
 
+
 {% else %}
+
 
 <div class="h-[650px] bg-gray-100 flex items-center justify-center">
 
+
 <span class="text-gray-400 text-2xl">
 
-لا توجد صورة
+{% translate "No image available" %}
 
 </span>
 
+
 </div>
+
 
 {% endif %}
 
+
 </div>
+
+
+
+
+
 
 <!-- ========================= -->
 <!-- Gallery -->
 <!-- ========================= -->
 
+
 <div class="grid grid-cols-5 gap-4">
 
+
+
 {% if product.image %}
+
 
 <img
 src="{{ product.image.url }}"
@@ -59,9 +89,14 @@ onclick="changeImage(this)"
 class="cursor-pointer rounded-2xl h-24 w-full object-cover border-2 border-green-700 hover:scale-105 duration-300"
 >
 
+
 {% endif %}
 
+
+
+
 {% for image in gallery %}
+
 
 <img
 src="{{ image.image.url }}"
@@ -69,404 +104,949 @@ onclick="changeImage(this)"
 class="cursor-pointer rounded-2xl h-24 w-full object-cover border hover:border-green-700 hover:scale-105 duration-300"
 >
 
+
 {% endfor %}
 
-</div>
 
+
+</div>
 <!-- ========================= -->
 <!-- Product Video -->
 <!-- ========================= -->
 
+
 {% if video and video.video %}
+
 
 <div class="bg-white rounded-3xl shadow-xl p-6">
 
+
 <h2 class="text-2xl font-bold text-[#12372a] mb-5">
 
-🎥 فيديو المنتج
+
+🎥 {% translate "Product video" %}
+
 
 </h2>
+
+
 
 <video
 controls
 class="w-full rounded-2xl shadow"
 >
 
+
 <source src="{{ video.video.url }}">
+
 
 </video>
 
+
+
 </div>
+
 
 {% endif %}
 
-</div>
+
+
+
+
+
 
 <!-- ================================================= -->
-<!-- RIGHT SIDE -->
+<!-- PRODUCT INFORMATION -->
 <!-- ================================================= -->
+
 
 <div class="space-y-8">
 
+
+
 <div>
+
+
 
 <span class="inline-flex items-center bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
 
+
+{% if LANGUAGE_CODE == "ar" %}
+
 {{ product.category.name_ar }}
+
+{% else %}
+
+{{ product.category.name_fr }}
+
+{% endif %}
+
+
 
 </span>
 
+
+
+
 <h1 class="text-5xl font-black text-[#12372a] mt-5 leading-tight">
+
+
+{% if LANGUAGE_CODE == "ar" %}
 
 {{ product.name_ar }}
 
+{% else %}
+
+{{ product.name_fr }}
+
+{% endif %}
+
+
+
 </h1>
+
+
+
+
 
 <p class="text-gray-600 leading-9 mt-6 text-lg">
 
+
+
+{% if LANGUAGE_CODE == "ar" %}
+
 {{ product.description_ar }}
+
+{% else %}
+
+{{ product.description_fr }}
+
+{% endif %}
+
+
 
 </p>
 
+
+
 </div>
+
+
+
+
+
+
 
 <!-- ========================= -->
 <!-- Price -->
 <!-- ========================= -->
 
+
 <div class="flex flex-wrap items-center gap-5">
+
 
 <h2
 id="productPrice"
 class="text-5xl font-black text-[#12372a]"
 >
 
-{{ product.price }} دج
+
+{{ product.price }} DA
+
 
 </h2>
 
+
+
+
 {% if product.stock > 0 %}
+
+
 
 <span class="bg-green-100 text-green-700 px-5 py-2 rounded-full font-bold">
 
-✔ متوفر
+
+✔ {% translate "Available" %}
+
 
 </span>
+
+
 
 {% else %}
 
+
+
 <span class="bg-red-100 text-red-700 px-5 py-2 rounded-full font-bold">
 
-✖ غير متوفر
+
+✖ {% translate "Out of stock" %}
+
 
 </span>
 
+
+
 {% endif %}
 
+
+
 </div>
+
+
+
+
+
+
+
+
 
 <!-- ========================= -->
 <!-- Bulk Prices -->
 <!-- ========================= -->
 
+
+
 {% if bulk_prices %}
+
+
 
 <div class="bg-white rounded-3xl shadow-xl p-7">
 
+
+
 <h2 class="text-2xl font-bold text-[#12372a] mb-6">
 
-💰 أسعار الجملة
+
+💰 {% translate "Wholesale prices" %}
+
 
 </h2>
 
+
+
+
+
 <div class="overflow-hidden rounded-2xl border">
+
+
 
 <table class="w-full">
 
+
+
 <thead class="bg-[#12372a] text-white">
+
+
 
 <tr>
 
-<th class="py-4">
-
-الكمية
-
-</th>
 
 <th class="py-4">
 
-السعر
+{% translate "Quantity" %}
 
 </th>
+
+
+
+<th class="py-4">
+
+{% translate "Price" %}
+
+</th>
+
+
 
 </tr>
+
 
 </thead>
 
+
+
+
+
 <tbody>
+
+
+
+
 
 <tr class="border-b">
 
+
 <td class="text-center py-4">
+
 
 {{ product.minimum_order_quantity }}
 
+
+
 {% if bulk_prices.first.min_quantity > product.minimum_order_quantity %}
+
 -
+
 {{ bulk_prices.first.min_quantity|add:"-1" }}
+
+
 {% endif %}
 
+
+
 </td>
+
+
+
+
 
 <td class="text-center font-bold text-[#12372a]">
 
-{{ product.price }} دج
+
+{{ product.price }} DA
+
 
 </td>
 
+
+
+
 </tr>
+
+
+
+
+
+
 
 {% for price in bulk_prices %}
 
+
+
+
 <tr class="border-b hover:bg-green-50">
+
 
 <td class="text-center py-4">
 
+
 {{ price.min_quantity }}
+
+
 
 {% if price.max_quantity %}
 
+
 - {{ price.max_quantity }}
+
+
 
 {% else %}
 
+
 +
+
+
 
 {% endif %}
 
+
+
 </td>
+
+
+
+
 
 <td class="text-center font-bold text-green-700">
 
-{{ price.price }} دج
+
+{{ price.price }} DA
+
 
 </td>
 
+
+
 </tr>
+
+
 
 {% endfor %}
 
+
+
+
+
 </tbody>
+
+
 
 </table>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
 
 {% endif %}
 <!-- ================================================= -->
 <!-- TREE INFORMATION -->
 <!-- ================================================= -->
 
+
 <div class="bg-white rounded-3xl shadow-xl p-8">
+
+
 
 <h2 class="text-2xl font-bold text-[#12372a] mb-8">
 
-🌳 معلومات الشجرة
+
+🌳 {% translate "Tree information" %}
+
 
 </h2>
 
+
+
+
 <div class="grid md:grid-cols-2 gap-5">
 
+
+
+
+
 {% if product.age %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">العمر</div>
-<div class="font-bold text-lg mt-1">{{ product.age }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Age" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.age }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
 
 {% if product.height %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">الارتفاع</div>
-<div class="font-bold text-lg mt-1">{{ product.height }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Height" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.height }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.origin %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">المنشأ</div>
-<div class="font-bold text-lg mt-1">{{ product.origin }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Origin" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.origin }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.soil_type %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">نوع التربة</div>
-<div class="font-bold text-lg mt-1">{{ product.soil_type }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Soil type" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.soil_type }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
+
 
 {% if product.climate %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">المناخ</div>
-<div class="font-bold text-lg mt-1">{{ product.climate }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Climate" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.climate }}
+
+</div>
+
+</div>
+
 {% endif %}
 
-<div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">الإضاءة</div>
-<div class="font-bold text-lg mt-1">
-{{ product.get_light_display }}
-</div>
-</div>
+
+
+
+
+
 
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">الري</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Light" %}
+
+</div>
+
 <div class="font-bold text-lg mt-1">
+
+
+{{ product.get_light_display }}
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<div class="bg-[#f8fdf8] rounded-2xl p-4">
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Watering" %}
+
+</div>
+
+<div class="font-bold text-lg mt-1">
+
+
 {{ product.get_watering_display }}
+
+
 </div>
+
 </div>
+
+
+
+
+
+
 
 {% if product.region %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">المنطقة المناسبة</div>
-<div class="font-bold text-lg mt-1">{{ product.region }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Suitable region" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.region }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.planting_season %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">موسم الزراعة</div>
-<div class="font-bold text-lg mt-1">{{ product.planting_season }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Planting season" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.planting_season }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.growth_rate %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">سرعة النمو</div>
-<div class="font-bold text-lg mt-1">{{ product.growth_rate }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Growth rate" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.growth_rate }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.usage %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">الاستخدام</div>
-<div class="font-bold text-lg mt-1">{{ product.usage }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Usage" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.usage }}
+
+</div>
+
+</div>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.color %}
+
 <div class="bg-[#f8fdf8] rounded-2xl p-4">
-<div class="text-gray-500 text-sm">اللون</div>
-<div class="font-bold text-lg mt-1">{{ product.color }}</div>
+
+<div class="text-gray-500 text-sm">
+
+{% translate "Color" %}
+
 </div>
+
+<div class="font-bold text-lg mt-1">
+
+{{ product.color }}
+
+</div>
+
+</div>
+
 {% endif %}
 
-</div>
+
+
+
 
 </div>
+
+
+</div>
+
+
+
+
+
+
 
 <!-- ================================================= -->
 <!-- PRODUCT FEATURES -->
 <!-- ================================================= -->
 
+
+
 <div class="bg-white rounded-3xl shadow-xl p-8">
+
+
 
 <h2 class="text-2xl font-bold text-[#12372a] mb-6">
 
-⭐ خصائص المنتج
+
+⭐ {% translate "Product features" %}
+
 
 </h2>
 
+
+
+
+
 <div class="flex flex-wrap gap-4">
 
+
+
+
+
 {% if product.evergreen %}
+
 <span class="bg-green-100 text-green-700 px-5 py-2 rounded-full font-bold">
-🌿 دائم الخضرة
+
+🌿 {% translate "Evergreen" %}
+
 </span>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.fruiting %}
+
 <span class="bg-yellow-100 text-yellow-700 px-5 py-2 rounded-full font-bold">
-🍊 مثمر
+
+🍊 {% translate "Fruit bearing" %}
+
 </span>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.fragrance %}
+
 <span class="bg-pink-100 text-pink-700 px-5 py-2 rounded-full font-bold">
-🌸 عطري
+
+🌸 {% translate "Fragrant" %}
+
 </span>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.is_featured %}
+
 <span class="bg-blue-100 text-blue-700 px-5 py-2 rounded-full font-bold">
-⭐ منتج مميز
+
+⭐ {% translate "Featured product" %}
+
 </span>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.is_new %}
+
 <span class="bg-purple-100 text-purple-700 px-5 py-2 rounded-full font-bold">
-🆕 جديد
+
+🆕 {% translate "New" %}
+
 </span>
+
 {% endif %}
+
+
+
+
+
+
 
 {% if product.best_seller %}
+
 <span class="bg-orange-100 text-orange-700 px-5 py-2 rounded-full font-bold">
-🔥 الأكثر مبيعاً
+
+🔥 {% translate "Best seller" %}
+
 </span>
+
 {% endif %}
 
-</div>
+
+
+
 
 </div>
 
+
+
+</div>
 <!-- ================================================= -->
 <!-- STOCK -->
 <!-- ================================================= -->
 
+
 <div class="grid grid-cols-2 gap-5">
+
 
 <div class="bg-white rounded-3xl shadow-xl p-6">
 
+
 <div class="text-gray-500">
 
-الحد الأدنى للطلب
+
+{% translate "Minimum order quantity" %}
+
 
 </div>
 
+
+
 <div class="text-3xl font-black text-[#12372a] mt-3">
+
 
 {{ product.minimum_order_quantity }}
 
-</div>
 
 </div>
+
+
+</div>
+
+
+
+
 
 <div class="bg-white rounded-3xl shadow-xl p-6">
 
+
 <div class="text-gray-500">
 
-المخزون
+
+{% translate "Stock" %}
+
 
 </div>
+
+
 
 <div class="text-3xl font-black text-[#12372a] mt-3">
 
+
 {{ product.stock }}
 
-</div>
 
 </div>
 
+
 </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
 <!-- ================================================= -->
 <!-- ORDER FORM -->
 <!-- ================================================= -->
 
+
 {% if product.stock > 0 %}
 
+
+
 <div class="bg-white rounded-3xl shadow-xl p-8">
+
 
 <form
 method="POST"
@@ -474,15 +1054,24 @@ action="{% url 'cart:add_to_cart' product.id %}"
 class="space-y-6"
 >
 
+
 {% csrf_token %}
+
+
 
 <div>
 
+
 <label class="block mb-3 font-bold text-[#12372a]">
 
-الكمية
+
+{% translate "Quantity" %}
+
 
 </label>
+
+
+
 
 <input
 id="quantity"
@@ -494,18 +1083,33 @@ value="{{ product.minimum_order_quantity }}"
 class="w-44 rounded-xl border px-5 py-4"
 >
 
+
+
 </div>
 
+
+
+
+
 <div class="flex flex-wrap gap-4">
+
+
 
 <button
 type="submit"
 class="bg-[#12372a] hover:bg-green-700 text-white px-10 py-4 rounded-xl font-bold duration-300"
 >
 
-🛒 إضافة إلى السلة
+
+🛒 {% translate "Add to cart" %}
+
 
 </button>
+
+
+
+
+
 
 <a
 href="https://wa.me/21377922409"
@@ -513,29 +1117,53 @@ target="_blank"
 class="border-2 border-[#12372a] text-[#12372a] hover:bg-[#12372a] hover:text-white px-10 py-4 rounded-xl font-bold duration-300"
 >
 
-واتساب
+
+{% translate "WhatsApp" %}
+
 
 </a>
 
+
+
 </div>
+
+
 
 </form>
 
+
 </div>
+
+
+
+
 
 {% else %}
 
+
+
 <div class="bg-red-50 border border-red-200 rounded-3xl p-8 text-center">
+
 
 <h3 class="text-2xl font-bold text-red-700">
 
-هذا المنتج غير متوفر حالياً
+
+{% translate "This product is currently unavailable" %}
+
 
 </h3>
 
+
+
 </div>
 
+
+
 {% endif %}
+
+
+
+
 
 </div>
 
@@ -545,96 +1173,202 @@ class="border-2 border-[#12372a] text-[#12372a] hover:bg-[#12372a] hover:text-wh
 
 </section>
 
+
+
+
+
+
+
 <!-- ================================================= -->
 <!-- RELATED PRODUCTS -->
 <!-- ================================================= -->
 
+
+
 {% if related_products %}
+
 
 <section class="py-20 bg-white">
 
+
 <div class="max-w-7xl mx-auto px-6">
+
+
 
 <h2 class="text-4xl font-black text-center text-[#12372a] mb-14">
 
-منتجات مشابهة
+
+{% translate "Related products" %}
+
 
 </h2>
 
+
+
+
+
+
 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
+
+
 {% for item in related_products %}
+
+
 
 <a
 href="{% url 'product_detail' item.id %}"
 class="bg-[#f8f8f8] rounded-3xl overflow-hidden shadow hover:shadow-xl duration-300"
 >
 
+
+
+
 {% if item.image %}
+
 
 <img
 src="{{ item.image.url }}"
 class="h-64 w-full object-cover"
 >
 
+
 {% endif %}
+
+
+
+
 
 <div class="p-6">
 
+
+
 <h3 class="font-bold text-xl text-[#12372a]">
+
+
+{% if LANGUAGE_CODE == "ar" %}
 
 {{ item.name_ar }}
 
-</h3>
+{% else %}
 
-<p class="text-green-700 font-black text-2xl mt-4">
-
-{{ item.price }} دج
-
-</p>
-
-</div>
-
-</a>
-
-{% endfor %}
-
-</div>
-
-</div>
-
-</section>
+{{ item.name_fr }}
 
 {% endif %}
 
+
+
+</h3>
+
+
+
+
+<p class="text-green-700 font-black text-2xl mt-4">
+
+
+{{ item.price }} DA
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+</a>
+
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+{% endif %}
+
+
+
+
+
+
+
 <script>
+
 
 function changeImage(image){
 
+
 document.getElementById("mainImage").src=image.src;
 
+
 }
+
+
+
+
 
 const quantity=document.getElementById("quantity");
 
+
 const productPrice=document.getElementById("productPrice");
+
+
 
 if(quantity){
 
+
+
 quantity.addEventListener("input",function(){
+
+
+
 fetch("{% url 'get_product_price' product.id %}?quantity="+this.value)
+
+
+
 .then(response=>response.json())
+
+
 
 .then(data=>{
 
-productPrice.innerHTML=data.price+" دج";
+
+
+productPrice.innerHTML=data.price+" DA";
+
+
 
 });
 
+
+
 });
+
+
 
 }
 
+
+
 </script>
+
+
+
+
 
 {% endblock %}

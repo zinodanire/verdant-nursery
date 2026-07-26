@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
 اتصل بنا | Verdant Legacy
@@ -26,38 +27,155 @@
 
             <!-- معلومات التواصل -->
 
-            <div class="bg-[#12372a] text-white rounded-[40px] p-10">
+<div class="bg-[#12372a] text-white rounded-[40px] p-10">
 
-                <h2 class="text-3xl font-bold mb-8">
-                    معلومات التواصل
-                </h2>
+    <h2 class="text-3xl font-bold mb-8">
+        {% translate "معلومات التواصل" %}
+    </h2>
 
-                <div class="space-y-7">
+    <div class="space-y-7">
 
-                    <div>
-                        <p class="text-green-200">العنوان</p>
-                        <p class="text-lg">البليدة - بوعينان</p>
-                    </div>
+        {% if site_settings.address %}
+        <div>
+            <p class="text-green-200">
+                {% translate "العنوان" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.address }}
+            </p>
+        </div>
+        {% endif %}
 
-                    <div>
-                        <p class="text-green-200">الهاتف</p>
-                        <p class="text-lg">
-                            077922409
-                            <br>
-                            0540557167
-                        </p>
-                    </div>
+        {% if site_settings.city %}
+        <div>
+            <p class="text-green-200">
+                {% translate "المدينة" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.city }}
+            </p>
+        </div>
+        {% endif %}
 
-                    <div>
-                        <p class="text-green-200">البريد الإلكتروني</p>
-                        <p class="text-lg">
-                            patriklast10@gmail.com
-                        </p>
-                    </div>
+        {% if site_settings.state %}
+        <div>
+            <p class="text-green-200">
+                {% translate "الولاية" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.state }}
+            </p>
+        </div>
+        {% endif %}
 
-                </div>
+        {% if site_settings.country %}
+        <div>
+            <p class="text-green-200">
+                {% translate "الدولة" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.country }}
+            </p>
+        </div>
+        {% endif %}
 
-            </div>
+        {% if site_settings.phone %}
+        <div>
+            <p class="text-green-200">
+                {% translate "الهاتف الأول" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.phone }}
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.phone2 %}
+        <div>
+            <p class="text-green-200">
+                {% translate "الهاتف الثاني" %}
+            </p>
+            <p class="text-lg">
+                {{ site_settings.phone2 }}
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.whatsapp %}
+        <div>
+            <p class="text-green-200">
+                WhatsApp
+            </p>
+            <p class="text-lg">
+                <a href="https://wa.me/{{ site_settings.whatsapp }}"
+                   target="_blank"
+                   class="hover:text-green-300">
+                    {{ site_settings.whatsapp }}
+                </a>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.email %}
+        <div>
+            <p class="text-green-200">
+                {% translate "البريد الإلكتروني الأول" %}
+            </p>
+            <p class="text-lg">
+                <a href="mailto:{{ site_settings.email }}"
+                   class="hover:text-green-300">
+                    {{ site_settings.email }}
+                </a>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.email2 %}
+        <div>
+            <p class="text-green-200">
+                {% translate "البريد الإلكتروني الثاني" %}
+            </p>
+            <p class="text-lg">
+                <a href="mailto:{{ site_settings.email2 }}"
+                   class="hover:text-green-300">
+                    {{ site_settings.email2 }}
+                </a>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.website %}
+        <div>
+            <p class="text-green-200">
+                {% translate "الموقع الإلكتروني" %}
+            </p>
+            <p class="text-lg">
+                <a href="{{ site_settings.website }}"
+                   target="_blank"
+                   class="hover:text-green-300">
+                    {{ site_settings.website }}
+                </a>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if site_settings.google_maps %}
+        <div>
+            <a href="{{ site_settings.google_maps }}"
+               target="_blank"
+               class="inline-flex items-center gap-2 bg-green-700 hover:bg-green-600 px-5 py-3 rounded-xl transition">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                {% translate "عرض الموقع على الخريطة" %}
+
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
 
             <!-- نموذج الرسالة -->
 

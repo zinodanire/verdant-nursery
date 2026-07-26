@@ -3,7 +3,7 @@
 {% load i18n %}
 
 {% block title %}
-{% trans "تعديل الحساب" %} | Verdant Legacy
+{% translate_text "تعديل الحساب" "Modifier le profil" %} | Verdant Legacy
 {% endblock %}
 
 {% block content %}
@@ -17,11 +17,11 @@
             <div class="bg-[#12372A] px-8 py-8">
 
                 <h1 class="text-3xl font-bold text-white">
-                    {% trans "تعديل الحساب" %}
+                    {% translate_text "تعديل الحساب" "Modifier le profil" %}
                 </h1>
 
                 <p class="text-green-100 mt-2">
-                    {% trans "يمكنك تعديل معلوماتك الشخصية." %}
+                    {% translate_text "يمكنك تعديل معلوماتك الشخصية." "Vous pouvez modifier vos informations personnelles." %}
                 </p>
 
             </div>
@@ -57,7 +57,7 @@
                 <div>
 
                     <h2 class="text-xl font-bold text-[#12372A] mb-5">
-                        {% trans "المعلومات الشخصية" %}
+                        {% translate_text "المعلومات الشخصية" "Informations personnelles" %}
                     </h2>
 
                     <div class="grid md:grid-cols-2 gap-6">
@@ -95,7 +95,7 @@
                 <div>
 
                     <h2 class="text-xl font-bold text-[#12372A] mb-5">
-                        {% trans "معلومات التواصل" %}
+                        {% translate_text "معلومات التواصل" "Coordonnées" %}
                     </h2>
 
                     <div class="grid md:grid-cols-2 gap-6">
@@ -118,14 +118,14 @@
                         type="submit"
                         class="bg-[#12372A] hover:bg-[#0d291f] text-white font-bold px-8 py-3 rounded-xl transition"
                     >
-                        {% trans "حفظ التعديلات" %}
+                        {% translate_text "حفظ التعديلات" "Enregistrer les modifications" %}
                     </button>
 
                     <a
                         href="{% url 'accounts:profile' %}"
                         class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-8 py-3 rounded-xl transition"
                     >
-                        {% trans "إلغاء" %}
+                        {% translate_text "إلغاء" "annulation" %}
                     </a>
 
                 </div>

@@ -75,9 +75,9 @@ def checkout(request):
 
 
     total = sum(
-        item.total_price()
-        for item in items
-    )
+    item.unit_price() * item.quantity
+    for item in items
+)
 
 
 
@@ -179,22 +179,17 @@ def checkout(request):
 
                 OrderItem.objects.create(
 
-                    order=order,
+    order=order,
 
+    product_name=item.product.name_ar,
 
-                    product_name=item.product.name_ar,
+    quantity=item.quantity,
 
+    price=item.unit_price(),
 
-                    quantity=item.quantity,
+    subtotal=item.total_price()
 
-
-                    price=item.product.price,
-
-
-                    subtotal=item.total_price()
-
-                )
-
+)
 
 
             items.delete()
@@ -437,7 +432,10 @@ def custom_request(request):
 
     if request.method == "POST":
 
-        form = CustomRequestForm(request.POST)
+        form = CustomRequestForm(
+    request.POST,
+    request.FILES
+)
 
         if form.is_valid():
 

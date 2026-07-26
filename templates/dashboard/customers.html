@@ -1,0 +1,92 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="bg-white rounded-xl shadow">
+
+    <div class="p-6 border-b">
+        <h2 class="text-2xl font-bold">
+            العملاء
+        </h2>
+    </div>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full text-right">
+
+            <thead class="bg-gray-100">
+
+                <tr>
+
+                    <th class="p-4">الاسم</th>
+
+                    <th class="p-4">البريد</th>
+
+                    <th class="p-4">تاريخ التسجيل</th>
+
+                    <th class="p-4">عدد الطلبات</th>
+
+                    <th class="p-4"></th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr class="border-b">
+
+                    <td class="p-4">
+                        {{ customer.username }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ customer.email }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ customer.date_joined|date:"Y-m-d" }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ customer.orders.count }}
+                    </td>
+
+                    <td class="p-4">
+
+                        <a href="{% url 'dashboard:dashboard_customer_detail' customer.id %}"
+                           class="bg-green-600 text-white px-4 py-2 rounded-lg">
+
+                            عرض
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="p-6 text-center">
+
+                        لا يوجد عملاء.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

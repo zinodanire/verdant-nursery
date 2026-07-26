@@ -1,7 +1,8 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
-السلة | Verdant Legacy
+{% translate "السلة" %} | Verdant Legacy
 {% endblock %}
 
 {% block content %}
@@ -11,7 +12,7 @@
 <div class="max-w-6xl mx-auto px-6">
 
 <h1 class="text-4xl font-bold text-[#012d1d] mb-10">
-سلة المشتريات
+    {% translate "سلة المشتريات" %}
 </h1>
 
 {% if items %}
@@ -22,65 +23,73 @@
 
 <div class="bg-white rounded-3xl shadow p-6 flex flex-col md:flex-row justify-between items-center gap-6">
 
-<div class="flex items-center gap-6">
+    <div class="flex items-center gap-6">
 
-<img
-src="{{ item.product.image.url }}"
-class="w-32 h-32 rounded-2xl object-cover"
->
+        <img
+            src="{{ item.product.image.url }}"
+            class="w-32 h-32 rounded-2xl object-cover"
+            alt="{{ item.product.name }}"
+        >
 
-<div>
+        <div>
 
-<h2 class="text-xl font-bold">
-{{ item.product.name_ar }}
-</h2>
+            <h2 class="text-xl font-bold">
+                {{ item.product.name }}
+            </h2>
 
-<p class="text-green-700 font-bold mt-2">
-{{ item.product.price }} دج
-</p>
+            <p class="text-green-700 font-bold mt-2">
+                {{ item.unit_price }} دج / {% translate "للقطعة" %}
+            </p>
 
-</div>
+            {% if item.unit_price != item.product.price %}
+                <p class="text-sm text-green-600 font-semibold">
+                    ✓ {% translate "تم تطبيق سعر الجملة" %}
+                </p>
+            {% endif %}
 
-</div>
+            <p class="text-gray-600 mt-1">
+                {% translate "الكمية" %}: {{ item.quantity }}
+            </p>
 
-<div class="flex items-center gap-4">
+        </div>
 
-<form method="POST" action="{% url 'cart:update_cart' item.id %}">
+    </div>
 
-{% csrf_token %}
+    <div class="flex items-center gap-4">
 
-<input
-type="number"
-name="quantity"
-value="{{ item.quantity }}"
-min="{{ item.product.minimum_order_quantity }}"
-max="{{ item.product.stock }}"
-class="w-24 border rounded-xl px-3 py-2"
->
+        <form method="POST" action="{% url 'cart:update_cart' item.id %}">
+            {% csrf_token %}
 
-<button
-type="submit"
-class="bg-green-700 text-white px-4 py-2 rounded-xl"
->
-تحديث
-</button>
+            <input
+                type="number"
+                name="quantity"
+                value="{{ item.quantity }}"
+                min="{{ item.product.minimum_order_quantity }}"
+                max="{{ item.product.stock }}"
+                class="w-24 border rounded-xl px-3 py-2"
+            >
 
-</form>
+            <button
+                type="submit"
+                class="bg-green-700 text-white px-4 py-2 rounded-xl"
+            >
+                {% translate "تحديث" %}
+            </button>
 
-<div class="font-bold text-xl">
+        </form>
 
-{{ item.total_price }} دج
+        <div class="font-bold text-xl text-[#012d1d]">
+            {{ item.total_price }} دج
+        </div>
 
-</div>
+        <a
+            href="{% url 'cart:remove_from_cart' item.id %}"
+            class="bg-red-600 text-white px-4 py-2 rounded-xl"
+        >
+            {% translate "حذف" %}
+        </a>
 
-<a
-href="{% url 'cart:remove_from_cart' item.id %}"
-class="bg-red-600 text-white px-4 py-2 rounded-xl"
->
-حذف
-</a>
-
-</div>
+    </div>
 
 </div>
 
@@ -90,24 +99,22 @@ class="bg-red-600 text-white px-4 py-2 rounded-xl"
 
 <div class="mt-10 bg-white rounded-3xl shadow p-8">
 
-<h2 class="text-3xl font-bold">
+    <h2 class="text-3xl font-bold">
 
-المجموع:
+        {% translate "المجموع:" %}
 
-<span class="text-green-700">
+        <span class="text-green-700">
+            {{ total }} دج
+        </span>
 
-{{ total }} دج
+    </h2>
 
-</span>
-
-</h2>
-
-<a
-href="{% url 'orders:checkout' %}"
-class="inline-block mt-6 bg-[#012d1d] text-white px-8 py-3 rounded-xl"
->
-إتمام الطلب
-</a>
+    <a
+        href="{% url 'orders:checkout' %}"
+        class="inline-block mt-6 bg-[#012d1d] text-white px-8 py-3 rounded-xl"
+    >
+        {% translate "إتمام الطلب" %}
+    </a>
 
 </div>
 
@@ -115,13 +122,16 @@ class="inline-block mt-6 bg-[#012d1d] text-white px-8 py-3 rounded-xl"
 
 <div class="bg-white rounded-3xl p-10 text-center shadow">
 
-<h2 class="text-2xl font-bold">
-السلة فارغة
-</h2>
+    <h2 class="text-2xl font-bold">
+        {% translate "السلة فارغة" %}
+    </h2>
 
-<a href="{% url 'products:product_list' %}" class="text-green-700">
-العودة للمنتجات
-</a>
+    <a
+        href="{% url 'products:product_list' %}"
+        class="text-green-700"
+    >
+        {% translate "العودة إلى المنتجات" %}
+    </a>
 
 </div>
 

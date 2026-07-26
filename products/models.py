@@ -9,15 +9,14 @@ from deep_translator import GoogleTranslator
 # ==================================================
 
 def auto_translate(text, target="fr", source="ar"):
-    """
-    يترجم النص تلقائياً من العربية للفرنسية (أو أي لغة أخرى).
-    إلا طاح الاتصال بالخدمة، كيرجع نص فارغ بلا ما يوقف الحفظ.
-    """
     if not text:
         return ""
 
     try:
-        return GoogleTranslator(source=source, target=target).translate(text)
+        return GoogleTranslator(
+            source=source,
+            target=target
+        ).translate(text)
     except Exception:
         return ""
 
@@ -28,14 +27,8 @@ def auto_translate(text, target="fr", source="ar"):
 
 class Category(models.Model):
 
-    name_ar = models.CharField(
-        max_length=100
-    )
-
-    name_fr = models.CharField(
-        max_length=100,
-        blank=True,  # يترجم تلقائياً، مش إجباري تكتبه يدوياً
-    )
+    name_ar = models.CharField(max_length=100)
+    name_fr = models.CharField(max_length=100, blank=True)
 
     image = models.ImageField(
         upload_to="categories/",
@@ -45,9 +38,6 @@ class Category(models.Model):
 
     @property
     def name(self):
-        """
-        يرجع الاسم حسب اللغة النشطة فالموقع (ar / fr).
-        """
         if get_language() == "fr" and self.name_fr:
             return self.name_fr
         return self.name_ar
@@ -55,10 +45,11 @@ class Category(models.Model):
     def save(self, *args, **kwargs):
         if self.name_ar and not self.name_fr:
             self.name_fr = auto_translate(self.name_ar)
+
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return self.name_ar
+        return self.name
 
 
 # ==================================================
@@ -89,20 +80,11 @@ class Product(models.Model):
         related_name="products"
     )
 
-    name_ar = models.CharField(
-        max_length=200
-    )
-
-    name_fr = models.CharField(
-        max_length=200,
-        blank=True,
-    )
+    name_ar = models.CharField(max_length=200)
+    name_fr = models.CharField(max_length=200, blank=True)
 
     description_ar = models.TextField()
-
-    description_fr = models.TextField(
-        blank=True,
-    )
+    description_fr = models.TextField(blank=True)
 
     price = models.DecimalField(
         max_digits=10,
@@ -110,27 +92,45 @@ class Product(models.Model):
         verbose_name="السعر الأساسي"
     )
 
-    image = models.ImageField(
-        upload_to="products/"
-    )
+    image = models.ImageField(upload_to="products/")
 
-    stock = models.PositiveIntegerField(
-        default=0
-    )
+    stock = models.PositiveIntegerField(default=0)
 
-    minimum_order_quantity = models.PositiveIntegerField(
-        default=1
-    )
+    minimum_order_quantity = models.PositiveIntegerField(default=1)
 
     # ======================
     # TREE DETAILS
     # ======================
 
     age = models.CharField(max_length=100, blank=True, null=True)
+    age_fr = models.CharField(max_length=100, blank=True)
+
     height = models.CharField(max_length=100, blank=True, null=True)
+    height_fr = models.CharField(max_length=100, blank=True)
+
     origin = models.CharField(max_length=200, blank=True, null=True)
+    origin_fr = models.CharField(max_length=200, blank=True)
+
     soil_type = models.CharField(max_length=200, blank=True, null=True)
+    soil_type_fr = models.CharField(max_length=200, blank=True)
+
     climate = models.CharField(max_length=200, blank=True, null=True)
+    climate_fr = models.CharField(max_length=200, blank=True)
+
+    region = models.CharField(max_length=200, blank=True, null=True)
+    region_fr = models.CharField(max_length=200, blank=True)
+
+    planting_season = models.CharField(max_length=150, blank=True, null=True)
+    planting_season_fr = models.CharField(max_length=150, blank=True)
+
+    growth_rate = models.CharField(max_length=100, blank=True, null=True)
+    growth_rate_fr = models.CharField(max_length=100, blank=True)
+
+    usage = models.CharField(max_length=200, blank=True, null=True)
+    usage_fr = models.CharField(max_length=200, blank=True)
+
+    color = models.CharField(max_length=100, blank=True, null=True)
+    color_fr = models.CharField(max_length=100, blank=True)
 
     light = models.CharField(
         max_length=30,
@@ -143,12 +143,6 @@ class Product(models.Model):
         choices=WATERING_CHOICES,
         default="medium"
     )
-
-    region = models.CharField(max_length=200, blank=True, null=True)
-    planting_season = models.CharField(max_length=150, blank=True, null=True)
-    growth_rate = models.CharField(max_length=100, blank=True, null=True)
-    usage = models.CharField(max_length=200, blank=True, null=True)
-    color = models.CharField(max_length=100, blank=True, null=True)
 
     fragrance = models.BooleanField(default=False)
     evergreen = models.BooleanField(default=False)
@@ -164,9 +158,8 @@ class Product(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
-    # ======================
-    # LANGUAGE-AWARE PROPERTIES
+        # ======================
+    # LANGUAGE PROPERTIES
     # ======================
 
     @property
@@ -181,16 +174,90 @@ class Product(models.Model):
             return self.description_fr
         return self.description_ar
 
+    @property
+    def age_display(self):
+        if get_language() == "fr" and self.age_fr:
+            return self.age_fr
+        return self.age
+
+    @property
+    def height_display(self):
+        if get_language() == "fr" and self.height_fr:
+            return self.height_fr
+        return self.height
+
+    @property
+    def origin_display(self):
+        if get_language() == "fr" and self.origin_fr:
+            return self.origin_fr
+        return self.origin
+
+    @property
+    def soil_type_display(self):
+        if get_language() == "fr" and self.soil_type_fr:
+            return self.soil_type_fr
+        return self.soil_type
+
+    @property
+    def climate_display(self):
+        if get_language() == "fr" and self.climate_fr:
+            return self.climate_fr
+        return self.climate
+
+    @property
+    def region_display(self):
+        if get_language() == "fr" and self.region_fr:
+            return self.region_fr
+        return self.region
+
+    @property
+    def planting_season_display(self):
+        if get_language() == "fr" and self.planting_season_fr:
+            return self.planting_season_fr
+        return self.planting_season
+
+    @property
+    def growth_rate_display(self):
+        if get_language() == "fr" and self.growth_rate_fr:
+            return self.growth_rate_fr
+        return self.growth_rate
+
+    @property
+    def usage_display(self):
+        if get_language() == "fr" and self.usage_fr:
+            return self.usage_fr
+        return self.usage
+
+    @property
+    def color_display(self):
+        if get_language() == "fr" and self.color_fr:
+            return self.color_fr
+        return self.color
+
     # ======================
-    # AUTO TRANSLATE ON SAVE
+    # AUTO TRANSLATE
     # ======================
 
     def save(self, *args, **kwargs):
-        if self.name_ar and not self.name_fr:
-            self.name_fr = auto_translate(self.name_ar)
 
-        if self.description_ar and not self.description_fr:
-            self.description_fr = auto_translate(self.description_ar)
+        translations = {
+            "name_fr": self.name_ar,
+            "description_fr": self.description_ar,
+            "age_fr": self.age,
+            "height_fr": self.height,
+            "origin_fr": self.origin,
+            "soil_type_fr": self.soil_type,
+            "climate_fr": self.climate,
+            "region_fr": self.region,
+            "planting_season_fr": self.planting_season,
+            "growth_rate_fr": self.growth_rate,
+            "usage_fr": self.usage,
+            "color_fr": self.color,
+        }
+
+        for field, value in translations.items():
+            if value and not getattr(self, field):
+                setattr(self, field, auto_translate(value))
 
         super().save(*args, **kwargs)
 
@@ -203,12 +270,9 @@ class Product(models.Model):
         bulk_price = self.bulk_prices.filter(
             min_quantity__lte=quantity
         ).filter(
-            models.Q(max_quantity__gte=quantity)
-            |
+            models.Q(max_quantity__gte=quantity) |
             models.Q(max_quantity__isnull=True)
-        ).order_by(
-            "-min_quantity"
-        ).first()
+        ).order_by("-min_quantity").first()
 
         if bulk_price:
             return bulk_price.price
@@ -216,10 +280,8 @@ class Product(models.Model):
         return self.price
 
     def __str__(self):
-        return self.name_ar
-
-
-# ==================================================
+        return self.name
+    # ==================================================
 # BULK PRICING
 # ==================================================
 
@@ -280,11 +342,12 @@ class ProductImage(models.Model):
         ordering = ["order"]
 
     def clean(self):
-        """
-        يمنع إضافة أكثر من 5 صور لكل منتج
-        """
+
         if self.product_id:
-            qs = ProductImage.objects.filter(product=self.product)
+
+            qs = ProductImage.objects.filter(
+                product=self.product
+            )
 
             if self.pk:
                 qs = qs.exclude(pk=self.pk)
@@ -299,7 +362,7 @@ class ProductImage(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.product.name_ar} - صورة {self.order}"
+        return f"{self.product.name} - صورة {self.order}"
 
 
 # ==================================================
@@ -321,4 +384,4 @@ class ProductVideo(models.Model):
     )
 
     def __str__(self):
-        return self.product.name_ar
+        return self.product.name

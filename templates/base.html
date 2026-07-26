@@ -1,164 +1,106 @@
+{% load i18n %}
 {% load static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-    {% block title %}
-        {% if site_settings %}
-            {{ site_settings.site_name_ar }}
-        {% else %}
-            Atlas Nursery
-        {% endif %}
-    {% endblock %}
-</title>
+        {% block title %}
+            {% if site_settings %}
+                {% if LANGUAGE_CODE == "ar" %}
+                    {{ site_settings.site_name_ar }}
+                {% else %}
+                    {{ site_settings.site_name_fr }}
+                {% endif %}
+            {% else %}
+                Atlas Nursery
+            {% endif %}
+        {% endblock %}
+    </title>
 
-   <meta
-    name="description"
-    content="{% if site_settings %}{{ site_settings.site_name_ar }}{% else %}Atlas Nursery{% endif %}">
+    <meta name="description" content="{% if site_settings %}{% if LANGUAGE_CODE == 'ar' %}{{ site_settings.site_description_ar }}{% else %}{{ site_settings.site_description_fr }}{% endif %}{% else %}Atlas Nursery{% endif %}">
+
     {% if site_settings and site_settings.favicon %}
-<link rel="icon" type="image/png" href="{{ site_settings.favicon.url }}">
-{% endif %}
+        <link rel="icon" type="image/png" href="{{ site_settings.favicon.url }}">
+    {% endif %}
 
-    <!-- Google Font -->
-
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind -->
-
+    <!-- CSS & Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
-
     <script>
-
         tailwind.config = {
-
             theme: {
-
                 extend: {
-
                     colors: {
-
                         primary: "#0F5132",
-
                         secondary: "#F4F8F3",
-
                         accent: "#1FAF5A"
-
                     }
-
                 }
-
             }
-
         }
-
     </script>
-
-    <!-- FontAwesome -->
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- CSS -->
-
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
     {% block extra_css %}
     {% endblock %}
 
     <style>
-
-        html{
-
-            scroll-behavior:smooth;
-
+        html {
+            scroll-behavior: smooth;
         }
-
-        body{
-
-            font-family:'Inter',sans-serif;
-
-            background:#fbfbfb;
-
-            overflow-x:hidden;
-
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fbfbfb;
+            overflow-x: hidden;
         }
-
-        ::-webkit-scrollbar{
-
-            width:8px;
-
-            height:8px;
-
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-
-        ::-webkit-scrollbar-thumb{
-
-            background:#0F5132;
-
-            border-radius:20px;
-
+        ::-webkit-scrollbar-thumb {
+            background: #0F5132;
+            border-radius: 20px;
         }
-
     </style>
-    <link
-rel="stylesheet"
-href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-
 </head>
 
 <body>
 
-    <!-- Navbar -->
-
-    {% include 'partials/navbar.html' %}
-
-    <!-- Main -->
+    <!-- NAVBAR -->
+    {% include "partials/navbar.html" %}
 
     <main>
-
         {% block content %}
         {% endblock %}
-
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
+    {% include "partials/footer.html" %}
 
-    {% include 'partials/footer.html' %}
-
-    <!-- JS -->
-
+    <!-- JavaScript -->
     <script src="{% static 'js/app.js' %}"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            once: true,
+            easing: "ease-out"
+        });
+    </script>
 
     {% block extra_js %}
     {% endblock %}
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
-<script>
-
-AOS.init({
-
-    duration:900,
-
-    once:true,
-
-    easing:"ease-out"
-
-});
-
-</script>
 
 </body>
-
 </html>

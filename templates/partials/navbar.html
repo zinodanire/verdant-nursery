@@ -1,363 +1,390 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200">
 
-<div class="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
 
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3">
 
-<!-- Logo -->
+            <div class="w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-lg flex items-center justify-center">
 
-<a href="/" class="flex items-center gap-3">
+                {% if site_settings and site_settings.logo %}
 
-<div class="w-12 h-12 rounded-2xl overflow-hidden bg-white shadow-lg flex items-center justify-center">
+                    <img
+                        src="{{ site_settings.logo.url }}"
+                        alt="{% if LANGUAGE_CODE == 'ar' %}{{ site_settings.site_name_ar }}{% else %}{{ site_settings.site_name_fr }}{% endif %}"
+                        class="w-full h-full object-cover">
 
-{% if site_settings and site_settings.logo %}
+                {% else %}
 
-<img
-    src="{{ site_settings.logo.url }}"
-    alt="{{ site_settings.site_name_ar }}"
-    class="w-full h-full object-cover">
+                    <i class="fa-solid fa-tree text-green-700 text-xl"></i>
 
-{% else %}
+                {% endif %}
 
-<i class="fa-solid fa-tree text-green-700 text-xl"></i>
+            </div>
 
-{% endif %}
+            <div>
 
-</div>
+                <h2 class="text-xl font-bold text-green-900">
 
+                    {% if site_settings %}
 
-<div>
-<h2 class="text-xl font-bold text-green-900">
+                        {% if LANGUAGE_CODE == "ar" %}
+                            {{ site_settings.site_name_ar }}
+                        {% else %}
+                            {{ site_settings.site_name_fr }}
+                        {% endif %}
 
-{% if site_settings %}
+                    {% else %}
 
-{{ site_settings.site_name_ar }}
+                        Atlas Nursery
 
-{% else %}
+                    {% endif %}
 
-Atlas Nursery
+                </h2>
 
-{% endif %}
+                <p class="text-xs text-gray-500">
 
-</h2>
+                    {% if site_settings %}
 
-<p class="text-xs text-gray-500">
+                        {% if LANGUAGE_CODE == "ar" %}
+                            {{ site_settings.slogan_ar|default:site_settings.site_name_fr }}
+                        {% else %}
+                            {{ site_settings.slogan_fr|default:site_settings.site_name_ar }}
+                        {% endif %}
 
-{% if site_settings %}
+                    {% else %}
 
-{{ site_settings.site_name_fr }}
+                        Premium Nursery
 
-{% else %}
+                    {% endif %}
 
-Premium Nursery
+                </p>
 
-{% endif %}
+            </div>
 
-</p>
+        </a>
 
-</div>
+        <!-- Desktop Menu -->
 
-</a>
+        <div class="hidden lg:flex items-center gap-8 font-medium">
 
+            <a href="/" class="hover:text-green-700 transition">
+                {% translate "الرئيسية" %}
+            </a>
 
+            <a href="/products/" class="hover:text-green-700 transition">
+                {% translate "المنتجات" %}
+            </a>
 
-<!-- Desktop Menu -->
+            <a href="/services/" class="hover:text-green-700 transition">
+                {% translate "الخدمات" %}
+            </a>
 
-<div class="hidden lg:flex items-center gap-8 font-medium">
+            <a href="/about/" class="hover:text-green-700 transition">
+                {% translate "من نحن" %}
+            </a>
 
+            <a href="/contact/" class="hover:text-green-700 transition">
+                {% translate "اتصل بنا" %}
+            </a>
 
-<a href="/" class="hover:text-green-700 transition">
-Home
-</a>
+        </div>
+                <!-- Account & Language Switcher -->
 
+        <div class="hidden lg:flex items-center gap-4">
 
-<a href="/products/" class="hover:text-green-700 transition">
-Products
-</a>
+            <!-- Language Switcher -->
+            <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
 
+                <div class="relative flex items-center bg-gray-100 rounded-full px-3 py-1.5 border border-gray-200 text-sm font-medium text-green-900">
 
-<a href="/services/" class="hover:text-green-700 transition">
-Services
-</a>
+                    <i class="fa-solid fa-globe me-2 text-green-700"></i>
 
+                    <select name="language"
+                            onchange="this.form.submit()"
+                            class="bg-transparent border-none outline-none cursor-pointer pe-2">
 
-<a href="/about/" class="hover:text-green-700 transition">
-About
-</a>
+                        {% get_available_languages as LANGUAGES %}
+                        {% get_language_info_list for LANGUAGES as languages %}
 
+                        {% for language in languages %}
 
-<a href="/contact/" class="hover:text-green-700 transition">
-Contact
-</a>
+                            <option value="{{ language.code }}"
+                                    {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
 
+                                {{ language.name_local }}
 
-</div>
+                            </option>
 
+                        {% endfor %}
 
+                    </select>
 
+                </div>
 
+            </form>
 
-<!-- Account -->
+            {% if user.is_authenticated %}
 
-<div class="hidden lg:flex items-center gap-4">
+                <a href="{% url 'accounts:profile' %}"
+                   class="flex items-center gap-2 text-green-800 font-medium">
 
+                    <i class="fa-solid fa-user"></i>
 
-{% if user.is_authenticated %}
+                    {{ user.first_name }}
 
+                </a>
 
+                <a href="{% url 'orders:my_orders' %}"
+                   class="text-green-700 hover:text-green-900">
 
-<a href="{% url 'accounts:profile' %}"
-class="flex items-center gap-2 text-green-800 font-medium">
+                    {% translate "طلباتي" %}
 
-<i class="fa-solid fa-user"></i>
+                </a>
 
-{{ user.first_name }}
+                <a href="{% url 'accounts:logout' %}"
+                   class="text-red-600 hover:text-red-800">
 
-</a>
+                    {% translate "تسجيل الخروج" %}
 
+                </a>
 
+            {% else %}
 
-<a href="{% url 'orders:my_orders' %}"
-class="text-green-700 hover:text-green-900">
+                <a href="{% url 'accounts:login' %}"
+                   class="text-green-800 font-medium">
 
-طلباتي
+                    {% translate "تسجيل الدخول" %}
 
-</a>
+                </a>
 
+                <a href="{% url 'accounts:register' %}"
+                   class="bg-green-700 text-white px-5 py-3 rounded-full">
 
+                    {% translate "إنشاء حساب" %}
 
+                </a>
 
-<a href="{% url 'accounts:logout' %}"
-class="text-red-600 hover:text-red-800">
+            {% endif %}
 
-تسجيل الخروج
+            {% if site_settings.whatsapp_link %}
 
-</a>
+                <a href="{{ site_settings.whatsapp_link }}"
+                   target="_blank"
+                   class="flex items-center gap-2 bg-green-700 text-white px-5 py-3 rounded-full">
 
+                    <i class="fa-brands fa-whatsapp"></i>
 
+                    WhatsApp
 
-{% else %}
+                </a>
 
+            {% elif site_settings.whatsapp %}
 
+                <a href="https://wa.me/{{ site_settings.whatsapp }}"
+                   target="_blank"
+                   class="flex items-center gap-2 bg-green-700 text-white px-5 py-3 rounded-full">
 
-<a href="{% url 'accounts:login' %}"
-class="text-green-800 font-medium">
+                    <i class="fa-brands fa-whatsapp"></i>
 
-تسجيل الدخول
+                    WhatsApp
 
-</a>
+                </a>
 
+            {% endif %}
 
+        </div>
 
-<a href="{% url 'accounts:register' %}"
-class="bg-green-700 text-white px-5 py-3 rounded-full">
+        <button id="menuBtn"
+                class="lg:hidden text-3xl text-green-800">
 
-إنشاء حساب
+            <i class="fa-solid fa-bars"></i>
 
-</a>
+        </button>
 
-
-
-{% endif %}
-
-
-
-<a href="https://wa.me/{{ site_settings.whatsapp }}"
-
-
-target="_blank"
-class="flex items-center gap-2 bg-green-700 text-white px-5 py-3 rounded-full">
-
-
-<i class="fa-brands fa-whatsapp"></i>
-
-WhatsApp
-
-
-</a>
-
-
-</div>
-
-
-
-
-
-<button id="menuBtn"
-class="lg:hidden text-3xl text-green-800">
-
-<i class="fa-solid fa-bars"></i>
-
-</button>
-
-
-
-</div>
+    </div>
 
 </nav>
 
-
 <div class="h-20"></div>
-
-
-
-
 
 <!-- Mobile Menu -->
 
 <div id="mobileMenu"
-class="fixed inset-0 bg-black/40 z-[999] hidden">
+     class="fixed inset-0 bg-black/40 z-[999] hidden">
 
+    <div id="mobilePanel"
+         class="absolute right-0 top-0 h-full w-80 bg-white shadow-2xl translate-x-full transition-transform duration-300">
 
-<div id="mobilePanel"
-class="absolute right-0 top-0 h-full w-80 bg-white shadow-2xl translate-x-full transition-transform duration-300">
+        <div class="flex items-center justify-between p-6 border-b">
 
+            <h2 class="text-2xl font-bold text-green-800">
 
+                {% if site_settings %}
 
-<div class="flex items-center justify-between p-6 border-b">
+                    {% if LANGUAGE_CODE == "ar" %}
+                        {{ site_settings.site_name_ar }}
+                    {% else %}
+                        {{ site_settings.site_name_fr }}
+                    {% endif %}
 
+                {% else %}
 
-<h2 class="text-2xl font-bold text-green-800">
-Atlas Nursery
-</h2>
+                    Atlas Nursery
 
+                {% endif %}
 
+            </h2>
 
-<button id="closeMenu"
-class="text-3xl">
+            <button id="closeMenu" class="text-3xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-<i class="fa-solid fa-xmark"></i>
+        </div>
 
-</button>
+        <div class="p-6 flex flex-col gap-3">
 
+            <!-- Language -->
 
-</div>
+            <div class="p-3 bg-gray-50 rounded-xl mb-2">
 
+                <form action="{% url 'set_language' %}" method="post"
+                      class="flex items-center justify-between">
 
+                    {% csrf_token %}
 
+                    <input name="next"
+                           type="hidden"
+                           value="{{ request.get_full_path }}">
 
-<div class="p-6 flex flex-col gap-3">
+                    <span class="text-sm font-bold text-gray-700 flex items-center gap-2">
 
+                        <i class="fa-solid fa-globe text-green-700"></i>
 
-<a href="/" class="p-4 rounded-xl hover:bg-green-50">
-Home
-</a>
+                        {% translate "اللغة" %}
 
+                    </span>
 
-<a href="/products/" class="p-4 rounded-xl hover:bg-green-50">
-Products
-</a>
+                    <select name="language"
+                            onchange="this.form.submit()"
+                            class="bg-white border border-gray-300 rounded-lg px-3 py-1 text-sm">
 
+                        {% get_available_languages as LANGUAGES %}
+                        {% get_language_info_list for LANGUAGES as languages %}
 
-<a href="/services/" class="p-4 rounded-xl hover:bg-green-50">
-Services
-</a>
+                        {% for language in languages %}
 
+                            <option value="{{ language.code }}"
+                                    {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
 
-<a href="/about/" class="p-4 rounded-xl hover:bg-green-50">
-About
-</a>
+                                {{ language.name_local }}
 
+                            </option>
 
-<a href="/contact/" class="p-4 rounded-xl hover:bg-green-50">
-Contact
-</a>
+                        {% endfor %}
 
+                    </select>
 
+                </form>
 
+            </div>
 
-{% if user.is_authenticated %}
+            <a href="/" class="p-4 rounded-xl hover:bg-green-50">{% translate "الرئيسية" %}</a>
 
+            <a href="/products/" class="p-4 rounded-xl hover:bg-green-50">{% translate "المنتجات" %}</a>
 
+            <a href="/services/" class="p-4 rounded-xl hover:bg-green-50">{% translate "الخدمات" %}</a>
 
-<div class="border-t pt-4 mt-4">
+            <a href="/about/" class="p-4 rounded-xl hover:bg-green-50">{% translate "من نحن" %}</a>
 
+            <a href="/contact/" class="p-4 rounded-xl hover:bg-green-50">{% translate "اتصل بنا" %}</a>
 
-<div class="flex items-center gap-2 text-green-800 font-bold mb-3">
+            {% if user.is_authenticated %}
 
-<i class="fa-solid fa-user"></i>
+                <div class="border-t pt-4 mt-4">
 
-{{ user.first_name }}
+                    <div class="flex items-center gap-2 text-green-800 font-bold mb-3">
 
-</div>
+                        <i class="fa-solid fa-user"></i>
 
+                        {{ user.first_name }}
 
+                    </div>
 
+                    <a href="{% url 'accounts:profile' %}"
+                       class="block p-3 hover:bg-green-50 rounded-xl">
 
-<a href="{% url 'accounts:profile' %}"
-class="block p-3 hover:bg-green-50 rounded-xl">
+                        {% translate "حسابي" %}
 
-حسابي
+                    </a>
 
-</a>
+                    <a href="{% url 'orders:my_orders' %}"
+                       class="block p-3 hover:bg-green-50 rounded-xl">
 
+                        {% translate "طلباتي" %}
 
+                    </a>
 
+                    <a href="{% url 'accounts:logout' %}"
+                       class="block p-3 text-red-600">
 
+                        {% translate "تسجيل الخروج" %}
 
-<a href="{% url 'orders:my_orders' %}"
-   class="block p-3 hover:bg-green-50 rounded-xl">
+                    </a>
 
-    <i class="fa-solid fa-box"></i>
+                </div>
 
-    طلباتي
+            {% else %}
 
-</a>
+                <a href="{% url 'accounts:login' %}"
+                   class="p-4 rounded-xl bg-green-50">
 
-<a href="{% url 'accounts:logout' %}"
-class="block p-3 text-red-600">
+                    {% translate "تسجيل الدخول" %}
 
-تسجيل الخروج
+                </a>
 
-</a>
+                <a href="{% url 'accounts:register' %}"
+                   class="p-4 rounded-xl bg-green-700 text-white text-center">
 
+                    {% translate "إنشاء حساب" %}
 
-</div>
+                </a>
 
+            {% endif %}
 
+            {% if site_settings.whatsapp_link %}
 
-{% else %}
+                <a href="{{ site_settings.whatsapp_link }}"
+                   target="_blank"
+                   class="flex items-center gap-3 p-4 rounded-xl bg-green-700 text-white">
 
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
 
+                    WhatsApp
 
-<a href="{% url 'accounts:login' %}"
-class="p-4 rounded-xl bg-green-50">
+                </a>
 
-تسجيل الدخول
+            {% elif site_settings.whatsapp %}
 
-</a>
+                <a href="https://wa.me/{{ site_settings.whatsapp }}"
+                   target="_blank"
+                   class="flex items-center gap-3 p-4 rounded-xl bg-green-700 text-white">
 
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
 
+                    WhatsApp
 
-<a href="{% url 'accounts:register' %}"
-class="p-4 rounded-xl bg-green-700 text-white text-center">
+                </a>
 
-إنشاء حساب
+            {% endif %}
 
-</a>
+        </div>
 
-
-
-{% endif %}
-
-
-
-
-
-<a href="https://wa.me/{{ site_settings.whatsapp }}"
-target="_blank"
-class="flex items-center gap-3 p-4 rounded-xl bg-green-700 text-white">
-
-<i class="fa-brands fa-whatsapp text-xl"></i>
-
-WhatsApp
-
-</a>
-
-
-</div>
-
-
-</div>
-
+    </div>
 
 </div>

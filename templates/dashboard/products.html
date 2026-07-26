@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 
 {% block content %}
 
@@ -11,7 +11,7 @@
         </h1>
 
         <a
-            href="{% url 'product_create' %}"
+            href={% url 'dashboard:product_create' %}
             class="bg-green-700 hover:bg-green-800 text-white px-5 py-3 rounded-lg"
         >
             + إضافة منتج
@@ -136,7 +136,7 @@
 
 
                         <a
-                            href="{% url 'product_update' product.id %}"
+                            href={% url 'dashboard:product_update' product.id %}
                             class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded"
                         >
                             تعديل
@@ -144,7 +144,7 @@
 
 
                         <a
-                            href="{% url 'product_delete' product.id %}"
+                            href={% url 'dashboard:product_delete' product.id %}
                             class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded ml-2"
                         >
                             حذف

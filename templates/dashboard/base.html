@@ -1,312 +1,144 @@
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>لوحة التحكم</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 </head>
-
 
 <body class="bg-gray-100">
 
-
 <div class="flex min-h-screen">
 
-
     <!-- Sidebar -->
-
     <aside class="w-72 bg-white shadow-lg p-6">
 
-
         <div class="mb-10 text-center">
-
-
             <h1 class="text-2xl font-bold text-green-700">
-
                 🌳 Trees Shop
-
             </h1>
 
-
             <p class="text-gray-500 mt-2">
-
                 لوحة التحكم
-
             </p>
-
-
         </div>
-
-
 
         <nav class="space-y-3">
 
-
             <!-- الرئيسية -->
-
-            <a href="{% url 'dashboard' %}"
+            <a href="{% url 'dashboard:dashboard_home' %}"
                class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
                 <i class="fa-solid fa-house text-green-700"></i>
-
-                <span>
-                    الرئيسية
-                </span>
-
-
+                <span>الرئيسية</span>
             </a>
-
-
 
             <!-- الطلبات -->
-
-            <a href="{% url 'dashboard_orders' %}"
+            <a href="{% url 'dashboard:dashboard_orders' %}"
                class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
                 <i class="fa-solid fa-cart-shopping text-green-700"></i>
-
-
-                <span>
-                    الطلبات
-                </span>
-
-
+                <span>الطلبات</span>
             </a>
-
-
-
-
-            <!-- الرسائل -->
-
-            <a href="{% url 'dashboard_messages' %}"
-               class="flex justify-between items-center p-3 rounded-lg hover:bg-green-100">
-
-
-                <div class="flex items-center gap-3">
-
-
-                    <i class="fa-solid fa-envelope text-green-700"></i>
-
-
-                    <span>
-                        الرسائل
-                    </span>
-
-
-                </div>
-
-
-
-                {% if unread_messages > 0 %}
-
-                <span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">
-
-                    {{ unread_messages }}
-
-                </span>
-
-                {% endif %}
-
-
-
-            </a>
-
-
-
-
-            <!-- الفئات -->
-
-            <a href="{% url 'dashboard_categories' %}"
-               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
-                <i class="fa-solid fa-seedling text-green-700"></i>
-
-
-                <span>
-                    الفئات
-                </span>
-
-
-            </a>
-
-
-
-
-            <!-- المنتجات -->
-
-            <a href="{% url 'dashboard_products' %}"
-               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
-                <i class="fa-solid fa-tree text-green-700"></i>
-
-
-                <span>
-                    المنتجات
-                </span>
-
-
-            </a>
-
-
-
-
-            <!-- الإحصائيات -->
-
-
-            <a href="{% url 'dashboard_statistics' %}"
-               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
-                <i class="fa-solid fa-chart-line text-green-700"></i>
-
-
-                <span>
-                    الإحصائيات
-                </span>
-
-
-            </a>
-
-
-
-
-
-            <!-- الطلبات الخاصة -->
-
-
-            <a href="{% url 'dashboard_custom_requests' %}"
-               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100">
-
-
-                <i class="fa-solid fa-seedling text-green-700"></i>
-
-
-                <span>
-                    الطلبات الخاصة
-                </span>
-
-
-            </a>
-
-            <li class="nav-item">
-
-                <!-- المصاريف -->
-
-<a href="{% url 'dashboard_expenses' %}"
-   class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100 {% if request.resolver_match.url_name == 'dashboard_expenses' %}bg-green-100 text-green-700 font-semibold{% endif %}">
-
-    <i class="fa-solid fa-wallet text-green-700"></i>
-
-    <span>
-        المصاريف
-    </span>
-
+             <!-- العملاء -->
+<a href="{% url 'dashboard:dashboard_customers' %}"
+   class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+    <i class="fa-solid fa-users text-green-700"></i>
+    <span>العملاء</span>
 </a>
 
+            <!-- الرسائل -->
+            <a href="{% url 'dashboard:dashboard_messages' %}"
+               class="flex justify-between items-center p-3 rounded-lg hover:bg-green-100">
 
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-envelope text-green-700"></i>
+                    <span>الرسائل</span>
+                </div>
 
-            <!-- الإعدادات -->
-
-
-            <a href="{% url 'dashboard_settings' %}"
-               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
-
-
-                <i class="fa-solid fa-gear text-green-700"></i>
-
-
-                <span>
-                    الإعدادات
+                {% if unread_messages > 0 %}
+                <span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">
+                    {{ unread_messages }}
                 </span>
-
+                {% endif %}
 
             </a>
 
+            <!-- الفئات -->
+            <a href="{% url 'dashboard:dashboard_categories' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+                <i class="fa-solid fa-seedling text-green-700"></i>
+                <span>الفئات</span>
+            </a>
 
+            <!-- المنتجات -->
+            <a href="{% url 'dashboard:dashboard_products' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+                <i class="fa-solid fa-tree text-green-700"></i>
+                <span>المنتجات</span>
+            </a>
+
+            <!-- الإحصائيات -->
+            <a href="{% url 'dashboard:dashboard_statistics' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+                <i class="fa-solid fa-chart-line text-green-700"></i>
+                <span>الإحصائيات</span>
+            </a>
+
+            <!-- الطلبات الخاصة -->
+            <a href="{% url 'dashboard:dashboard_custom_requests' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+                <i class="fa-solid fa-seedling text-green-700"></i>
+                <span>الطلبات الخاصة</span>
+            </a>
+
+            <!-- المصاريف -->
+            <a href="{% url 'dashboard:dashboard_expenses' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100 {% if request.resolver_match.url_name == 'dashboard_expenses' %}bg-green-100 text-green-700 font-semibold{% endif %}">
+                <i class="fa-solid fa-wallet text-green-700"></i>
+                <span>المصاريف</span>
+            </a>
+
+            <!-- الإعدادات -->
+            <a href="{% url 'dashboard:dashboard_settings' %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-green-100">
+                <i class="fa-solid fa-gear text-green-700"></i>
+                <span>الإعدادات</span>
+            </a>
 
         </nav>
 
-
     </aside>
 
-
-
-
-
-
     <!-- Main -->
-
-
     <main class="flex-1 p-8">
-
-
 
         <div class="bg-white rounded-xl shadow p-5 mb-8 flex justify-between items-center">
 
-
             <h2 class="text-xl font-bold">
-
-
                 مرحباً {{ request.user.username }}
-
-
             </h2>
-
-
-
-
-            <!-- Logout -->
-
 
             <a href="{% url 'accounts:logout' %}"
                class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg">
-
-
                 تسجيل الخروج
-
-
             </a>
-
-
 
         </div>
 
-
-
-
-
         {% block content %}
-
         {% endblock %}
 
-
-
-
-
     </main>
-
-
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-
 </body>
-
-
 </html>

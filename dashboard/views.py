@@ -25,21 +25,26 @@ from django.utils import timezone
 
 from functools import wraps
 
+
 from products.models import (
     Product,
     Category,
 )
+
 
 from orders.models import (
     Order,
     CustomRequest,
 )
 
+
 from .models import (
     ActivityLog,
     SiteSettings,
     Expense,
+    SocialLink,
 )
+
 
 from .forms import (
     ProductForm,
@@ -48,7 +53,9 @@ from .forms import (
     ProductImageFormSet,
     ProductVideoForm,
     ProductBulkPriceFormSet,
+    SocialLinkFormSet,
 )
+from django.contrib.auth.models import User
 
 # ==================================================
 # DASHBOARD PERMISSION
@@ -1087,7 +1094,6 @@ def statistics_view(request):
 # ==================================================
 # SETTINGS
 # ==================================================
-
 @admin_required
 def settings_view(request):
 
@@ -1105,15 +1111,34 @@ def settings_view(request):
         )
 
 
-        if form.is_valid():
+        social_formset = SocialLinkFormSet(
+            request.POST,
+            queryset=SocialLink.objects.all()
+        )
+
+
+        if form.is_valid() and social_formset.is_valid():
 
             form.save()
+
+
+            social_links = social_formset.save(
+                commit=False
+            )
+
+
+            for link in social_links:
+                link.save()
+
+
+            for deleted in social_formset.deleted_objects:
+                deleted.delete()
 
 
             ActivityLog.objects.create(
                 user=request.user,
                 action="update",
-                description="تم تحديث إعدادات الموقع",
+                description="تم تحديث إعدادات الموقع ومواقع التواصل",
                 ip_address=request.META.get(
                     "REMOTE_ADDR"
                 ),
@@ -1126,9 +1151,7 @@ def settings_view(request):
             )
 
 
-            return redirect(
-                "dashboard_settings"
-            )
+            return redirect("dashboard:dashboard_settings")
 
 
     else:
@@ -1138,17 +1161,20 @@ def settings_view(request):
         )
 
 
+        social_formset = SocialLinkFormSet(
+            queryset=SocialLink.objects.all()
+        )
+
+
 
     return render(
         request,
         "dashboard/settings.html",
         {
-            "form": form
+            "form": form,
+            "social_formset": social_formset,
         }
     )
-
-
-
 
 
 # ==================================================
@@ -1534,5 +1560,53 @@ def expense_delete(request, expense_id):
         "dashboard/expense_delete.html",
         {
             "expense": expense
+        }
+    )
+# ==================================================
+# CUSTOMERS
+# ==================================================
+
+@admin_required
+def customers_list(request):
+
+    customers = User.objects.filter(
+        is_staff=False
+    ).order_by("-date_joined")
+
+    search = request.GET.get("search")
+
+    if search:
+        customers = customers.filter(
+            username__icontains=search
+        )
+
+    return render(
+        request,
+        "dashboard/customers.html",
+        {
+            "customers": customers
+        }
+    )
+
+
+@admin_required
+def customer_detail(request, user_id):
+
+    customer = get_object_or_404(
+        User,
+        id=user_id,
+        is_staff=False
+    )
+
+    orders = Order.objects.filter(
+        user=customer
+    ).order_by("-created_at")
+
+    return render(
+        request,
+        "dashboard/customer_detail.html",
+        {
+            "customer": customer,
+            "orders": orders,
         }
     )
