@@ -327,20 +327,19 @@ CONTENT_SECURITY_POLICY = {
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+
     "handlers": {
-        "file": {
+        "console": {
+            "class": "logging.StreamHandler",
             "level": "ERROR",
-            "class": "logging.FileHandler",
-            "filename": BASE_DIR / "logs/errors.log",
         },
     },
+
     "loggers": {
         "django": {
-            "handlers": [
-                "file"
-            ],
+            "handlers": ["console"],
             "level": "ERROR",
-            "propagate": True,
+            "propagate": False,
         },
     },
 }
