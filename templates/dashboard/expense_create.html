@@ -1,643 +1,524 @@
+﻿{% extends "dashboard/base.html" %}
 {% load i18n %}
-{% extends "dashboard/base.html" %}
+
 
 {% block content %}
 
 <style>
-
-body{
-    background:#f4f7fb;
+:root {
+    --green-1: #198754;
+    --green-2: #20c997;
+    --orange-1: #fd7e14;
+    --orange-2: #ffc107;
+    --blue-1: #0d6efd;
+    --blue-2: #4dabf7;
+    --ink: #2d3748;
+    --muted: #6c757d;
+    --border: #edf2f7;
 }
 
-.page-wrapper{
-    min-height:100vh;
-    padding:35px 0;
+.page-wrapper {
+    min-height: 100vh;
+    padding: 20px 0;
+    background: #f6f9f8;
 }
 
-.page-header{
-    position:relative;
-    overflow:hidden;
-    border-radius:30px;
-    background:linear-gradient(135deg,#198754,#20c997);
-    color:#fff;
-    padding:40px;
-    margin-bottom:30px;
-    box-shadow:0 20px 50px rgba(25,135,84,.18);
+/* ---------- Header (compact / horizontal) ---------- */
+.page-header {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--green-1), var(--green-2));
+    color: #fff;
+    padding: 22px 30px;
+    margin-bottom: 22px;
+    box-shadow: 0 15px 35px rgba(25, 135, 84, .2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-.page-header::before{
-    content:"";
-    position:absolute;
-    width:260px;
-    height:260px;
-    background:rgba(255,255,255,.08);
-    border-radius:50%;
-    top:-120px;
-    right:-70px;
+.page-header::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, .07);
+    border-radius: 50%;
+    top: -100px;
+    left: -60px;
 }
 
-.page-header::after{
-    content:"";
-    position:absolute;
-    width:180px;
-    height:180px;
-    background:rgba(255,255,255,.05);
-    border-radius:50%;
-    bottom:-80px;
-    left:-50px;
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
 }
 
-.header-icon{
-
-    width:85px;
-    height:85px;
-    border-radius:24px;
-    background:rgba(255,255,255,.15);
-    backdrop-filter:blur(8px);
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.header-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.header-icon i{
+.header-icon i { font-size: 24px; }
 
-    font-size:35px;
-
+.header-title {
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: -.3px;
 }
 
-.header-title{
-
-    font-weight:700;
-    font-size:32px;
-
+.header-subtitle {
+    opacity: .92;
+    font-size: 13px;
+    margin-top: 2px;
+    max-width: 480px;
+    line-height: 1.6;
 }
 
-.header-subtitle{
-
-    opacity:.9;
-    font-size:15px;
-    margin-top:8px;
-
+.header-stats {
+    display: flex;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
 }
 
-.stat-card{
-
-    background:white;
-    border-radius:22px;
-    padding:22px;
-    box-shadow:0 12px 35px rgba(0,0,0,.06);
-    transition:.35s;
-
+.mini-stat {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 84px;
 }
 
-.stat-card:hover{
+.mini-stat i { font-size: 15px; margin-bottom: 4px; display: block; }
+.mini-stat span { font-size: 11.5px; font-weight: 700; display: block; }
 
-    transform:translateY(-6px);
-
+/* ---------- Layout: form + sidebar side by side ---------- */
+.layout-row {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
 }
 
-.stat-icon{
+.form-col { flex: 1 1 68%; min-width: 0; }
+.side-col { flex: 1 1 32%; min-width: 0; }
 
-    width:55px;
-    height:55px;
-    border-radius:16px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:white;
-    font-size:22px;
-
+@media (max-width: 991px) {
+    .layout-row { flex-direction: column; }
+    .form-col, .side-col { flex: 1 1 100%; width: 100%; }
 }
 
-.green{
-
-    background:linear-gradient(135deg,#198754,#20c997);
-
+/* ---------- Main card ---------- */
+.dashboard-card {
+    border: none;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .06);
 }
 
-.orange{
-
-    background:linear-gradient(135deg,#fd7e14,#ffc107);
-
+.dashboard-card-header {
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff, #fbfdfc);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
-.blue{
+.dashboard-card-title { font-size: 19px; font-weight: 800; color: var(--ink); }
+.dashboard-card-subtitle { color: var(--muted); margin-top: 2px; font-size: 13px; }
 
-    background:linear-gradient(135deg,#0d6efd,#4dabf7);
+.step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eefaf3;
+    color: var(--green-1);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.step-pill i { font-size: 10px; }
 
+.form-section { padding: 26px; }
+
+.section-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title::before {
+    content: "";
+    width: 6px;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--green-1), var(--green-2));
+    display: inline-block;
 }
 
-.dashboard-card{
+.form-label { font-weight: 600; margin-bottom: 6px; color: #344054; font-size: 13px; }
 
-    border:none;
-    border-radius:28px;
-    overflow:hidden;
-    background:#fff;
+.form-control, .form-select {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    min-height: 48px;
+    transition: .25s ease;
+    font-size: 13.5px;
+    background: #fbfdfd;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--green-1);
+    background: #fff;
+    box-shadow: 0 0 0 .2rem rgba(25, 135, 84, .12);
+}
+.form-control:hover, .form-select:hover { border-color: #d7e6df; }
 
-    box-shadow:0 18px 45px rgba(0,0,0,.08);
+textarea.form-control { min-height: 90px; resize: none; }
 
+.input-wrapper { position: relative; }
+.input-wrapper i {
+    position: absolute;
+    right: 16px;
+    top: 15px;
+    color: var(--green-1);
+    font-size: 15px;
+    z-index: 10;
+    pointer-events: none;
+}
+.input-wrapper input, .input-wrapper textarea, .input-wrapper select { padding-right: 44px; }
+
+/* amount input group */
+.amount-group {
+    display: flex;
+    align-items: stretch;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    transition: .25s ease;
+    background: #fbfdfd;
+}
+.amount-group:focus-within {
+    border-color: var(--green-1);
+    background: #fff;
+    box-shadow: 0 0 0 .2rem rgba(25, 135, 84, .12);
+}
+.amount-group .amount-icon {
+    background: linear-gradient(135deg, var(--green-1), var(--green-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    font-size: 14px;
+}
+.amount-group input {
+    border: none;
+    background: transparent;
+    min-height: 48px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+}
+.amount-group input:focus { outline: none; box-shadow: none; }
+.amount-group .currency-tag {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    background: #f4f7f6;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 12.5px;
 }
 
-.dashboard-card-header{
+/* ---------- footer actions ---------- */
+.form-actions { padding-top: 4px; }
 
-    padding:28px 35px;
-    border-bottom:1px solid #edf2f7;
-    background:white;
+.btn-back {
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    transition: .25s ease;
+}
+.btn-back:hover { border-color: #d7e6df; background: #fafcfb; transform: translateX(3px); }
 
+.btn-save {
+    border: none;
+    color: #fff;
+    padding: 13px 36px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    min-width: 190px;
+    background: linear-gradient(135deg, var(--green-1), var(--green-2));
+    box-shadow: 0 12px 24px rgba(25,135,84,.28);
+    transition: .25s ease;
+}
+.btn-save:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(25,135,84,.35); color: #fff; }
+.btn-save:active { transform: translateY(0); }
+
+/* ---------- Sidebar ---------- */
+.side-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .06);
+    padding: 22px;
+    margin-bottom: 18px;
 }
 
-.dashboard-card-title{
-
-    font-size:24px;
-    font-weight:700;
-    color:#2d3748;
-
+.side-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.dashboard-card-subtitle{
-
-    color:#6c757d;
-    margin-top:6px;
-
+.tip-box {
+    border: 1px dashed rgba(25,135,84,.35);
+    background: #eefaf3;
+    border-radius: 16px;
+    padding: 18px;
 }
 
-.form-section{
-
-    padding:40px;
-
+.tip-icon, .info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--green-1), var(--green-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(25,135,84,.25);
+    font-size: 15px;
 }
 
-.section-title{
-
-    font-size:18px;
-    font-weight:700;
-    color:#2d3748;
-    margin-bottom:25px;
-
+.info-box {
+    background: linear-gradient(135deg, #f8fff9, #eefbf3);
+    border: 1px solid #e1f4e8;
+    border-radius: 18px;
+    padding: 20px;
 }
 
-.form-label{
-
-    font-weight:600;
-    margin-bottom:10px;
-    color:#344054;
-
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
 }
+.checklist li:last-child { border-bottom: none; }
+.checklist li i { color: var(--green-1); margin-top: 2px; font-size: 12px; }
 
-.form-control,
-.form-select{
-
-    border:2px solid #edf2f7;
-    border-radius:16px;
-    min-height:58px;
-
-    transition:.3s;
-
-    font-size:15px;
-
+@media (max-width: 767px) {
+    .form-section { padding: 18px; }
+    .page-header { padding: 20px; }
+    .header-title { font-size: 18px; }
+    .btn-save { width: 100%; }
+    .btn-back { width: 100%; text-align: center; }
+    .header-stats { width: 100%; justify-content: space-between; }
+    .mini-stat { flex: 1; min-width: 0; }
 }
-
-.form-control:focus,
-.form-select:focus{
-
-    border-color:#198754;
-    box-shadow:0 0 0 .2rem rgba(25,135,84,.12);
-
-}
-
-textarea.form-control{
-
-    min-height:170px;
-    resize:none;
-
-}
-
-.input-wrapper{
-
-    position:relative;
-
-}
-
-.input-wrapper i{
-
-    position:absolute;
-
-    right:18px;
-    top:20px;
-
-    color:#198754;
-    font-size:18px;
-
-}
-
-.input-wrapper input,
-.input-wrapper textarea,
-.input-wrapper select{
-
-    padding-right:50px;
-
-}
-
 </style>
 
-<div class="container-fluid page-wrapper">
-
-<div class="row justify-content-center">
-
-<div class="col-xl-10">
-
-<div class="page-header">
-
-<div class="row align-items-center">
-
-<div class="col-lg-8">
-
-<div class="d-flex align-items-center">
-
-<div class="header-icon">
-
-<i class="fas fa-wallet"></i>
-
-</div>
-
-<div class="ms-4">
-
-<div class="header-title">
-
-إضافة مصروف جديد
-
-</div>
-
-<div class="header-subtitle">
-
-قم بتسجيل جميع المصاريف الخاصة بالمشتلة ليتم احتساب الأرباح والخسائر والإحصائيات المالية بشكل تلقائي.
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="row g-3 mt-4 mt-lg-0">
-
-<div class="col-4">
-
-<div class="stat-card text-center">
-
-<div class="stat-icon green mx-auto mb-3">
-
-<i class="fas fa-chart-line"></i>
-
-</div>
-
-<h6 class="mb-0">
-
-تقارير
-
-</h6>
-
-</div>
-
-</div>
-
-<div class="col-4">
-
-<div class="stat-card text-center">
-
-<div class="stat-icon orange mx-auto mb-3">
-
-<i class="fas fa-receipt"></i>
-
-</div>
-
-<h6 class="mb-0">
-
-مصروفات
-
-</h6>
-
-</div>
-
-</div>
-
-<div class="col-4">
-
-<div class="stat-card text-center">
-
-<div class="stat-icon blue mx-auto mb-3">
-
-<i class="fas fa-coins"></i>
-
-</div>
-
-<h6 class="mb-0">
-
-مالية
-
-</h6>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="dashboard-card">
-
-<div class="dashboard-card-header">
-
-<div class="dashboard-card-title">
-
-تسجيل بيانات المصروف
-
-</div>
-
-<div class="dashboard-card-subtitle">
-
-يرجى تعبئة البيانات التالية بدقة.
-
-</div>
-
-</div>
-
-<div class="form-section">
-
-<form method="POST">
-
-{% csrf_token %}
-
-<div class="section-title">
-
-المعلومات الأساسية
-
-</div>
-<div class="row">
-
-    <!-- اسم المصروف -->
-    <div class="col-lg-12">
-
-        <div class="mb-4">
-
-            <label class="form-label">
-                اسم المصروف
-            </label>
-
-            <div class="input-wrapper">
-
-                <i class="fas fa-tag"></i>
-
-                <input
-                    type="text"
-                    name="title"
-                    class="form-control"
-                    placeholder="مثال: شراء أشجار زيتون، أسمدة، أجور نقل..."
-                    required>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- المبلغ -->
-    <div class="col-md-6">
-
-        <div class="mb-4">
-
-            <label class="form-label">
-                المبلغ
-            </label>
-
-            <div class="input-group">
-
-                <span class="input-group-text bg-success text-white border-0 px-4 rounded-start-4">
-                    <i class="fas fa-coins"></i>
-                </span>
-
-                <input
-                    type="number"
-                    step="0.01"
-                    name="amount"
-                    class="form-control border-start-0"
-                    placeholder="0.00"
-                    required>
-
-                <span class="input-group-text fw-bold bg-light rounded-end-4">
-                    دج
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- النوع -->
-    <div class="col-md-6">
-
-        <div class="mb-4">
-
-            <label class="form-label">
-                نوع المصروف
-            </label>
-
-            <div class="input-wrapper">
-
-                <i class="fas fa-layer-group"></i>
-
-                <select
-                    name="category"
-                    class="form-select">
-
-                    {% for value,label in categories %}
-
-                        <option value="{{ value }}">
-                            {{ label }}
-                        </option>
-
-                    {% endfor %}
-
-                </select>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- بطاقة تنبيه -->
-
-<div class="alert border-0 rounded-4 p-4 mb-5"
-     style="background:#eefaf3;">
-
-    <div class="d-flex">
-
-        <div class="me-3">
-
-            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
-                 style="width:55px;height:55px;">
-
-                <i class="fas fa-lightbulb"></i>
-
-            </div>
-
-        </div>
-
-        <div>
-
-            <h6 class="fw-bold mb-2">
-
-                نصيحة
-
-            </h6>
-
-            <p class="text-muted mb-0">
-
-                احرص على تسجيل جميع المصروفات اليومية حتى تحصل على تقارير مالية دقيقة، ويتم احتساب الأرباح والخسائر تلقائياً.
-
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-<div class="section-title">
-
-تفاصيل المصروف
-
-</div>
-
-<div class="mb-4">
-
-    <label class="form-label">
-
-        الوصف أو الملاحظات
-
-    </label>
-
-    <div class="input-wrapper">
-
-        <i class="fas fa-align-left"></i>
-
-        <textarea
-            name="description"
-            class="form-control"
-            placeholder="اكتب أي تفاصيل إضافية حول هذا المصروف (اختياري)..."></textarea>
-
-    </div>
-
-</div>
-<!-- ===========================
-     صندوق معلومات نهائي
-=========================== -->
-
-<div class="mt-5">
-
-    <div class="card border-0 rounded-4 shadow-sm"
-         style="background:linear-gradient(135deg,#f8fff9,#eefbf3);">
-
-        <div class="card-body p-4">
-
-            <div class="d-flex align-items-start">
-
-                <div class="rounded-4 bg-success text-white d-flex align-items-center justify-content-center"
-                     style="width:65px;height:65px;min-width:65px;">
-
-                    <i class="fas fa-circle-info fa-lg"></i>
-
+<div class="container-fluid page-wrapper" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-xl-11">
+
+            <!-- Page Header (horizontal / compact) -->
+            <div class="page-header">
+                <div class="header-left">
+                    <div class="header-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div>
+                        <div class="header-title">إضافة مصروف جديد</div>
+                        <div class="header-subtitle">
+                            سجّل مصاريف المشتلة ليتم احتساب الأرباح والخسائر والإحصائيات المالية تلقائياً.
+                        </div>
+                    </div>
                 </div>
 
-                <div class="ms-3">
+                <div class="header-stats">
+                    <div class="mini-stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>تقارير</span>
+                    </div>
+                    <div class="mini-stat">
+                        <i class="fas fa-receipt"></i>
+                        <span>مصروفات</span>
+                    </div>
+                    <div class="mini-stat">
+                        <i class="fas fa-coins"></i>
+                        <span>مالية</span>
+                    </div>
+                </div>
+            </div>
 
-                    <h5 class="fw-bold mb-2">
+            <!-- Horizontal layout: form (right/wide) + sidebar (left/narrow) -->
+            <div class="layout-row">
 
-                        ماذا يحدث بعد الحفظ؟
+                <!-- FORM COLUMN -->
+                <div class="form-col">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <div>
+                                <div class="dashboard-card-title">تسجيل بيانات المصروف</div>
+                                <div class="dashboard-card-subtitle">يرجى تعبئة البيانات التالية بدقة.</div>
+                            </div>
+                            <span class="step-pill">
+                                <i class="fas fa-circle"></i>
+                                الحقول (*) إلزامية
+                            </span>
+                        </div>
 
-                    </h5>
+                        <div class="form-section">
+                            <form method="POST">
+                                {% csrf_token %}
 
-                    <p class="text-muted mb-0">
+                                <div class="section-title">المعلومات الأساسية</div>
 
-                        سيتم تسجيل هذا المصروف مباشرة داخل النظام، كما سيدخل في
-                        حساب الأرباح والخسائر والإحصائيات المالية والتقارير
-                        الشهرية والسنوية الخاصة بالمشتلة.
+                                <!-- كل الحقول الأساسية في صف أفقي واحد -->
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="mb-4">
+                                            <label class="form-label">اسم المصروف <span class="text-danger">*</span></label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-tag"></i>
+                                                <input type="text" name="title" class="form-control"
+                                                       placeholder="مثال: شراء أشجار زيتون، أسمدة..." required>
+                                            </div>
+                                        </div>
+                                    </div>
 
-                    </p>
+                                    <div class="col-md-3">
+                                        <div class="mb-4">
+                                            <label class="form-label">المبلغ <span class="text-danger">*</span></label>
+                                            <div class="amount-group">
+                                                <span class="amount-icon"><i class="fas fa-coins"></i></span>
+                                                <input type="number" step="0.01" name="amount" placeholder="0.00" required>
+                                                <span class="currency-tag">دج</span>
+                                            </div>
+                                        </div>
+                                    </div>
 
+                                    <div class="col-md-4">
+                                        <div class="mb-4">
+                                            <label class="form-label">نوع المصروف</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-layer-group"></i>
+                                                <select name="category" class="form-select">
+                                                    {% for value, label in categories %}
+                                                        <option value="{{ value }}">{{ label }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="section-title mt-2">تفاصيل المصروف</div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">الوصف أو الملاحظات</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-align-left"></i>
+                                        <textarea name="description" class="form-control"
+                                                  placeholder="اكتب أي تفاصيل إضافية حول هذا المصروف (اختياري)..."></textarea>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <div class="form-actions d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                                    <a href="{% url 'dashboard:dashboard_expenses' %}" class="btn btn-back">
+                                        <i class="fas fa-arrow-right ms-2"></i>
+                                        الرجوع إلى المصروفات
+                                    </a>
+                                    <button type="submit" class="btn btn-save">
+                                        <i class="fas fa-save ms-2"></i>
+                                        حفظ المصروف
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR COLUMN -->
+                <div class="side-col">
+                    <div class="side-card">
+                        <div class="tip-box">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark">نصيحة</h6>
+                                    <p class="text-muted mb-0 small">
+                                        احرص على تسجيل جميع المصروفات اليومية للحصول على تقارير دقيقة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-card">
+                        <div class="info-box">
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="info-icon"><i class="fas fa-info-circle"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark">ماذا يحدث بعد الحفظ؟</h6>
+                                    <p class="text-muted mb-0 small">
+                                        سيدخل المصروف في حساب الأرباح والخسائر والتقارير المالية تلقائياً.
+                                    </p>
+                                </div>
+                            </div>
+                            <ul class="checklist">
+                                <li><i class="fas fa-check-circle"></i> تحديث الأرباح والخسائر فوراً</li>
+                                <li><i class="fas fa-check-circle"></i> ظهوره في التقارير الشهرية</li>
+                                <li><i class="fas fa-check-circle"></i> إمكانية التعديل أو الحذف لاحقاً</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
             </div>
 
         </div>
-
     </div>
-
-</div>
-
-<hr class="my-5">
-
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-
-    <a href="{% url 'dashboard_expenses' %}"
-       class="btn btn-light border rounded-4 px-4 py-3 shadow-sm">
-
-        <i class="fas fa-arrow-right me-2"></i>
-
-        الرجوع إلى المصروفات
-
-    </a>
-
-    <button type="submit"
-            class="btn text-white px-5 py-3 rounded-4 shadow-lg"
-            style="
-                background:linear-gradient(135deg,#198754,#20c997);
-                font-weight:700;
-                min-width:220px;
-                transition:.3s;
-            "
-            onmouseover="
-                this.style.transform='translateY(-3px)';
-                this.style.boxShadow='0 15px 35px rgba(25,135,84,.30)';
-            "
-            onmouseout="
-                this.style.transform='translateY(0)';
-                this.style.boxShadow='';
-            ">
-
-        <i class="fas fa-save me-2"></i>
-
-        حفظ المصروف
-
-    </button>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 {% endblock %}

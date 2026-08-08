@@ -1,83 +1,105 @@
+﻿{% extends "dashboard/base.html" %}
 {% load i18n %}
-{% extends "dashboard/base.html" %}
-
 
 {% block content %}
 
+<div class="p-6">
 
-<div class="p-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-green-700"></i>
+                إدارة الفئات
+            </h1>
 
-<h1 class="text-3xl font-bold mb-8">
-الفئات
-</h1>
+            <p class="text-sm text-gray-500 mt-1">
+                عرض وتنسيق تصنيفات المنتجات في المتجر
+            </p>
+        </div>
 
+        <a href="{% url 'dashboard:category_create' %}"
+           class="bg-green-700 hover:bg-green-800 text-white font-medium px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 text-sm">
 
-<a href="{% url 'category_create' %}"
-class="bg-green-700 text-white px-6 py-3 rounded-xl">
+            <i class="fa-solid fa-plus"></i>
 
-إضافة فئة
+            <span>إضافة فئة جديدة</span>
 
-</a>
+        </a>
 
+    </div>
 
+    <!-- Categories -->
 
-<div class="mt-8 space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
+        {% for category in categories %}
 
-{% for category in categories %}
+        <div class="bg-white rounded-xl border border-gray-100 shadow p-5 flex justify-between items-center hover:border-green-300 transition">
 
+            <div>
 
-<div class="bg-white shadow rounded-xl p-5 flex justify-between">
+                <h2 class="text-lg font-bold text-gray-800">
+                    {{ category.name_ar }}
+                </h2>
 
+                {% if category.name_fr %}
+                <p class="text-sm text-gray-500 mt-1">
+                    {{ category.name_fr }}
+                </p>
+                {% endif %}
 
-<div>
+            </div>
 
-<h2 class="font-bold text-xl">
+            <form method="POST"
+                  action="{% url 'dashboard:category_delete' category.id %}"
+                  onsubmit="return confirm('هل أنت متأكد من حذف هذه الفئة؟');">
 
-{{category.name_ar}}
+                {% csrf_token %}
 
-</h2>
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition">
 
+                    <i class="fa-solid fa-trash"></i>
 
-<p>
+                </button>
 
-{{category.name_fr}}
+            </form>
 
-</p>
+        </div>
 
+        {% empty %}
+
+        <div class="col-span-full">
+
+            <div class="bg-white rounded-xl border border-gray-100 p-10 text-center">
+
+                <i class="fa-solid fa-layer-group text-5xl text-gray-300 mb-4"></i>
+
+                <h3 class="text-xl font-bold text-gray-700">
+                    لا توجد أي فئات
+                </h3>
+
+                <p class="text-gray-500 mt-2">
+                    قم بإضافة أول فئة للبدء.
+                </p>
+
+                <a href="{% url 'dashboard:category_create' %}"
+                   class="inline-block mt-5 bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg transition">
+
+                    إضافة فئة جديدة
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
-
-
-
-<form method="POST"
-action="{% url 'category_delete' category.id %}">
-
-{% csrf_token %}
-
-<button
-class="bg-red-600 text-white px-4 py-2 rounded-xl">
-
-حذف
-
-</button>
-
-
-</form>
-
-
-</div>
-
-
-
-{% endfor %}
-
-
-</div>
-
-
-</div>
-
 
 {% endblock %}

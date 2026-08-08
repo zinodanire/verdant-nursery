@@ -5,7 +5,7 @@ from django.contrib.auth import (
     login,
     logout,
 )
-
+from .models import CustomerProfile
 from django.contrib.auth.decorators import login_required
 
 from django.shortcuts import (
@@ -162,6 +162,11 @@ def logout_view(request):
 
 @login_required
 def profile(request):
+    print(
+    request.user.id,
+    request.user.username,
+    request.user.is_staff
+    )
 
     orders = request.user.orders.all().order_by(
         "-created_at"
@@ -183,7 +188,9 @@ def profile(request):
 @login_required
 def edit_profile(request):
 
-    profile = request.user.customerprofile
+    profile, created = CustomerProfile.objects.get_or_create(
+        user=request.user
+    )
 
     if request.method == "POST":
 

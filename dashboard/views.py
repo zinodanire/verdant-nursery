@@ -4,8 +4,6 @@ from django.shortcuts import (
     get_object_or_404,
 )
 
-from django.http import HttpResponse
-
 from django.contrib.auth import (
     authenticate,
     login,
@@ -25,6 +23,8 @@ from django.utils import timezone
 
 from functools import wraps
 
+from django.contrib.auth.models import User
+
 
 from products.models import (
     Product,
@@ -35,7 +35,11 @@ from products.models import (
 from orders.models import (
     Order,
     CustomRequest,
+    OrderItem,
 )
+
+
+from core.models import ContactMessage
 
 
 from .models import (
@@ -55,7 +59,7 @@ from .forms import (
     ProductBulkPriceFormSet,
     SocialLinkFormSet,
 )
-from django.contrib.auth.models import User
+
 
 # ==================================================
 # DASHBOARD PERMISSION
@@ -69,18 +73,21 @@ def admin_required(view_func):
         if not request.user.is_authenticated:
 
             return redirect(
-                "dashboard_login"
+                "dashboard:dashboard_login"
             )
-
 
         if not request.user.is_staff:
 
             logout(request)
 
-            return redirect(
-                "dashboard_login"
+            messages.error(
+                request,
+                "ليس لديك صلاحية الدخول."
             )
 
+            return redirect(
+                "dashboard:dashboard_login"
+            )
 
         return view_func(
             request,
@@ -88,11 +95,7 @@ def admin_required(view_func):
             **kwargs
         )
 
-
     return wrapper
-
-
-
 
 
 # ==================================================
@@ -101,12 +104,14 @@ def admin_required(view_func):
 
 def dashboard_login(request):
 
-    if request.user.is_authenticated and request.user.is_staff:
+    if (
+        request.user.is_authenticated
+        and request.user.is_staff
+    ):
 
         return redirect(
-            "dashboard"
+            "dashboard:dashboard"
         )
-
 
     if request.method == "POST":
 
@@ -118,13 +123,11 @@ def dashboard_login(request):
             "password"
         )
 
-
         user = authenticate(
             request,
             username=username,
-            password=password,
+            password=password
         )
-
 
         if user and user.is_staff:
 
@@ -133,25 +136,28 @@ def dashboard_login(request):
                 user
             )
 
-
-            return redirect(
-                "dashboard"
+            ActivityLog.objects.create(
+                user=user,
+                action="login",
+                description="تسجيل دخول إلى لوحة التحكم",
+                ip_address=request.META.get(
+                    "REMOTE_ADDR"
+                )
             )
 
+            return redirect(
+                "dashboard:dashboard"
+            )
 
         messages.error(
             request,
             "بيانات الدخول غير صحيحة."
         )
 
-
     return render(
         request,
         "dashboard/login.html"
     )
-
-
-
 
 
 # ==================================================
@@ -161,20 +167,26 @@ def dashboard_login(request):
 @admin_required
 def dashboard_logout(request):
 
-    logout(request)
-
-
-    return redirect(
-        "dashboard_login"
+    ActivityLog.objects.create(
+        user=request.user,
+        action="logout",
+        description="تسجيل خروج من لوحة التحكم",
+        ip_address=request.META.get(
+            "REMOTE_ADDR"
+        )
     )
 
+    logout(request)
 
-
+    return redirect(
+        "dashboard:dashboard_login"
+    )
 
 
 # ==================================================
 # DASHBOARD HOME
 # ==================================================
+
 @admin_required
 def dashboard_home(request):
 
@@ -205,10 +217,13 @@ def dashboard_home(request):
     )["total"] or 0
 
     # ==========================
-    # NET PROFIT
+    # PROFIT
     # ==========================
 
-    net_profit = total_sales - total_expenses
+    net_profit = (
+        total_sales -
+        total_expenses
+    )
 
     # ==========================
     # LATEST ORDERS
@@ -219,33 +234,44 @@ def dashboard_home(request):
     )[:5]
 
     # ==========================
-    # LATEST CUSTOM REQUESTS
+    # LATEST REQUESTS
     # ==========================
 
     latest_custom_requests = CustomRequest.objects.order_by(
         "-id"
     )[:5]
 
-    # ==========================
-    # RENDER
-    # ==========================
-
     return render(
         request,
         "dashboard/index.html",
         {
-            "products_count": products_count,
-            "orders_count": orders_count,
-            "custom_requests_count": custom_requests_count,
+            "products_count":
+                products_count,
 
-            "total_sales": total_sales,
-            "total_expenses": total_expenses,
-            "net_profit": net_profit,
+            "orders_count":
+                orders_count,
 
-            "latest_orders": latest_orders,
-            "latest_custom_requests": latest_custom_requests,
+            "custom_requests_count":
+                custom_requests_count,
+
+            "total_sales":
+                total_sales,
+
+            "total_expenses":
+                total_expenses,
+
+            "net_profit":
+                net_profit,
+
+            "latest_orders":
+                latest_orders,
+
+            "latest_custom_requests":
+                latest_custom_requests,
         }
     )
+
+
 # ==================================================
 # ORDERS
 # ==================================================
@@ -257,19 +283,15 @@ def orders_list(request):
         "-created_at"
     )
 
-
     search = request.GET.get(
         "search"
     )
-
 
     if search:
 
         orders = orders.filter(
             customer_name__icontains=search
         )
-
-
 
     stats = {
 
@@ -278,37 +300,29 @@ def orders_list(request):
                 status="pending"
             ).count(),
 
-
         "confirmed":
             Order.objects.filter(
                 status="confirmed"
             ).count(),
-
 
         "shipping":
             Order.objects.filter(
                 status="shipping"
             ).count(),
 
-
         "completed":
             Order.objects.filter(
                 status="completed"
             ).count(),
-
 
         "cancelled":
             Order.objects.filter(
                 status="cancelled"
             ).count(),
 
-
         "total":
             Order.objects.count(),
-
     }
-
-
 
     return render(
         request,
@@ -320,9 +334,6 @@ def orders_list(request):
     )
 
 
-
-
-
 @admin_required
 def order_detail(request, order_id):
 
@@ -331,6 +342,23 @@ def order_detail(request, order_id):
         id=order_id
     )
 
+    if request.method == "POST":
+
+        order.status = request.POST.get(
+            "status"
+        )
+
+        order.save()
+
+        messages.success(
+            request,
+            "تم تحديث حالة الطلب بنجاح."
+        )
+
+        return redirect(
+            "dashboard:dashboard_order_detail",
+            order_id=order.id
+        )
 
     return render(
         request,
@@ -341,9 +369,6 @@ def order_detail(request, order_id):
     )
 
 
-
-
-
 @admin_required
 def order_delete(request, order_id):
 
@@ -352,22 +377,29 @@ def order_delete(request, order_id):
         id=order_id
     )
 
-
     if request.method == "POST":
+
+        order_id_value = order.id
 
         order.delete()
 
+        ActivityLog.objects.create(
+            user=request.user,
+            action="delete",
+            description=f"تم حذف الطلب #{order_id_value}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            )
+        )
 
         messages.success(
             request,
             "تم حذف الطلب."
         )
 
-
         return redirect(
-            "dashboard_orders"
+            "dashboard:dashboard_orders"
         )
-
 
     return render(
         request,
@@ -378,9 +410,6 @@ def order_delete(request, order_id):
     )
 
 
-
-
-
 @admin_required
 def print_order(request, order_id):
 
@@ -389,7 +418,6 @@ def print_order(request, order_id):
         id=order_id
     )
 
-
     return render(
         request,
         "dashboard/print_order.html",
@@ -397,7 +425,9 @@ def print_order(request, order_id):
             "order": order
         }
     )
-    # ==================================================
+
+
+# ==================================================
 # PRODUCTS LIST
 # ==================================================
 
@@ -408,18 +438,15 @@ def products_list(request):
         "-id"
     )
 
-
     search = request.GET.get(
         "search"
     )
-
 
     if search:
 
         products = products.filter(
             name_ar__icontains=search
         )
-
 
     return render(
         request,
@@ -428,9 +455,6 @@ def products_list(request):
             "products": products
         }
     )
-
-
-
 
 
 # ==================================================
@@ -461,7 +485,6 @@ def product_create(request):
             request.FILES
         )
 
-
         if (
             form.is_valid()
             and image_formset.is_valid()
@@ -469,31 +492,23 @@ def product_create(request):
             and video_form.is_valid()
         ):
 
-
             product = form.save()
-
 
             image_formset.instance = product
             image_formset.save()
 
-
             bulk_formset.instance = product
             bulk_formset.save()
-
 
             video = video_form.save(
                 commit=False
             )
 
-
             video.product = product
-
 
             if video.video:
 
                 video.save()
-
-
 
             ActivityLog.objects.create(
                 user=request.user,
@@ -501,21 +516,17 @@ def product_create(request):
                 description=f"تم إضافة المنتج: {product.name_ar}",
                 ip_address=request.META.get(
                     "REMOTE_ADDR"
-                ),
+                )
             )
-
 
             messages.success(
                 request,
                 "تمت إضافة المنتج."
             )
 
-
             return redirect(
-                "dashboard_products"
+                "dashboard:dashboard_products"
             )
-
-
 
     else:
 
@@ -527,8 +538,6 @@ def product_create(request):
 
         video_form = ProductVideoForm()
 
-
-
     return render(
         request,
         "dashboard/product_create.html",
@@ -539,9 +548,6 @@ def product_create(request):
             "video_form": video_form,
         }
     )
-
-
-
 
 
 # ==================================================
@@ -556,17 +562,13 @@ def product_update(request, product_id):
         id=product_id
     )
 
-
     video_instance = getattr(
         product,
         "video",
         None
     )
 
-
-
     if request.method == "POST":
-
 
         form = ProductForm(
             request.POST,
@@ -574,27 +576,22 @@ def product_update(request, product_id):
             instance=product
         )
 
-
         image_formset = ProductImageFormSet(
             request.POST,
             request.FILES,
             instance=product
         )
 
-
         bulk_formset = ProductBulkPriceFormSet(
             request.POST,
             instance=product
         )
-
 
         video_form = ProductVideoForm(
             request.POST,
             request.FILES,
             instance=video_instance
         )
-
-
 
         if (
             form.is_valid()
@@ -603,29 +600,21 @@ def product_update(request, product_id):
             and video_form.is_valid()
         ):
 
-
             product = form.save()
-
 
             image_formset.save()
 
             bulk_formset.save()
 
-
-
             video = video_form.save(
                 commit=False
             )
 
-
             video.product = product
-
 
             if video.video:
 
                 video.save()
-
-
 
             ActivityLog.objects.create(
                 user=request.user,
@@ -633,47 +622,35 @@ def product_update(request, product_id):
                 description=f"تم تعديل المنتج: {product.name_ar}",
                 ip_address=request.META.get(
                     "REMOTE_ADDR"
-                ),
+                )
             )
-
-
 
             messages.success(
                 request,
                 "تم تحديث المنتج."
             )
 
-
             return redirect(
-                "dashboard_products"
+                "dashboard:dashboard_products"
             )
 
-
-
     else:
-
 
         form = ProductForm(
             instance=product
         )
 
-
         image_formset = ProductImageFormSet(
             instance=product
         )
-
 
         bulk_formset = ProductBulkPriceFormSet(
             instance=product
         )
 
-
         video_form = ProductVideoForm(
             instance=video_instance
         )
-
-
-
 
     return render(
         request,
@@ -688,9 +665,6 @@ def product_update(request, product_id):
     )
 
 
-
-
-
 # ==================================================
 # DELETE PRODUCT
 # ==================================================
@@ -703,39 +677,29 @@ def product_delete(request, product_id):
         id=product_id
     )
 
-
     if request.method == "POST":
 
-
-        name = product.name_ar
-
+        product_name = product.name_ar
 
         product.delete()
-
-
 
         ActivityLog.objects.create(
             user=request.user,
             action="delete",
-            description=f"تم حذف المنتج: {name}",
+            description=f"تم حذف المنتج: {product_name}",
             ip_address=request.META.get(
                 "REMOTE_ADDR"
-            ),
+            )
         )
-
-
 
         messages.success(
             request,
             "تم حذف المنتج."
         )
 
-
         return redirect(
-            "dashboard_products"
+            "dashboard:dashboard_products"
         )
-
-
 
     return render(
         request,
@@ -744,9 +708,6 @@ def product_delete(request, product_id):
             "product": product
         }
     )
-
-
-
 
 
 # ==================================================
@@ -758,8 +719,6 @@ def categories_list(request):
 
     categories = Category.objects.all()
 
-
-
     return render(
         request,
         "dashboard/categories.html",
@@ -767,9 +726,6 @@ def categories_list(request):
             "categories": categories
         }
     )
-
-
-
 
 
 # ==================================================
@@ -781,19 +737,14 @@ def category_create(request):
 
     if request.method == "POST":
 
-
         form = CategoryForm(
             request.POST,
             request.FILES
         )
 
-
         if form.is_valid():
 
-
             category = form.save()
-
-
 
             ActivityLog.objects.create(
                 user=request.user,
@@ -801,28 +752,21 @@ def category_create(request):
                 description=f"تم إضافة التصنيف: {category.name_ar}",
                 ip_address=request.META.get(
                     "REMOTE_ADDR"
-                ),
+                )
             )
-
-
 
             messages.success(
                 request,
                 "تمت إضافة التصنيف."
             )
 
-
-
             return redirect(
-                "dashboard_categories"
+                "dashboard:dashboard_categories"
             )
-
 
     else:
 
         form = CategoryForm()
-
-
 
     return render(
         request,
@@ -831,9 +775,6 @@ def category_create(request):
             "form": form
         }
     )
-
-
-
 
 
 # ==================================================
@@ -848,41 +789,29 @@ def category_delete(request, category_id):
         id=category_id
     )
 
-
-
     if request.method == "POST":
 
-
-        name = category.name_ar
-
+        category_name = category.name_ar
 
         category.delete()
-
-
 
         ActivityLog.objects.create(
             user=request.user,
             action="delete",
-            description=f"تم حذف التصنيف: {name}",
+            description=f"تم حذف التصنيف: {category_name}",
             ip_address=request.META.get(
                 "REMOTE_ADDR"
-            ),
+            )
         )
-
-
 
         messages.success(
             request,
             "تم حذف التصنيف."
         )
 
-
-
         return redirect(
-            "dashboard_categories"
+            "dashboard:dashboard_categories"
         )
-
-
 
     return render(
         request,
@@ -891,7 +820,9 @@ def category_delete(request, category_id):
             "category": category
         }
     )
-    # ==================================================
+
+
+# ==================================================
 # STATISTICS
 # ==================================================
 
@@ -911,15 +842,11 @@ def statistics_view(request):
         day=1
     )
 
-
     orders = Order.objects.all()
-
 
     completed_orders = orders.filter(
         status="completed"
     )
-
-
 
     # ==============================
     # ORDERS
@@ -927,22 +854,17 @@ def statistics_view(request):
 
     total_orders = orders.count()
 
-
     today_orders = orders.filter(
         created_at__date=today
     ).count()
-
 
     month_orders = orders.filter(
         created_at__date__gte=month_start
     ).count()
 
-
     year_orders = orders.filter(
         created_at__date__gte=year_start
     ).count()
-
-
 
     # ==============================
     # SALES
@@ -952,15 +874,11 @@ def statistics_view(request):
         total=Sum("total_price")
     )["total"] or 0
 
-
-
     today_sales = completed_orders.filter(
         created_at__date=today
     ).aggregate(
         total=Sum("total_price")
     )["total"] or 0
-
-
 
     month_sales = completed_orders.filter(
         created_at__date__gte=month_start
@@ -968,16 +886,11 @@ def statistics_view(request):
         total=Sum("total_price")
     )["total"] or 0
 
-
-
     year_sales = completed_orders.filter(
         created_at__date__gte=year_start
     ).aggregate(
         total=Sum("total_price")
     )["total"] or 0
-
-
-
 
     # ==============================
     # EXPENSES
@@ -987,22 +900,16 @@ def statistics_view(request):
         total=Sum("amount")
     )["total"] or 0
 
-
-
     month_expenses = Expense.objects.filter(
-    created_at__date__gte=month_start
-).aggregate(
-    total=Sum("amount")
-)["total"] or 0
-
-
+        created_at__date__gte=month_start
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or 0
 
     net_profit = (
         total_sales -
         total_expenses
     )
-
-
 
     # ==============================
     # TOP CUSTOMERS
@@ -1018,14 +925,9 @@ def statistics_view(request):
         "-total_spent"
     )[:10]
 
-
-
     # ==============================
     # TOP PRODUCTS
     # ==============================
-
-    from orders.models import OrderItem
-
 
     top_products = OrderItem.objects.filter(
         order__status="completed"
@@ -1037,9 +939,7 @@ def statistics_view(request):
         "-quantity"
     )[:10]
 
-
-    
-        # ==============================
+    # ==============================
     # MONTHLY CHART
     # ==============================
 
@@ -1049,7 +949,9 @@ def statistics_view(request):
         "month"
     ).annotate(
         total=Sum("total_price")
-    ).order_by("month")
+    ).order_by(
+        "month"
+    )
 
     chart_labels = [
         item["month"].strftime("%m/%Y")
@@ -1065,42 +967,67 @@ def statistics_view(request):
         request,
         "dashboard/statistics.html",
         {
-            "total_orders": total_orders,
-            "today_orders": today_orders,
-            "month_orders": month_orders,
-            "year_orders": year_orders,
+            "total_orders":
+                total_orders,
 
-            "total_sales": total_sales,
-            "today_sales": today_sales,
-            "month_sales": month_sales,
-            "year_sales": year_sales,
+            "today_orders":
+                today_orders,
 
-            "total_expenses": total_expenses,
-            "month_expenses": month_expenses,
-            "net_profit": net_profit,
+            "month_orders":
+                month_orders,
 
-            "top_customers": top_customers,
-            "top_products": top_products,
+            "year_orders":
+                year_orders,
 
-            "monthly_sales": list(monthly_sales),
-            "chart_labels": chart_labels,
-            "chart_values": chart_values,
-            }
-   
-          )
+            "total_sales":
+                total_sales,
 
+            "today_sales":
+                today_sales,
+
+            "month_sales":
+                month_sales,
+
+            "year_sales":
+                year_sales,
+
+            "total_expenses":
+                total_expenses,
+
+            "month_expenses":
+                month_expenses,
+
+            "net_profit":
+                net_profit,
+
+            "top_customers":
+                top_customers,
+
+            "top_products":
+                top_products,
+
+            "monthly_sales":
+                list(monthly_sales),
+
+            "chart_labels":
+                chart_labels,
+
+            "chart_values":
+                chart_values,
+        }
+    )
 
 
 # ==================================================
 # SETTINGS
 # ==================================================
+
 @admin_required
 def settings_view(request):
 
     settings_obj, created = SiteSettings.objects.get_or_create(
         id=1
     )
-
 
     if request.method == "POST":
 
@@ -1110,30 +1037,20 @@ def settings_view(request):
             instance=settings_obj
         )
 
-
         social_formset = SocialLinkFormSet(
             request.POST,
+            request.FILES,
             queryset=SocialLink.objects.all()
         )
 
-
-        if form.is_valid() and social_formset.is_valid():
+        if (
+            form.is_valid()
+            and social_formset.is_valid()
+        ):
 
             form.save()
 
-
-            social_links = social_formset.save(
-                commit=False
-            )
-
-
-            for link in social_links:
-                link.save()
-
-
-            for deleted in social_formset.deleted_objects:
-                deleted.delete()
-
+            social_formset.save()
 
             ActivityLog.objects.create(
                 user=request.user,
@@ -1141,18 +1058,17 @@ def settings_view(request):
                 description="تم تحديث إعدادات الموقع ومواقع التواصل",
                 ip_address=request.META.get(
                     "REMOTE_ADDR"
-                ),
+                )
             )
-
 
             messages.success(
                 request,
                 "تم حفظ الإعدادات."
             )
 
-
-            return redirect("dashboard:dashboard_settings")
-
+            return redirect(
+                "dashboard:dashboard_settings"
+            )
 
     else:
 
@@ -1160,12 +1076,9 @@ def settings_view(request):
             instance=settings_obj
         )
 
-
         social_formset = SocialLinkFormSet(
             queryset=SocialLink.objects.all()
         )
-
-
 
     return render(
         request,
@@ -1188,7 +1101,6 @@ def custom_requests_list(request):
         "-id"
     )
 
-
     return render(
         request,
         "dashboard/custom_requests.html",
@@ -1198,7 +1110,55 @@ def custom_requests_list(request):
     )
 
 
+# ==================================================
+# CUSTOM REQUEST UPDATE
+# ==================================================
 
+@admin_required
+def custom_request_update(request, request_id):
+
+    custom_request = get_object_or_404(
+        CustomRequest,
+        id=request_id
+    )
+
+    if request.method == "POST":
+
+        custom_request.status = request.POST.get(
+            "status"
+        )
+
+        custom_request.save()
+
+        messages.success(
+            request,
+            "تم تحديث حالة الطلب."
+        )
+
+    return redirect(
+        "dashboard:dashboard_custom_requests"
+    )
+
+
+# ==================================================
+# CUSTOM REQUEST DETAIL
+# ==================================================
+
+@admin_required
+def custom_request_detail(request, request_id):
+
+    custom_request = get_object_or_404(
+        CustomRequest,
+        id=request_id
+    )
+
+    return render(
+        request,
+        "dashboard/custom_request_detail.html",
+        {
+            "custom_request": custom_request
+        }
+    )
 
 
 # ==================================================
@@ -1213,23 +1173,18 @@ def custom_request_delete(request, request_id):
         id=request_id
     )
 
-
     if request.method == "POST":
 
         custom_request.delete()
-
 
         messages.success(
             request,
             "تم حذف الطلب."
         )
 
-
         return redirect(
-            "dashboard_custom_requests"
+            "dashboard:dashboard_custom_requests"
         )
-
-
 
     return render(
         request,
@@ -1238,55 +1193,90 @@ def custom_request_delete(request, request_id):
             "custom_request": custom_request
         }
     )
-    # ==================================================
+
+
+# ==================================================
 # MESSAGES
 # ==================================================
 
 @admin_required
 def messages_list(request):
 
+    messages_list = ContactMessage.objects.all().order_by(
+        "-created_at"
+    )
+
     return render(
         request,
         "dashboard/messages.html",
         {
-            "messages_list": []
+            "messages_list": messages_list
         }
     )
 
 
-
-
+# ==================================================
+# MESSAGE DETAIL
+# ==================================================
 
 @admin_required
 def message_detail(request, message_id):
+
+    message = get_object_or_404(
+        ContactMessage,
+        id=message_id
+    )
+
+    # عند فتح الرسالة تصبح مقروءة
+    if not message.is_read:
+
+        message.is_read = True
+
+        message.save(
+            update_fields=["is_read"]
+        )
 
     return render(
         request,
         "dashboard/message_detail.html",
         {
-            "message": None
+            "message": message
         }
     )
 
 
-
-
+# ==================================================
+# DELETE MESSAGE
+# ==================================================
 
 @admin_required
 def message_delete(request, message_id):
 
-    messages.success(
+    message = get_object_or_404(
+        ContactMessage,
+        id=message_id
+    )
+
+    if request.method == "POST":
+
+        message.delete()
+
+        messages.success(
+            request,
+            "تم حذف الرسالة."
+        )
+
+        return redirect(
+            "dashboard:dashboard_messages"
+        )
+
+    return render(
         request,
-        "تم حذف الرسالة."
+        "dashboard/message_delete.html",
+        {
+            "message": message
+        }
     )
-
-
-    return redirect(
-        "dashboard_messages"
-    )
-
-
-
 
 
 # ==================================================
@@ -1296,12 +1286,11 @@ def message_delete(request, message_id):
 @admin_required
 def activity_logs(request):
 
-    logs = ActivityLog.objects.all().select_related(
+    logs = ActivityLog.objects.select_related(
         "user"
     ).order_by(
         "-created_at"
     )
-
 
     return render(
         request,
@@ -1319,15 +1308,20 @@ def activity_logs(request):
 @admin_required
 def expenses_list(request):
 
-    expenses = Expense.objects.all().order_by("-created_at")
+    expenses = Expense.objects.all().order_by(
+        "-created_at"
+    )
 
     # ==========================
     # SEARCH
     # ==========================
 
-    search = request.GET.get("search")
+    search = request.GET.get(
+        "search"
+    )
 
     if search:
+
         expenses = expenses.filter(
             title__icontains=search
         )
@@ -1336,9 +1330,12 @@ def expenses_list(request):
     # CATEGORY FILTER
     # ==========================
 
-    category = request.GET.get("category")
+    category = request.GET.get(
+        "category"
+    )
 
     if category:
+
         expenses = expenses.filter(
             category=category
         )
@@ -1372,16 +1369,32 @@ def expenses_list(request):
         request,
         "dashboard/expenses.html",
         {
-            "expenses": expenses,
-            "total_expenses": total_expenses,
-            "today_expenses": today_expenses,
-            "month_expenses": month_expenses,
-            "total_count": total_count,
-            "categories": Expense.CATEGORY_CHOICES,
-            "selected_category": category,
-            "search": search,
+            "expenses":
+                expenses,
+
+            "total_expenses":
+                total_expenses,
+
+            "today_expenses":
+                today_expenses,
+
+            "month_expenses":
+                month_expenses,
+
+            "total_count":
+                total_count,
+
+            "categories":
+                Expense.CATEGORY_CHOICES,
+
+            "selected_category":
+                category,
+
+            "search":
+                search,
         }
     )
+
 
 # ==================================================
 # CREATE EXPENSE
@@ -1408,42 +1421,39 @@ def expense_create(request):
             "description"
         )
 
-
         Expense.objects.create(
-
             title=title,
-
             amount=amount,
-
             category=category,
-
             description=description,
-
         )
 
+        ActivityLog.objects.create(
+            user=request.user,
+            action="create",
+            description=f"تم إضافة مصروف: {title}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            )
+        )
 
         messages.success(
             request,
             "تم إضافة المصروف بنجاح."
         )
 
-
         return redirect(
-            "dashboard_expenses"
+            "dashboard:dashboard_expenses"
         )
-
-
-    categories = Expense.CATEGORY_CHOICES
-
 
     return render(
         request,
         "dashboard/expense_create.html",
         {
-            "categories": categories
+            "categories":
+                Expense.CATEGORY_CHOICES
         }
     )
-
 
 
 # ==================================================
@@ -1458,7 +1468,6 @@ def expense_detail(request, expense_id):
         id=expense_id
     )
 
-
     return render(
         request,
         "dashboard/expense_detail.html",
@@ -1466,7 +1475,6 @@ def expense_detail(request, expense_id):
             "expense": expense
         }
     )
-
 
 
 # ==================================================
@@ -1480,7 +1488,6 @@ def expense_update(request, expense_id):
         Expense,
         id=expense_id
     )
-
 
     if request.method == "POST":
 
@@ -1500,30 +1507,35 @@ def expense_update(request, expense_id):
             "description"
         )
 
-
         expense.save()
 
+        ActivityLog.objects.create(
+            user=request.user,
+            action="update",
+            description=f"تم تعديل المصروف: {expense.title}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            )
+        )
 
         messages.success(
             request,
             "تم تعديل المصروف بنجاح."
         )
 
-
         return redirect(
-            "dashboard_expenses"
+            "dashboard:dashboard_expenses"
         )
-
 
     return render(
         request,
         "dashboard/expense_edit.html",
         {
             "expense": expense,
-            "categories": Expense.CATEGORY_CHOICES
+            "categories":
+                Expense.CATEGORY_CHOICES
         }
     )
-
 
 
 # ==================================================
@@ -1538,22 +1550,29 @@ def expense_delete(request, expense_id):
         id=expense_id
     )
 
-
     if request.method == "POST":
+
+        title = expense.title
 
         expense.delete()
 
+        ActivityLog.objects.create(
+            user=request.user,
+            action="delete",
+            description=f"تم حذف المصروف: {title}",
+            ip_address=request.META.get(
+                "REMOTE_ADDR"
+            )
+        )
 
         messages.success(
             request,
             "تم حذف المصروف بنجاح."
         )
 
-
         return redirect(
-            "dashboard_expenses"
+            "dashboard:dashboard_expenses"
         )
-
 
     return render(
         request,
@@ -1562,6 +1581,8 @@ def expense_delete(request, expense_id):
             "expense": expense
         }
     )
+
+
 # ==================================================
 # CUSTOMERS
 # ==================================================
@@ -1571,11 +1592,16 @@ def customers_list(request):
 
     customers = User.objects.filter(
         is_staff=False
-    ).order_by("-date_joined")
+    ).order_by(
+        "-date_joined"
+    )
 
-    search = request.GET.get("search")
+    search = request.GET.get(
+        "search"
+    )
 
     if search:
+
         customers = customers.filter(
             username__icontains=search
         )
@@ -1600,7 +1626,9 @@ def customer_detail(request, user_id):
 
     orders = Order.objects.filter(
         user=customer
-    ).order_by("-created_at")
+    ).order_by(
+        "-created_at"
+    )
 
     return render(
         request,
@@ -1610,3 +1638,4 @@ def customer_detail(request, user_id):
             "orders": orders,
         }
     )
+

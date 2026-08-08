@@ -1,145 +1,72 @@
 ﻿{% extends "base.html" %}
-{% load i18n %}
-
+{% load static %}
+{% load site_tags %}
 
 {% block title %}
-طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„
+{% translate_text "تسجيل الدخول | Verdant Legacy" "Connexion | Verdant Legacy" %}
 {% endblock %}
-
-
 
 {% block content %}
 
-
-<section class="min-h-screen bg-gray-50 flex items-center justify-center py-20">
-
-
-<div class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-lg">
-
-
-<h1 class="text-3xl font-bold text-green-900 text-center mb-8">
-
-طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„
-
-</h1>
-
-
-
-<form method="POST">
-
-{% csrf_token %}
-
-
-
-<div class="mb-5">
-
-
-<label class="block mb-2 text-gray-700 font-medium">
-
-ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ
-
-</label>
-
-
-<input
-
-type="email"
-
-name="email"
-
-placeholder="example@email.com"
-
-required
-
-class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
-
+<section 
+  class="min-h-screen bg-gray-50 flex items-center justify-center py-20"
+  dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"
 >
 
+  <div class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-lg">
 
-</div>
+    <h1 class="text-3xl font-bold text-green-900 text-center mb-8">
+      {% translate_text "تسجيل الدخول" "Connexion" %}
+    </h1>
+    <form method="POST" action="">
+      {% csrf_token %}
 
+      <div class="mb-5">
+        <label class="block mb-2 text-gray-700 font-medium">
+          {% translate_text "البريد الإلكتروني" "Adresse e-mail" %}
+        </label>
 
+        <input
+          type="email"
+          name="email"
+          placeholder="example@email.com"
+          required
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+        >
+      </div>
 
+      <div class="mb-5">
+        <label class="block mb-2 text-gray-700 font-medium">
+          {% translate_text "كلمة المرور" "Mot de passe" %}
+        </label>
 
-<div class="mb-5">
+        <input
+          type="password"
+          name="password"
+          placeholder="********"
+          required
+          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
+        >
+      </div>
 
+      <button
+        type="submit"
+        class="w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800 transition font-bold"
+      >
+        {% translate_text "تسجيل الدخول" "Se connecter" %}
+      </button>
 
-<label class="block mb-2 text-gray-700 font-medium">
+    </form>
 
-ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±
+    <p class="text-center mt-6 text-gray-600">
+      {% translate_text "ليس لديك حساب؟" "Vous n'avez pas de compte ?" %}
+      <a href="{% url 'accounts:register' %}" class="text-green-700 font-bold">
+        {% translate_text "إنشاء حساب" "Créer un compte" %}
+      </a>
+    </p>
 
-</label>
-
-
-<input
-
-type="password"
-
-name="password"
-
-placeholder="********"
-
-required
-
-class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-600"
-
->
-
-
-</div>
-
-
-
-
-
-<button
-
-type="submit"
-
-class="w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800 transition font-bold"
-
->
-
-طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„
-
-</button>
-
-
-
-</form>
-
-
-
-
-
-<p class="text-center mt-6 text-gray-600">
-
-
-ظ„ظٹط³ ظ„ط¯ظٹظƒ ط­ط³ط§ط¨طں
-
-
-<a
-
-href="{% url 'accounts:register' %}"
-
-class="text-green-700 font-bold"
-
->
-
-ط¥ظ†ط´ط§ط، ط­ط³ط§ط¨
-
-</a>
-
-
-</p>
-
-
-
-</div>
-
+  </div>
 
 </section>
-
-
 
 {% endblock %}

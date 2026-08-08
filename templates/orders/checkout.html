@@ -1,31 +1,60 @@
-{% extends "base.html" %}
-
+﻿{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% load site_tags %}
 
 {% block title %}
-إتمام الطلب | Verdant Legacy
+{% translate_text "إتمام الطلب" "Finaliser la commande" %} | Verdant Legacy
 {% endblock %}
-
 
 
 {% block content %}
 
-<section class="py-16 bg-[#f8f7f3]" dir="rtl">
-
+<section 
+class="py-20 bg-[#f7f8f3]"
+dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
 <div class="max-w-7xl mx-auto px-6">
 
 
-<div class="grid lg:grid-cols-3 gap-10">
+<div class="grid lg:grid-cols-3 gap-10 items-start">
 
 
-<!-- FORM -->
 
-<div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-8">
+<!-- ========================= -->
+<!-- ORDER FORM -->
+<!-- ========================= -->
 
 
-<h1 class="text-4xl font-bold text-[#12372a] mb-8">
-إتمام الطلب 🌿
+<div class="lg:col-span-2 bg-white rounded-[32px] shadow-xl p-8">
+
+
+<div class="flex items-center gap-4 mb-10">
+
+<div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-3xl">
+🌿
+</div>
+
+
+<div>
+
+<h1 class="text-4xl font-black text-[#12372a]">
+
+{% translate_text "إتمام الطلب" "Finaliser la commande" %}
+
 </h1>
+
+
+<p class="text-gray-500 mt-2">
+
+{% translate_text "أدخل معلوماتك لإتمام عملية الشراء" "Entrez vos informations pour finaliser votre achat" %}
+
+</p>
+
+
+</div>
+
+</div>
 
 
 
@@ -35,22 +64,47 @@
 
 
 
+<!-- CUSTOMER INFO -->
+
+
+<div class="mb-10">
+
+
+<h2 class="text-xl font-bold text-[#12372a] mb-5">
+
+{% translate_text "معلومات العميل" "Informations client" %}
+
+</h2>
+
+
+
 <div class="grid md:grid-cols-2 gap-6">
 
 
+
 <div>
 
-<label class="font-bold">
-الاسم الكامل
+<label class="block font-bold mb-2">
+
+{% translate_text "الاسم الكامل" "Nom complet" %}
+
 </label>
 
+
 <input
+
 type="text"
+
 name="customer_name"
+
 required
-class="w-full mt-2 border rounded-xl px-4 py-3"
-placeholder="أدخل اسمك"
+
+class="w-full rounded-2xl border-gray-200 focus:border-green-700 focus:ring-green-700 px-5 py-4"
+
+placeholder="{% translate_text 'أدخل اسمك الكامل' 'Entrez votre nom complet' %}"
+
 >
+
 
 </div>
 
@@ -59,54 +113,100 @@ placeholder="أدخل اسمك"
 
 <div>
 
-<label class="font-bold">
-رقم الهاتف
+<label class="block font-bold mb-2">
+
+{% translate_text "رقم الهاتف" "Numéro de téléphone" %}
+
 </label>
+
 
 <input
+
 type="text"
+
 name="phone"
+
 required
-class="w-full mt-2 border rounded-xl px-4 py-3"
+
+class="w-full rounded-2xl border-gray-200 focus:border-green-700 focus:ring-green-700 px-5 py-4"
+
 placeholder="05xxxxxxxx"
+
 >
 
-</div>
-
 
 </div>
 
 
+</div>
+
+
+</div>
+<!-- ========================= -->
+<!-- ADDRESS INFO -->
+<!-- ========================= -->
+
+
+<div class="mb-10">
+
+
+<h2 class="text-xl font-bold text-[#12372a] mb-5">
+
+{% translate_text "معلومات التوصيل" "Informations de livraison" %}
+
+</h2>
 
 
 
-<div class="grid md:grid-cols-2 gap-6 mt-6">
+
+<div class="grid md:grid-cols-2 gap-6">
+
 
 
 <div>
 
-<label class="font-bold">
-الولاية
+<label class="block font-bold mb-2">
+
+{% translate_text "الولاية" "Wilaya" %}
+
 </label>
+
 
 
 <select
+
 name="wilaya"
+
 id="wilaya"
+
 required
-class="w-full mt-2 border rounded-xl px-4 py-3">
+
+class="w-full rounded-2xl border-gray-200 px-5 py-4 bg-white cursor-pointer focus:border-green-700 focus:ring-green-700"
+
+>
 
 
 <option value="">
-اختر الولاية
+
+{% translate_text "اختر الولاية" "Choisissez la wilaya" %}
+
 </option>
+
 
 
 {% for wilaya in wilayas %}
 
-<option value="{{wilaya.id}}">
-{{wilaya.name}}
+
+<option value="{{ wilaya.id }}">
+
+{% if LANGUAGE_CODE == "ar" %}
+    {{ wilaya.name_ar }}
+{% else %}
+    {{ wilaya.name_fr }}
+{% endif %}
+
 </option>
+
 
 {% endfor %}
 
@@ -120,34 +220,49 @@ class="w-full mt-2 border rounded-xl px-4 py-3">
 
 
 
+
+
 <div>
 
-<label class="font-bold">
-البلدية
+
+<label class="block font-bold mb-2">
+
+{% translate_text "البلدية" "Commune" %}
+
 </label>
 
 
+
+
 <select
+
 name="commune"
+
 id="commune"
+
 required
-class="w-full mt-2 border rounded-xl px-4 py-3">
+
+class="w-full rounded-2xl border-gray-200 px-5 py-4 bg-white cursor-pointer focus:border-green-700 focus:ring-green-700"
+
+>
 
 
 <option value="">
-اختر البلدية
+
+{% translate_text "اختر البلدية" "Choisissez la commune" %}
+
 </option>
 
 
 </select>
 
 
-</div>
-
-
 
 </div>
 
+
+
+</div>
 
 
 
@@ -157,17 +272,26 @@ class="w-full mt-2 border rounded-xl px-4 py-3">
 <div class="mt-6">
 
 
-<label class="font-bold">
-العنوان بالتفصيل
+<label class="block font-bold mb-2">
+
+{% translate_text "العنوان بالتفصيل" "Adresse détaillée" %}
+
 </label>
 
 
+
 <textarea
+
 name="address"
+
 rows="3"
-class="w-full mt-2 border rounded-xl px-4 py-3"
-placeholder="الحي، الشارع..."
+
+class="w-full rounded-2xl border-gray-200 px-5 py-4 focus:border-green-700 focus:ring-green-700"
+
+placeholder="{% translate_text 'الحي، الشارع...' 'Quartier, rue...' %}"
+
 ></textarea>
+
 
 
 </div>
@@ -176,22 +300,33 @@ placeholder="الحي، الشارع..."
 
 
 
-
-
 <div class="mt-6">
 
 
-<label class="font-bold">
-ملاحظات
+<label class="block font-bold mb-2">
+
+{% translate_text "ملاحظات" "Remarques" %}
+
 </label>
 
 
+
 <textarea
+
 name="notes"
+
 rows="3"
-class="w-full mt-2 border rounded-xl px-4 py-3"
-placeholder="أي ملاحظات إضافية"
+
+class="w-full rounded-2xl border-gray-200 px-5 py-4 focus:border-green-700 focus:ring-green-700"
+
+placeholder="{% translate_text 'أي ملاحظات إضافية' 'Toute remarque supplémentaire' %}"
+
 ></textarea>
+
+
+
+</div>
+
 
 
 </div>
@@ -204,14 +339,15 @@ placeholder="أي ملاحظات إضافية"
 
 <button
 
-class="mt-8 bg-[#12372a] hover:bg-green-700 text-white px-10 py-4 rounded-xl font-bold text-lg transition"
+class="w-full bg-[#12372a] hover:bg-green-700 text-white py-5 rounded-2xl font-bold text-lg transition shadow-lg hover:shadow-xl"
 
 >
 
-تأكيد الطلب
+
+🌿 {% translate_text "تأكيد الطلب" "Confirmer la commande" %}
+
 
 </button>
-
 
 
 
@@ -219,68 +355,156 @@ class="mt-8 bg-[#12372a] hover:bg-green-700 text-white px-10 py-4 rounded-xl fon
 
 
 </div>
+<!-- ========================= -->
+<!-- ORDER SUMMARY -->
+<!-- ========================= -->
+
+
+<div class="bg-[#12372a] text-white rounded-[32px] shadow-xl p-8 sticky top-24">
 
 
 
+<div class="flex items-center gap-4 mb-8">
 
 
 
+<div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-3xl">
 
-<!-- SUMMARY -->
+🛒
+
+</div>
 
 
-<div class="bg-[#12372a] text-white rounded-3xl p-8 h-fit">
+
+<div>
 
 
-<h2 class="text-3xl font-bold mb-8">
-ملخص الطلب
+<h2 class="text-3xl font-black">
+
+{% translate_text "ملخص الطلب" "Résumé de la commande" %}
+
 </h2>
 
+
+
+<p class="text-green-200 mt-1">
+
+{% translate_text "راجع المنتجات قبل التأكيد" "Vérifiez les produits avant confirmation" %}
+
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="space-y-4">
 
 
 
 {% for item in items %}
 
 
-<div class="flex justify-between border-b border-white/20 py-4">
+
+<div class="bg-white/10 rounded-2xl p-4 flex justify-between items-center">
 
 
-<span>
 
-{{item.product.name_ar}}
-
-× {{item.quantity}}
-
-</span>
+<div>
 
 
-<span>
 
-{{item.total_price}} دج
+<h3 class="font-bold">
 
-</span>
+
+{% if LANGUAGE_CODE == "ar" %}
+
+{{ item.product.name_ar }}
+
+{% else %}
+
+{{ item.product.name_fr }}
+
+{% endif %}
+
+
+</h3>
+
+
+
+
+<p class="text-green-200 text-sm mt-1">
+
+× {{ item.quantity }}
+
+{% translate_text "قطعة" "pièce(s)" %}
+
+</p>
+
 
 
 </div>
+
+
+
+
+<div class="font-bold">
+
+{{ item.total_price }} دج
+
+</div>
+
+
+
+</div>
+
 
 
 {% endfor %}
 
 
 
+</div>
 
 
 
-<div class="mt-8 text-2xl font-bold">
 
 
-المجموع:
+
+
+<div class="border-t border-white/20 mt-8 pt-6">
+
+
+
+<div class="flex justify-between items-center text-2xl font-black">
+
+
+
+<span>
+
+{% translate_text "المجموع" "Total" %}
+
+</span>
+
+
 
 <span class="text-green-300">
 
-{{total}} دج
+{{ total }} دج
 
 </span>
+
+
+
+</div>
+
 
 
 </div>
@@ -317,61 +541,92 @@ wilayaSelect.addEventListener(
 function(){
 
 
+
 let wilayaId = this.value;
 
 
 
-communeSelect.innerHTML = 
-`
-<option>
-جاري التحميل...
+
+communeSelect.innerHTML = `
+
+<option value="">
+
+{% translate_text "جاري التحميل..." "Chargement..." %}
+
 </option>
+
 `;
+
 
 
 
 fetch(
+
 `/orders/get-communes/?wilaya=${wilayaId}`
+
 )
 
+
+
 .then(response => response.json())
+
+
 
 .then(data => {
 
 
-communeSelect.innerHTML =
-`
+
+communeSelect.innerHTML = `
+
 <option value="">
-اختر البلدية
+
+{% translate_text "اختر البلدية" "Choisissez la commune" %}
+
 </option>
+
 `;
+
 
 
 
 data.forEach(function(commune){
 
 
+
 let option = document.createElement("option");
+
 
 
 option.value = commune.id;
 
-option.textContent = commune.name;
+
+
+option.textContent = 
+    "{% if LANGUAGE_CODE == 'ar' %}" +
+    commune.name_ar +
+    "{% else %}" +
+    commune.name_fr +
+    "{% endif %}";
+
 
 
 communeSelect.appendChild(option);
 
 
+
 });
 
 
+
 });
+
 
 
 });
 
 
 </script>
+
 
 
 

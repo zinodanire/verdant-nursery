@@ -1,129 +1,86 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
-
+{% load i18n %}
 
 {% block content %}
 
 <div class="p-6">
 
+    <!-- Title Header -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-green-700"></i>
+            سجل النشاطات
+        </h1>
+        <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full font-medium">
+            تتبع تحركات المستخدمين
+        </span>
+    </div>
 
-<h1 class="text-2xl font-bold mb-6">
-سجل النشاط
-</h1>
+    <!-- Activity Log Table -->
+    <div class="bg-white rounded-xl shadow-xs border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-100 text-gray-700 text-xs font-semibold uppercase tracking-wider">
+                        <th class="p-4">المستخدم</th>
+                        <th class="p-4">العملية</th>
+                        <th class="p-4">التفاصيل</th>
+                        <th class="p-4">عنوان IP</th>
+                        <th class="p-4">التاريخ والوقت</th>
+                    </tr>
+                </thead>
 
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    {% for log in logs %}
+                        <tr class="hover:bg-gray-50/80 transition">
+                            <!-- User -->
+                            <td class="p-4 font-medium text-gray-900 whitespace-nowrap">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-green-50 text-green-700 flex items-center justify-center font-bold text-xs">
+                                        {{ log.user.username|first|upper|default:"U" }}
+                                    </div>
+                                    <span>{{ log.user|default:"زائر" }}</span>
+                                </div>
+                            </td>
 
-<div class="overflow-x-auto">
+                            <!-- Action -->
+                            <td class="p-4 whitespace-nowrap">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-50 text-green-700 border border-green-100">
+                                    {{ log.get_action_display }}
+                                </span>
+                            </td>
 
+                            <!-- Description -->
+                            <td class="p-4 text-gray-600 max-w-md truncate">
+                                {{ log.description|default:"—" }}
+                            </td>
 
-<table class="w-full border">
+                            <!-- IP Address -->
+                            <td class="p-4 text-gray-500 font-mono text-xs whitespace-nowrap">
+                                {{ log.ip_address|default:"—" }}
+                            </td>
 
-
-<thead>
-
-<tr class="bg-gray-100">
-
-<th class="p-3 border">
-المستخدم
-</th>
-
-
-<th class="p-3 border">
-العملية
-</th>
-
-
-<th class="p-3 border">
-التفاصيل
-</th>
-
-
-<th class="p-3 border">
-IP
-</th>
-
-
-<th class="p-3 border">
-التاريخ
-</th>
-
-</tr>
-
-</thead>
-
-
-
-<tbody>
-
-
-{% for log in logs %}
-
-<tr>
-
-
-<td class="p-3 border">
-
-{{ log.user }}
-
-</td>
-
-
-<td class="p-3 border">
-
-{{ log.get_action_display }}
-
-</td>
-
-
-<td class="p-3 border">
-
-{{ log.description }}
-
-</td>
-
-
-<td class="p-3 border">
-
-{{ log.ip_address }}
-
-</td>
-
-
-<td class="p-3 border">
-
-{{ log.created_at }}
-
-</td>
-
-
-</tr>
-
-
-{% empty %}
-
-<tr>
-
-<td colspan="5" class="p-4 text-center">
-
-لا يوجد نشاط
-
-</td>
-
-</tr>
-
-
-{% endfor %}
-
-
-</tbody>
-
-
-</table>
-
+                            <!-- Date/Time -->
+                            <td class="p-4 text-gray-500 text-xs whitespace-nowrap">
+                                {{ log.created_at|date:"Y-m-d H:i" }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="p-10 text-center text-gray-500">
+                                <div class="flex flex-col items-center justify-center gap-2">
+                                    <i class="fa-solid fa-list-check text-3xl text-gray-300"></i>
+                                    <p class="font-medium">لا يوجد أي نشاط مسجل حالياً</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
-
-
-</div>
-
 
 {% endblock %}

@@ -1,12 +1,16 @@
 ﻿{% extends "base.html" %}
+{% load site_tags %}
 
 {% block title %}
-تم استلام الطلب | Verdant Legacy
+{% translate_text "تم استلام الطلب" "Commande reçue" %} | Verdant Legacy
 {% endblock %}
 
 {% block content %}
 
-<section class="py-24 bg-gray-50 min-h-screen flex items-center">
+<section
+class="py-24 bg-gray-50 min-h-screen flex items-center"
+dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"
+>
 
 <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-12 text-center">
 
@@ -16,14 +20,17 @@
 
 <h1 class="text-4xl font-bold text-green-700 mb-6">
 
-تم استلام طلبك بنجاح
+{% translate_text "تم استلام طلبك بنجاح" "Votre commande a été reçue avec succès" %}
 
 </h1>
 
 <p class="text-gray-600 text-lg leading-8">
 
-شكراً لثقتك بنا.
-سيتم مراجعة الطلب والتواصل معك في أقرب وقت.
+<p class="text-gray-600 text-lg leading-8">
+    {% translate_text "شكراً لثقتك بنا." "Merci pour votre confiance." %}
+    <br>
+    {% translate_text "سيتم مراجعة الطلب والتواصل معك في أقرب وقت." "Votre commande sera examinée et nous vous contacterons dans les plus brefs délais." %}
+</p>
 
 </p>
 
@@ -31,7 +38,7 @@
 
 <p class="text-lg">
 
-رقم الطلب
+{% translate_text "رقم الطلب" "Numéro de commande" %}
 
 </p>
 
@@ -47,10 +54,10 @@
 
 <a
 href="/"
-class="bg-green-700 hover:bg-green-800 text-white px-8 py-4 rounded-xl inline-block"
+class="bg-green-700 hover:bg-green-800 text-white px-8 py-4 rounded-xl inline-block rounded-xl transition duration-300"
 >
 
-العودة للرئيسية
+{% translate_text "العودة للرئيسية" "Retour à l'accueil" %}
 
 </a>
 

@@ -1,23 +1,27 @@
 from django.db import models
 from django.conf import settings
 import uuid
-
-
-
 # ==================================================
 # WILAYA
 # ==================================================
 
 class Wilaya(models.Model):
 
-    name = models.CharField(
-        max_length=100
+    name_ar = models.CharField(
+        max_length=100,
+        default=""
+    )
+
+    name_fr = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        default=""
     )
 
 
     def __str__(self):
-        return self.name
-
+        return self.name_ar
 
 
 
@@ -28,29 +32,28 @@ class Wilaya(models.Model):
 class Commune(models.Model):
 
     wilaya = models.ForeignKey(
-
         Wilaya,
-
         on_delete=models.CASCADE,
-
         related_name="communes"
-
     )
 
 
-    name = models.CharField(
+    name_ar = models.CharField(
+        max_length=100,
+        default=""
+    )
 
-        max_length=100
 
+    name_fr = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        default=""
     )
 
 
     def __str__(self):
-
-        return self.name
-
-
-
+        return self.name_ar
 
 
 

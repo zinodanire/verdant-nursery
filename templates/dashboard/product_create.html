@@ -1,594 +1,476 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}
+{% if edit %}تعديل المنتج{% else %}إضافة منتج جديد{% endif %}
+{% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto py-10 px-6">
+<div class="max-w-7xl mx-auto py-10 px-4 md:px-6" dir="rtl">
 
     <!-- Header -->
-
-    <div class="flex justify-between items-center mb-10">
-
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
         <div>
-
-            <h1 class="text-4xl font-bold text-[#0f5132]">
-
-                🌱 {% if edit %}تعديل المنتج{% else %}إضافة منتج جديد{% endif %}
-
+            <h1 class="text-3xl md:text-4xl font-bold text-[#0f5132] flex items-center gap-3">
+                <i class="fas fa-[#0f5132] fa-seedling text-green-700"></i>
+                <span>{% if edit %}تعديل المنتج{% else %}إضافة منتج جديد{% endif %}</span>
             </h1>
 
             <p class="text-gray-500 mt-2">
-
                 قم بإدخال جميع بيانات الشجرة ليظهر المنتج بشكل احترافي داخل المتجر.
-
             </p>
-
         </div>
 
-        <a href="{% url 'dashboard_products' %}"
-           class="bg-gray-100 hover:bg-gray-200 px-6 py-3 rounded-xl">
-
-            رجوع
-
+        <a href="{% url 'dashboard:dashboard_products' %}"
+           class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+            <i class="fas fa-arrow-right"></i>
+            <span>رجوع</span>
         </a>
-
     </div>
 
 
-<form method="POST"
-      enctype="multipart/form-data"
-      class="space-y-8">
-
-{% csrf_token %}
-
-
-
-<!-- ================= BASIC ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-<h2 class="text-2xl font-bold text-green-800 mb-8">
-
-📦 المعلومات الأساسية
-
-</h2>
-
-<div class="grid lg:grid-cols-2 gap-6">
-
-<div>
-
-<label class="font-semibold mb-2 block">
-الفئة
-</label>
-
-{{ form.category }}
-
-</div>
-
-<div>
-
-<label class="font-semibold mb-2 block">
-السعر
-</label>
-
-{{ form.price }}
-
-</div>
-
-<div>
-
-<label class="font-semibold mb-2 block">
-الاسم بالعربية
-</label>
-
-{{ form.name_ar }}
-
-</div>
-
-<div>
-
-<label class="font-semibold mb-2 block">
-الاسم بالفرنسية
-</label>
-
-{{ form.name_fr }}
-
-</div>
-
-<div class="lg:col-span-2">
-
-<label class="font-semibold mb-2 block">
-الوصف بالعربية
-</label>
-
-{{ form.description_ar }}
-
-</div>
-
-<div class="lg:col-span-2">
-
-<label class="font-semibold mb-2 block">
-الوصف بالفرنسية
-</label>
-
-{{ form.description_fr }}
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- ================= IMAGE ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-<h2 class="text-2xl font-bold text-green-800 mb-8">
-
-🖼 صورة المنتج
-
-</h2>
-
-<div class="grid lg:grid-cols-2 gap-10 items-center">
-
-<div>
-
-{{ form.image }}
-
-</div>
-
-<div>
-
-<img
-id="preview"
-src="https://via.placeholder.com/500x400?text=Preview"
-class="rounded-2xl shadow w-full h-80 object-cover">
-
-</div>
-
-</div>
-
-</div>
-<!-- ================= PRODUCT VIDEO ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-<h2 class="text-2xl font-bold text-green-800 mb-8">
-
-🎥 فيديو المنتج
-
-</h2>
-
-{{ video_form.video }}
-
-</div>
-<!-- ================= PRODUCT GALLERY ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-<h2 class="text-2xl font-bold text-green-800 mb-8">
-
-🖼 معرض الصور
-
-</h2>
-
-{{ image_formset.management_form }}
-
-<div class="grid lg:grid-cols-2 gap-6">
-
-{% for image_form in image_formset %}
-
-<div class="border rounded-xl p-5">
-
-<label class="block mb-2 font-semibold">
-
-الصورة {{ forloop.counter }}
-
-</label>
-
-{{ image_form.image }}
-
-<label class="block mt-4 mb-2">
-
-ترتيب الصورة
-
-</label>
-
-{{ image_form.order }}
-
-{% if image_form.instance.pk %}
-
-<div class="mt-3">
-
-{{ image_form.DELETE }}
-
-<label>حذف الصورة</label>
-
-</div>
-
-{% endif %}
-
-</div>
-
-{% endfor %}
-
-</div>
-
-</div>
-<!-- ================= TREE INFORMATION ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-    <h2 class="text-2xl font-bold text-green-800 mb-8">
-
-        🌳 معلومات الشجرة
-
-    </h2>
-
-    <div class="grid lg:grid-cols-2 gap-6">
-
-        <div>
-
-            <label class="font-semibold block mb-2">
-                عمر الشجرة
-            </label>
-
-            {{ form.age }}
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="space-y-8">
+
+        {% csrf_token %}
+
+
+        <!-- ================= BASIC ================= -->
+
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
+
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-box text-green-700"></i>
+                <span>المعلومات الأساسية</span>
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+
+                <div>
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        الفئة
+                    </label>
+                    {{ form.category }}
+                </div>
+
+                <div>
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        السعر
+                    </label>
+                    {{ form.price }}
+                </div>
+
+                <div>
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        الاسم بالعربية
+                    </label>
+                    {{ form.name_ar }}
+                </div>
+
+                <div>
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        الاسم بالفرنسية
+                    </label>
+                    {{ form.name_fr }}
+                </div>
+
+                <div class="lg:col-span-2">
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        الوصف بالعربية
+                    </label>
+                    {{ form.description_ar }}
+                </div>
+
+                <div class="lg:col-span-2">
+                    <label class="font-semibold mb-2 block text-gray-700">
+                        الوصف بالفرنسية
+                    </label>
+                    {{ form.description_fr }}
+                </div>
+
+            </div>
 
         </div>
 
 
-        <div>
+        <!-- ================= IMAGE ================= -->
 
-            <label class="font-semibold block mb-2">
-                الارتفاع
-            </label>
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
 
-            {{ form.height }}
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-image text-green-700"></i>
+                <span>صورة المنتج الرئيسية</span>
+            </h2>
 
-        </div>
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
 
+                <div>
+                    {{ form.image }}
+                </div>
 
-        <div>
+                <div>
+                    <img
+                        id="preview"
+                        src="{% if form.instance.image %}{{ form.instance.image.url }}{% else %}https://via.placeholder.com/500x400?text=معاينة+الصورة{% endif %}"
+                        class="rounded-2xl shadow w-full h-80 object-cover border border-gray-200">
+                </div>
 
-            <label class="font-semibold block mb-2">
-                المنشأ
-            </label>
-
-            {{ form.origin }}
-
-        </div>
-
-
-        <div>
-
-            <label class="font-semibold block mb-2">
-                نوع التربة
-            </label>
-
-            {{ form.soil_type }}
+            </div>
 
         </div>
 
 
-        <div>
+        <!-- ================= PRODUCT VIDEO ================= -->
 
-            <label class="font-semibold block mb-2">
-                المناخ المناسب
-            </label>
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
 
-            {{ form.climate }}
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-video text-green-700"></i>
+                <span>فيديو المنتج</span>
+            </h2>
 
-        </div>
-
-
-        <div>
-
-            <label class="font-semibold block mb-2">
-                الإضاءة
-            </label>
-
-            {{ form.light }}
+            {{ video_form.video }}
 
         </div>
 
 
-        <div>
+        <!-- ================= PRODUCT GALLERY ================= -->
 
-            <label class="font-semibold block mb-2">
-                الري
-            </label>
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
 
-            {{ form.watering }}
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-images text-green-700"></i>
+                <span>معرض الصور</span>
+            </h2>
 
-        </div>
+            {{ image_formset.management_form }}
 
+            <div class="grid lg:grid-cols-2 gap-6">
 
-        <div>
+                {% for image_form in image_formset %}
 
-            <label class="font-semibold block mb-2">
-                المنطقة المناسبة
-            </label>
+                    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50">
 
-            {{ form.region }}
+                        <label class="block mb-2 font-semibold text-gray-700">
+                            الصورة {{ forloop.counter }}
+                        </label>
 
-        </div>
+                        {{ image_form.image }}
 
+                        <label class="block mt-4 mb-2 font-semibold text-gray-700">
+                            ترتيب الصورة
+                        </label>
 
-        <div>
+                        {{ image_form.order }}
 
-            <label class="font-semibold block mb-2">
-                موسم الزراعة
-            </label>
+                        {% if image_form.instance.pk %}
 
-            {{ form.planting_season }}
+                            <div class="mt-4 flex items-center gap-2 text-red-600 font-semibold">
+                                {{ image_form.DELETE }}
+                                <label for="{{ image_form.DELETE.id_for_label }}">حذف الصورة</label>
+                            </div>
 
-        </div>
+                        {% endif %}
 
+                    </div>
 
-        <div>
+                {% endfor %}
 
-            <label class="font-semibold block mb-2">
-                سرعة النمو
-            </label>
-
-            {{ form.growth_rate }}
-
-        </div>
-
-
-        <div>
-
-            <label class="font-semibold block mb-2">
-                الاستخدام
-            </label>
-
-            {{ form.usage }}
+            </div>
 
         </div>
 
 
-        <div>
+        <!-- ================= TREE INFORMATION ================= -->
 
-            <label class="font-semibold block mb-2">
-                اللون
-            </label>
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
 
-            {{ form.color }}
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-tree text-green-700"></i>
+                <span>معلومات الشجرة</span>
+            </h2>
 
-        </div>
+            <div class="grid lg:grid-cols-2 gap-6">
 
-    </div>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        عمر الشجرة
+                    </label>
+                    {{ form.age }}
+                </div>
 
-</div>
-<!-- ================= PRODUCT FEATURES ================= -->
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الارتفاع
+                    </label>
+                    {{ form.height }}
+                </div>
 
-<div class="bg-white rounded-3xl shadow-lg p-8">
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        المنشأة
+                    </label>
+                    {{ form.origin }}
+                </div>
 
-    <h2 class="text-2xl font-bold text-green-800 mb-8">
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        نوع التربة
+                    </label>
+                    {{ form.soil_type }}
+                </div>
 
-        ⭐ خصائص المنتج
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        المناخ المناسب
+                    </label>
+                    {{ form.climate }}
+                </div>
 
-    </h2>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الإضاءة
+                    </label>
+                    {{ form.light }}
+                </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الري
+                    </label>
+                    {{ form.watering }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.is_featured }}
-            <span>منتج مميز</span>
-        </label>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        المنطقة المناسبة
+                    </label>
+                    {{ form.region }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.is_new }}
-            <span>منتج جديد</span>
-        </label>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        موسم الزراعة
+                    </label>
+                    {{ form.planting_season }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.best_seller }}
-            <span>الأكثر مبيعًا</span>
-        </label>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        سرعة النمو
+                    </label>
+                    {{ form.growth_rate }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.evergreen }}
-            <span>دائم الخضرة</span>
-        </label>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الاستخدام
+                    </label>
+                    {{ form.usage }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.fruiting }}
-            <span>مثمر</span>
-        </label>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        اللون
+                    </label>
+                    {{ form.color }}
+                </div>
 
-        <label class="flex items-center gap-3 cursor-pointer">
-            {{ form.fragrance }}
-            <span>عطري</span>
-        </label>
-
-    </div>
-
-</div>
-
-<!-- ================= BULK PRICES ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-<h2 class="text-2xl font-bold text-green-800 mb-8">
-
-💰 أسعار الجملة
-
-</h2>
-
-{{ bulk_formset.management_form }}
-
-{% for bulk in bulk_formset %}
-
-<div class="grid lg:grid-cols-4 gap-4 border-b py-5">
-
-<div>
-
-<label>من</label>
-
-{{ bulk.min_quantity }}
-
-</div>
-
-<div>
-
-<label>إلى</label>
-
-{{ bulk.max_quantity }}
-
-</div>
-
-<div>
-
-<label>السعر</label>
-
-{{ bulk.price }}
-
-</div>
-
-<div>
-
-{% if bulk.instance.pk %}
-
-<label>حذف</label>
-
-{{ bulk.DELETE }}
-
-{% endif %}
-
-</div>
-
-</div>
-
-{% endfor %}
-
-</div>
-
-<!-- ================= STOCK ================= -->
-
-<div class="bg-white rounded-3xl shadow-lg p-8">
-
-    <h2 class="text-2xl font-bold text-green-800 mb-8">
-
-        📦 معلومات المخزون
-
-    </h2>
-
-    <div class="grid lg:grid-cols-2 gap-6">
-
-        <div>
-
-            <label class="font-semibold block mb-2">
-                الكمية المتوفرة
-            </label>
-
-            {{ form.stock }}
+            </div>
 
         </div>
 
-        <div>
 
-            <label class="font-semibold block mb-2">
-                الحد الأدنى للطلب
-            </label>
+        <!-- ================= PRODUCT FEATURES ================= -->
 
-            {{ form.minimum_order_quantity }}
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
+
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-star text-green-700"></i>
+                <span>خصائص المنتج</span>
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.is_featured }}
+                    <span class="font-medium text-gray-800">منتج مميز</span>
+                </label>
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.is_new }}
+                    <span class="font-medium text-gray-800">منتج جديد</span>
+                </label>
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.best_seller }}
+                    <span class="font-medium text-gray-800">الأكثر مبيعاً</span>
+                </label>
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.evergreen }}
+                    <span class="font-medium text-gray-800">دائم الخضرة</span>
+                </label>
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.fruiting }}
+                    <span class="font-medium text-gray-800">مثمر</span>
+                </label>
+
+                <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition">
+                    {{ form.fragrance }}
+                    <span class="font-medium text-gray-800">عطري</span>
+                </label>
+
+            </div>
 
         </div>
 
-    </div>
 
-</div>
+        <!-- ================= BULK PRICES ================= -->
+
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
+
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-tags text-green-700"></i>
+                <span>أسعار الجملة</span>
+            </h2>
+
+            {{ bulk_formset.management_form }}
+
+            {% for bulk in bulk_formset %}
+
+                <div class="grid lg:grid-cols-4 gap-4 border-b border-gray-100 pb-5 mb-5 items-end">
+
+                    <div>
+                        <label class="block mb-2 font-semibold text-gray-700">من</label>
+                        {{ bulk.min_quantity }}
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-semibold text-gray-700">إلى</label>
+                        {{ bulk.max_quantity }}
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-semibold text-gray-700">السعر</label>
+                        {{ bulk.price }}
+                    </div>
+
+                    <div>
+                        {% if bulk.instance.pk %}
+                            <div class="flex items-center gap-2 text-red-600 font-semibold mb-3">
+                                {{ bulk.DELETE }}
+                                <label for="{{ bulk.DELETE.id_for_label }}">حذف</label>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
 
 
-<!-- ================= BUTTONS ================= -->
+        <!-- ================= STOCK ================= -->
 
-<div class="flex justify-end gap-4 pb-10">
+        <div class="bg-white rounded-3xl shadow-lg p-6 md:p-8 border border-gray-100">
 
-    <a href="{% url 'dashboard_products' %}"
-       class="px-8 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 transition">
+            <h2 class="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-boxes-stacked text-green-700"></i>
+                <span>معلومات المخزون</span>
+            </h2>
 
-        إلغاء
+            <div class="grid lg:grid-cols-2 gap-6">
 
-    </a>
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الكمية المتوفرة
+                    </label>
+                    {{ form.stock }}
+                </div>
 
-    <button type="submit"
-            class="px-10 py-3 rounded-xl bg-green-700 text-white hover:bg-green-800 transition font-bold">
+                <div>
+                    <label class="font-semibold block mb-2 text-gray-700">
+                        الحد الأدنى للطلب
+                    </label>
+                    {{ form.minimum_order_quantity }}
+                </div>
 
-        💾 حفظ المنتج
+            </div>
 
-    </button>
+        </div>
 
-</div>
 
-</form>
+        <!-- ================= BUTTONS ================= -->
+
+        <div class="flex justify-end gap-4 pb-10">
+
+            <a href="{% url 'dashboard:dashboard_products' %}"
+               class="px-8 py-3.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold transition">
+                إلغاء
+            </a>
+
+            <button type="submit"
+                    class="px-10 py-3.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold transition shadow-lg shadow-green-700/20 flex items-center gap-2">
+                <i class="fas fa-floppy-disk"></i>
+                <span>حفظ المنتج</span>
+            </button>
+
+        </div>
+
+    </form>
 
 </div>
 
 
 <script>
-
 const imageInput = document.querySelector('input[type=file]');
-
 const preview = document.getElementById('preview');
 
-if(imageInput){
-
-    imageInput.addEventListener('change',function(){
-
-        if(this.files.length){
-
+if (imageInput) {
+    imageInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
             preview.src = URL.createObjectURL(this.files[0]);
-
         }
-
     });
-
 }
-
 </script>
 
 
 <style>
-
 input,
 textarea,
-select{
-
-width:100%;
-padding:14px;
-border:1px solid #d1d5db;
-border-radius:14px;
-transition:.25s;
-
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    transition: all .25s ease-in-out;
+    background-color: #ffffff;
 }
 
 input:focus,
 textarea:focus,
-select:focus{
-
-outline:none;
-border-color:#16a34a;
-box-shadow:0 0 0 4px rgba(22,163,74,.15);
-
+select:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, .15);
 }
 
-input[type=checkbox]{
-
-width:20px;
-height:20px;
-
+input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+    accent-color: #15803d;
 }
 
-textarea{
-
-min-height:150px;
-
+textarea {
+    min-height: 150px;
 }
-
 </style>
 
 {% endblock %}

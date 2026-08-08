@@ -1,90 +1,84 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
-
-{% block title %}
-إضافة فئة
-{% endblock %}
+{% load i18n %}
 
 {% block content %}
 
-<section class="p-8" dir="rtl">
+<div class="p-6" dir="rtl">
 
-<div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl p-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-xs border border-gray-100 p-8">
 
-<h1 class="text-3xl font-bold text-green-800 mb-8">
-🌱 إضافة فئة جديدة
-</h1>
+        <!-- Title Header -->
+        <div class="mb-6 pb-4 border-b border-gray-100 flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-green-700"></i>
+                إضافة فئة جديدة
+            </h1>
+            <a href="{% url 'dashboard:dashboard_categories' %}" class="text-sm text-gray-500 hover:text-green-700 transition">
+                &rarr; العودة للقائمة
+            </a>
+        </div>
 
-<form method="POST" enctype="multipart/form-data">
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
 
-{% csrf_token %}
+            {% csrf_token %}
 
-<!-- اسم عربي -->
+            <!-- اسم الفئة بالعربية -->
+            <div>
+                <label class="block font-semibold text-sm text-gray-700 mb-2">
+                    اسم الفئة بالعربية <span class="text-red-500">*</span>
+                </label>
+                <input type="text"
+                       name="name_ar"
+                       required
+                       class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+                       placeholder="مثال: أشجار الزيتون">
+            </div>
 
-<div class="mb-6">
+            <!-- اسم الفئة بالفرنسية -->
+            <div>
+                <label class="block font-semibold text-sm text-gray-700 mb-2">
+                    اسم الفئة بالفرنسية <span class="text-red-500">*</span>
+                </label>
+                <input type="text"
+                       name="name_fr"
+                       required
+                       class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+                       placeholder="Ex: Oliviers">
+            </div>
 
-<label class="font-bold">
-اسم الفئة بالعربية
-</label>
+            <!-- صورة الفئة -->
+            <div>
+                <label class="block font-semibold text-sm text-gray-700 mb-2">
+                    صورة الفئة <span class="text-red-500">*</span>
+                </label>
+                <input type="file"
+                       name="image"
+                       accept="image/*"
+                       required
+                       class="w-full border border-gray-300 rounded-xl px-4 py-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer">
+                <p class="text-gray-400 text-xs mt-1.5">
+                    اختر صورة توضيحية تمثل هذه الفئة في المتجر.
+                </p>
+            </div>
 
-<input
-type="text"
-name="name_ar"
-required
-class="w-full mt-2 border rounded-xl px-4 py-3"
-placeholder="مثال: أشجار الزيتون">
+            <!-- Action Buttons -->
+            <div class="pt-4 flex items-center gap-3">
+                <button type="submit"
+                        class="bg-green-700 hover:bg-green-800 text-white px-6 py-2.5 rounded-xl font-medium text-sm transition flex items-center gap-2 cursor-pointer shadow-xs">
+                    <i class="fa-solid fa-check"></i>
+                    <span>حفظ الفئة</span>
+                </button>
+                <a href="{% url 'dashboard:dashboard_categories' %}"
+                   class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2.5 rounded-xl font-medium text-sm transition">
+                    إلغاء
+                </a>
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
-
-<!-- اسم فرنسي -->
-
-<div class="mb-6">
-
-<label class="font-bold">
-اسم الفئة بالفرنسية
-</label>
-
-<input
-type="text"
-name="name_fr"
-required
-class="w-full mt-2 border rounded-xl px-4 py-3"
-placeholder="Ex: Oliviers">
-
-</div>
-
-<!-- صورة الفئة -->
-
-<div class="mb-6">
-
-<label class="font-bold">
-صورة الفئة
-</label>
-
-<input
-type="file"
-name="image"
-accept="image/*"
-required
-class="w-full mt-2 border rounded-xl px-4 py-3">
-
-<p class="text-gray-500 text-sm mt-2">
-اختر صورة تمثل هذه الفئة.
-</p>
-
-</div>
-
-<button
-class="bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-xl font-bold transition">
-
-حفظ الفئة
-
-</button>
-
-</form>
-
-</div>
-
-</section>
 
 {% endblock %}

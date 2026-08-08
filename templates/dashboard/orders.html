@@ -1,237 +1,225 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}
+إدارة الطلبات
+{% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto py-10 px-6">
-
-<h1 class="text-3xl font-bold mb-8">
-إدارة الطلبات
-</h1>
-
-
-<!-- Statistics -->
-
-<div class="grid md:grid-cols-3 gap-4 mb-10">
-
-<div class="bg-yellow-100 p-5 rounded-xl">
-<h3 class="font-bold">
-قيد المراجعة
-</h3>
-
-<p class="text-3xl font-bold">
-{{ stats.pending }}
-</p>
-</div>
-
-
-
-<div class="bg-green-100 p-5 rounded-xl">
-<h3 class="font-bold">
-تم التأكيد
-</h3>
-
-<p class="text-3xl font-bold">
-{{ stats.confirmed }}
-</p>
-</div>
-
-
-
-<div class="bg-red-100 p-5 rounded-xl">
-<h3 class="font-bold">
-ملغاة
-</h3>
-
-<p class="text-3xl font-bold">
-{{ stats.cancelled }}
-</p>
-</div>
-
-</div>
-
-
-
-<form method="GET" class="mb-8 flex gap-3">
-
-<input
-type="text"
-name="search"
-value="{{ request.GET.search }}"
-placeholder="البحث باسم الزبون..."
-class="border rounded-lg p-3 flex-1">
-
-<button
-class="bg-green-700 text-white px-6 rounded-lg">
-
-بحث
-
-</button>
-
-</form>
-
-
-
-
-<div class="bg-white rounded-xl shadow overflow-hidden">
-
-<table class="w-full">
-
-<tr class="bg-gray-100">
-
-<th class="p-4 text-right">رقم</th>
-
-<th class="p-4 text-right">الزبون</th>
-
-<th class="p-4 text-right">الهاتف</th>
-
-<th class="p-4 text-right">الولاية</th>
-
-<th class="p-4 text-right">المبلغ</th>
-
-<th class="p-4 text-right">الحالة</th>
-
-<th class="p-4 text-center">
-إجراءات
-</th>
-
-</tr>
-
-
-
-{% for order in orders %}
-
-<tr class="border-t">
-
-<td class="p-4">
-#{{ order.id }}
-</td>
-
-<td class="p-4 font-bold">
-{{ order.customer_name }}
-</td>
-
-<td class="p-4">
-{{ order.phone }}
-</td>
-
-<td class="p-4">
-{{ order.wilaya }}
-</td>
-
-<td class="p-4">
-{{ order.total_price }} DA
-</td>
-
-
-<td class="p-4">
-
-<form method="POST" class="flex gap-2 items-center">
-
-{% csrf_token %}
-
-<input
-type="hidden"
-name="order_id"
-value="{{ order.id }}">
-
-
-<select
-name="status"
-class="border rounded p-2">
-
-<option value="pending"
-{% if order.status == "pending" %}selected{% endif %}>
-قيد المراجعة
-</option>
-
-<option value="confirmed"
-{% if order.status == "confirmed" %}selected{% endif %}>
-تم التأكيد
-</option>
-
-<option value="cancelled"
-{% if order.status == "cancelled" %}selected{% endif %}>
-ملغي
-</option>
-
-</select>
-
-<button
-type="submit"
-class="bg-blue-600 text-white px-3 py-2 rounded">
-
-حفظ
-
-</button>
-
-</form>
-
-</td>
-
-
-
-
-<td class="p-4">
-
-<div class="flex flex-col gap-2">
-
-<a
-href="{% url 'dashboard_order_detail' order.id %}"
-class="bg-gray-800 text-white px-3 py-2 rounded text-center">
-
-التفاصيل
-
-</a>
-
-<a
-href="{% url 'print_order' order.id %}"
-target="_blank"
-class="bg-green-700 text-white px-3 py-2 rounded text-center">
-
-🖨 طباعة
-
-</a>
-
-<form
-method="POST"
-action="{% url 'dashboard_order_delete' order.id %}">
-
-{% csrf_token %}
-
-<button
-onclick="return confirm('هل تريد حذف الطلب؟')"
-class="w-full bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
-
-🗑 حذف الطلب
-
-</button>
-
-</form>
-
-</div>
-
-</td>
-
-</tr>
-
-{% empty %}
-
-<tr>
-
-<td colspan="7" class="text-center p-8">
-
-لا توجد طلبات
-
-</td>
-
-</tr>
-
-{% endfor %}
-
-</table>
-
-</div>
+<div class="max-w-7xl mx-auto py-10 px-4 md:px-6" dir="rtl">
+
+    <!-- Page Title -->
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+            <i class="fas fa-shopping-bag text-green-700"></i>
+            <span>إدارة الطلبات</span>
+        </h1>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+        <!-- Pending -->
+        <div class="bg-amber-50 border border-amber-200 p-6 rounded-2xl shadow-sm flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-amber-800 text-base">
+                    قيد المراجعه
+                </h3>
+                <p class="text-3xl font-extrabold text-amber-900 mt-2">
+                    {{ stats.pending }}
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-amber-200/60 rounded-xl flex items-center justify-center text-amber-800 text-xl">
+                <i class="fas fa-clock"></i>
+            </div>
+        </div>
+
+        <!-- Confirmed -->
+        <div class="bg-emerald-50 border border-emerald-200 p-6 rounded-2xl shadow-sm flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-emerald-800 text-base">
+                    تم التأكيد
+                </h3>
+                <p class="text-3xl font-extrabold text-emerald-900 mt-2">
+                    {{ stats.confirmed }}
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-emerald-200/60 rounded-xl flex items-center justify-center text-emerald-800 text-xl">
+                <i class="fas fa-circle-check"></i>
+            </div>
+        </div>
+
+        <!-- Cancelled -->
+        <div class="bg-rose-50 border border-rose-200 p-6 rounded-2xl shadow-sm flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-rose-800 text-base">
+                    ملغاة
+                </h3>
+                <p class="text-3xl font-extrabold text-rose-900 mt-2">
+                    {{ stats.cancelled }}
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-rose-200/60 rounded-xl flex items-center justify-center text-rose-800 text-xl">
+                <i class="fas fa-circle-xmark"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Search Form -->
+    <form method="GET" class="mb-8 flex gap-3">
+        <div class="relative flex-1">
+            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                <i class="fas fa-search"></i>
+            </div>
+            <input
+                type="text"
+                name="search"
+                value="{{ request.GET.search }}"
+                placeholder="البحث باسم الزبون..."
+                class="w-full pr-11 pl-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none transition text-sm">
+        </div>
+
+        <button
+            type="submit"
+            class="bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-xl shadow transition font-semibold flex items-center gap-2">
+            <i class="fas fa-magnifying-glass text-sm"></i>
+            <span>بحث</span>
+        </button>
+    </form>
+
+    <!-- Orders Table Card -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+
+                <thead class="bg-gray-100 text-gray-700 border-b border-gray-200">
+                    <tr>
+                        <th class="p-4 font-bold text-sm">رقم</th>
+                        <th class="p-4 font-bold text-sm">الزبون</th>
+                        <th class="p-4 font-bold text-sm">الهاتف</th>
+                        <th class="p-4 font-bold text-sm">الولاية</th>
+                        <th class="p-4 font-bold text-sm">المبلغ</th>
+                        <th class="p-4 font-bold text-sm">الحالة</th>
+                        <th class="p-4 font-bold text-sm text-center">إجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+
+                {% for order in orders %}
+
+                    <tr class="hover:bg-gray-50 transition">
+
+                        <td class="p-4 font-bold text-gray-500">
+                            #{{ order.id }}
+                        </td>
+
+                        <td class="p-4 font-bold text-gray-800">
+                            {{ order.customer_name }}
+                        </td>
+
+                        <td class="p-4 text-gray-600" dir="ltr">
+                            {{ order.phone }}
+                        </td>
+
+                        <td class="p-4">
+                            {{ order.wilaya }}
+                        </td>
+
+                        <td class="p-4 font-bold text-green-700">
+                            {{ order.total_price }} DA
+                        </td>
+
+                        <!-- Status Update Form -->
+                        <td class="p-4">
+                            <form method="POST"
+      action="{% url 'dashboard:dashboard_order_detail' order.id %}"
+      class="flex gap-2 items-center">
+                                                            {% csrf_token %}
+                                <input type="hidden" name="order_id" value="{{ order.id }}">
+
+                                <select
+                                    name="status"
+                                    class="border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-500 outline-none">
+                                    <option value="pending" {% if order.status == "pending" %}selected{% endif %}>
+                                        قيد المراجعه
+                                    </option>
+                                    <option value="confirmed" {% if order.status == "confirmed" %}selected{% endif %}>
+                                        تم التأكيد
+                                    </option>
+                                    <option value="cancelled" {% if order.status == "cancelled" %}selected{% endif %}>
+                                        ملغي
+                                    </option>
+                                </select>
+
+                                <button
+                                    type="submit"
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-semibold transition">
+                                    حفظ
+                                </button>
+                            </form>
+                        </td>
+
+                        <!-- Action Buttons -->
+                        <td class="p-4">
+                            <div class="flex items-center justify-center gap-2">
+
+                                <a href="{% url 'dashboard:dashboard_order_detail' order.id %}"
+                                   class="bg-gray-800 hover:bg-black text-white px-3 py-2 rounded-lg text-xs font-medium transition inline-flex items-center gap-1"
+                                   title="التفاصيل">
+                                    <i class="fas fa-eye text-xs"></i>
+                                    <span>التفاصيل</span>
+                                </a>
+
+                                <a href="{% url 'dashboard:print_order' order.id %}"
+                                   target="_blank"
+                                   class="bg-green-700 hover:bg-green-800 text-white px-3 py-2 rounded-lg text-xs font-medium transition inline-flex items-center gap-1"
+                                   title="طباعة">
+                                    <i class="fas fa-print text-xs"></i>
+                                    <span>طباعة</span>
+                                </a>
+
+                                <form method="POST" action="{% url 'dashboard:dashboard_order_delete' order.id %}" class="inline">
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        onclick="return confirm('هل تريد حذف الطلب؟')"
+                                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-xs font-medium transition inline-flex items-center gap-1">
+                                        <i class="fas fa-trash-alt text-xs"></i>
+                                        <span>حذف</span>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="text-center p-12 text-gray-500">
+                            <div class="text-5xl text-gray-300 mb-3">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <p class="text-lg font-medium">
+                                لا توجد طلبات حالياً.
+                            </p>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
 
 </div>
 

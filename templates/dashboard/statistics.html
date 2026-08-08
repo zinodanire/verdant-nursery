@@ -1,384 +1,311 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}لوحة الإحصائيات{% endblock %}
 
 {% block content %}
 
-<div class="mb-8">
-    <h1 class="text-3xl font-bold">
-        لوحة الإحصائيات
-    </h1>
+<div class="max-w-7xl mx-auto py-8 px-4 md:px-6" dir="rtl">
 
-    <p class="text-gray-500 mt-2">
-        تحليل كامل للمبيعات والطلبات والأرباح
-    </p>
-</div>
-
-<!-- ========================= -->
-<!-- بطاقات الإحصائيات -->
-<!-- ========================= -->
-
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-
-    <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-gray-500">
-            إجمالي الطلبات
-        </h3>
-
-        <p class="text-3xl font-bold mt-3 text-green-700">
-            {{ total_orders }}
-        </p>
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+            <i class="fas fa-chart-line text-green-700"></i>
+            <span>لوحة الإحصائيات</span>
+        </h1>
+        <p class="text-gray-500 mt-2">تحليل كامل للمبيعات، الطلبات والحرَكة المالية للمتجر.</p>
     </div>
 
-    <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-gray-500">
-            إجمالي المبيعات
-        </h3>
+    <!-- ========================= -->
+    <!-- بطاقات الإحصائيات العامة -->
+    <!-- ========================= -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <p class="text-3xl font-bold mt-3 text-blue-700">
-            {{ total_sales }} DA
-        </p>
-    </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-500 font-medium">إجمالي الطلبات</span>
+                <div class="w-10 h-10 rounded-xl bg-green-50 text-green-700 flex items-center justify-center">
+                    <i class="fas fa-box"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold mt-4 text-green-700">
+                {{ total_orders }}
+            </p>
+        </div>
 
-    <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-gray-500">
-            المصاريف
-        </h3>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-500 font-medium">إجمالي المبيعات</span>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                    <i class="fas fa-coins"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold mt-4 text-blue-700">
+                {{ total_sales }} <span class="text-lg font-normal text-gray-500">د.ج</span>
+            </p>
+        </div>
 
-        <p class="text-3xl font-bold mt-3 text-red-600">
-            {{ total_expenses }} DA
-        </p>
-    </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-500 font-medium">المصاريف</span>
+                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                    <i class="fas fa-receipt"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold mt-4 text-red-600">
+                {{ total_expenses }} <span class="text-lg font-normal text-gray-500">د.ج</span>
+            </p>
+        </div>
 
-    <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-gray-500">
-            الربح الصافي
-        </h3>
-
-        <p class="text-3xl font-bold mt-3 text-green-700">
-            {{ net_profit }} DA
-        </p>
-    </div>
-
-</div>
-
-<!-- ========================= -->
-<!-- إحصائيات الفترات -->
-<!-- ========================= -->
-
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-
-    <div class="bg-white shadow rounded-xl p-6">
-
-        <h3 class="font-bold">
-            اليوم
-        </h3>
-
-        <p class="mt-3">
-            الطلبات:
-            {{ today_orders }}
-        </p>
-
-        <p>
-            المبيعات:
-            {{ today_sales }} DA
-        </p>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-500 font-medium">الربح الصافي</span>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold mt-4 text-emerald-700">
+                {{ net_profit }} <span class="text-lg font-normal text-gray-500">د.ج</span>
+            </p>
+        </div>
 
     </div>
 
-    <div class="bg-white shadow rounded-xl p-6">
+    <!-- ========================= -->
+    <!-- إحصائيات الفترات الزمانية -->
+    <!-- ========================= -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
 
-        <h3 class="font-bold">
-            هذا الشهر
-        </h3>
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h3 class="font-bold text-gray-800 text-lg border-b pb-3 mb-4 flex items-center gap-2">
+                <i class="far fa-calendar-day text-green-600"></i>
+                <span>اليوم</span>
+            </h3>
+            <div class="space-y-2">
+                <p class="flex justify-between text-gray-600">
+                    <span>الطلبات:</span>
+                    <strong class="text-gray-800">{{ today_orders }}</strong>
+                </p>
+                <p class="flex justify-between text-gray-600">
+                    <span>المبيعات:</span>
+                    <strong class="text-green-700">{{ today_sales }} د.ج</strong>
+                </p>
+            </div>
+        </div>
 
-        <p class="mt-3">
-            الطلبات:
-            {{ month_orders }}
-        </p>
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h3 class="font-bold text-gray-800 text-lg border-b pb-3 mb-4 flex items-center gap-2">
+                <i class="far fa-calendar-alt text-green-600"></i>
+                <span>هذا الشهر</span>
+            </h3>
+            <div class="space-y-2">
+                <p class="flex justify-between text-gray-600">
+                    <span>الطلبات:</span>
+                    <strong class="text-gray-800">{{ month_orders }}</strong>
+                </p>
+                <p class="flex justify-between text-gray-600">
+                    <span>المبيعات:</span>
+                    <strong class="text-green-700">{{ month_sales }} د.ج</strong>
+                </p>
+            </div>
+        </div>
 
-        <p>
-            المبيعات:
-            {{ month_sales }} DA
-        </p>
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h3 class="font-bold text-gray-800 text-lg border-b pb-3 mb-4 flex items-center gap-2">
+                <i class="far fa-calendar text-green-600"></i>
+                <span>هذه السنة</span>
+            </h3>
+            <div class="space-y-2">
+                <p class="flex justify-between text-gray-600">
+                    <span>الطلبات:</span>
+                    <strong class="text-gray-800">{{ year_orders }}</strong>
+                </p>
+                <p class="flex justify-between text-gray-600">
+                    <span>المبيعات:</span>
+                    <strong class="text-green-700">{{ year_sales }} د.ج</strong>
+                </p>
+            </div>
+        </div>
 
     </div>
 
-    <div class="bg-white shadow rounded-xl p-6">
-
-        <h3 class="font-bold">
-            هذه السنة
-        </h3>
-
-        <p class="mt-3">
-            الطلبات:
-            {{ year_orders }}
-        </p>
-
-        <p>
-            المبيعات:
-            {{ year_sales }} DA
-        </p>
-
+    <!-- ========================= -->
+    <!-- الرسم البياني الشهري -->
+    <!-- ========================= -->
+    <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6 mt-8">
+        <h2 class="text-xl font-bold mb-6 text-gray-800 flex items-center gap-2">
+            <i class="fas fa-chart-area text-green-600"></i>
+            <span>المبيعات الشهرية</span>
+        </h2>
+        <div class="relative w-full overflow-x-auto">
+            <canvas id="salesChart" class="w-full max-h-80"></canvas>
+        </div>
     </div>
 
-</div>
+    <!-- ========================= -->
+    <!-- جداول البيانات التفصيلية -->
+    <!-- ========================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
 
-<!-- ========================= -->
-<!-- أفضل الزبائن -->
-<!-- ========================= -->
+        <!-- أفضل الزبائن -->
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h2 class="text-lg font-bold mb-4 text-gray-800 flex items-center gap-2">
+                <i class="fas fa-users text-green-600"></i>
+                <span>أفضل الزبائن</span>
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead>
+                        <tr class="border-b text-gray-500">
+                            <th class="pb-3 font-semibold">الاسم</th>
+                            <th class="pb-3 font-semibold text-center">الطلبات</th>
+                            <th class="pb-3 font-semibold text-left">الإنفاق</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for customer in top_customers %}
+                        <tr>
+                            <td class="py-3 font-medium text-gray-800">{{ customer.customer_name }}</td>
+                            <td class="py-3 text-center">{{ customer.orders_count }}</td>
+                            <td class="py-3 text-left font-semibold text-green-700">{{ customer.total_spent }} د.ج</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="py-6 text-center text-gray-400">لا توجد بيانات</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-<div class="bg-white shadow rounded-xl p-6 mt-10">
+        <!-- أكثر الولايات طلباً -->
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h2 class="text-lg font-bold mb-4 text-gray-800 flex items-center gap-2">
+                <i class="fas fa-map-marker-alt text-green-600"></i>
+                <span>أكثر الولايات طلباً</span>
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead>
+                        <tr class="border-b text-gray-500">
+                            <th class="pb-3 font-semibold">الولاية</th>
+                            <th class="pb-3 font-semibold text-left">عدد الطلبات</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for wilaya in top_wilayas %}
+                        <tr>
+                            <td class="py-3 font-medium text-gray-800">{{ wilaya.wilaya__name }}</td>
+                            <td class="py-3 text-left font-semibold text-green-700">{{ wilaya.orders_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2" class="py-6 text-center text-gray-400">لا توجد بيانات</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-    <h2 class="text-xl font-bold mb-5">
-        أفضل الزبائن
-    </h2>
+        <!-- الأشجار الأكثر مبيعاً -->
+        <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <h2 class="text-lg font-bold mb-4 text-gray-800 flex items-center gap-2">
+                <i class="fas fa-tree text-green-600"></i>
+                <span>الأشجار الأكثر مبيعاً</span>
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead>
+                        <tr class="border-b text-gray-500">
+                            <th class="pb-3 font-semibold">المنتج</th>
+                            <th class="pb-3 font-semibold text-left">الكمية المباعة</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for product in top_products %}
+                        <tr>
+                            <td class="py-3 font-medium text-gray-800">{{ product.product_name }}</td>
+                            <td class="py-3 text-left font-semibold text-green-700">{{ product.quantity }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2" class="py-6 text-center text-gray-400">لا توجد بيانات</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-    <table class="w-full text-right">
-
-        <tr class="border-b">
-            <th class="p-3">الاسم</th>
-            <th>عدد الطلبات</th>
-            <th>إجمالي الإنفاق</th>
-        </tr>
-
-        {% for customer in top_customers %}
-
-        <tr class="border-b">
-
-            <td class="p-3">
-                {{ customer.customer_name }}
-            </td>
-
-            <td>
-                {{ customer.orders_count }}
-            </td>
-
-            <td>
-                {{ customer.total_spent }} DA
-            </td>
-
-        </tr>
-
-        {% empty %}
-
-        <tr>
-
-            <td colspan="3" class="p-5 text-center">
-                لا توجد بيانات
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-</div>
-
-<!-- ========================= -->
-<!-- أكثر الولايات طلباً -->
-<!-- ========================= -->
-
-<div class="bg-white shadow rounded-xl p-6 mt-10">
-
-    <h2 class="text-xl font-bold mb-5">
-        أكثر الولايات طلباً
-    </h2>
-
-    <table class="w-full text-right">
-
-        <tr class="border-b">
-
-            <th class="p-3">
-                الولاية
-            </th>
-
-            <th>
-                عدد الطلبات
-            </th>
-
-        </tr>
-
-        {% for wilaya in top_wilayas %}
-
-        <tr class="border-b">
-
-            <td class="p-3">
-                {{ wilaya.wilaya__name }}
-            </td>
-
-            <td>
-                {{ wilaya.orders_count }}
-            </td>
-
-        </tr>
-
-        {% empty %}
-
-        <tr>
-
-            <td colspan="2" class="p-5 text-center">
-                لا توجد بيانات
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-</div>
-
-<!-- ========================= -->
-<!-- أكثر المنتجات مبيعاً -->
-<!-- ========================= -->
-
-<div class="bg-white shadow rounded-xl p-6 mt-10">
-
-    <h2 class="text-xl font-bold mb-5">
-        الأشجار الأكثر مبيعاً
-    </h2>
-
-    <table class="w-full text-right">
-
-        <tr class="border-b">
-
-            <th class="p-3">
-                المنتج
-            </th>
-
-            <th>
-                الكمية
-            </th>
-
-        </tr>
-
-        {% for product in top_products %}
-
-        <tr class="border-b">
-
-            <td class="p-3">
-                {{ product.product_name }}
-            </td>
-
-            <td>
-                {{ product.quantity }}
-            </td>
-
-        </tr>
-
-        {% empty %}
-
-        <tr>
-
-            <td colspan="2" class="p-5 text-center">
-                لا توجد بيانات
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-</div>
-<!-- ========================= -->
-<!-- الرسم البياني الشهري -->
-<!-- ========================= -->
-
-<div class="bg-white shadow rounded-xl p-6 mt-10">
-
-    <h2 class="text-xl font-bold mb-5">
-        المبيعات الشهرية
-    </h2>
-
-    <canvas id="salesChart" height="100"></canvas>
+    </div>
 
 </div>
 
 <!-- تحويل بيانات Django إلى JSON بشكل صحيح -->
-
 {{ chart_labels|json_script:"chart-labels" }}
 {{ chart_values|json_script:"chart-values" }}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const chartLabels = JSON.parse(
+        document.getElementById("chart-labels").textContent
+    );
 
-const chartLabels = JSON.parse(
-    document.getElementById("chart-labels").textContent
-);
+    const chartValues = JSON.parse(
+        document.getElementById("chart-values").textContent
+    );
 
-const chartValues = JSON.parse(
-    document.getElementById("chart-values").textContent
-);
+    const ctx = document.getElementById("salesChart").getContext("2d");
 
-const ctx = document.getElementById("salesChart").getContext("2d");
-
-new Chart(ctx, {
-
-    type: "line",
-
-    data: {
-
-        labels: chartLabels,
-
-        datasets: [{
-
-            label: "المبيعات",
-
-            data: chartValues,
-
-            borderColor: "#16a34a",
-
-            backgroundColor: "rgba(22,163,74,0.15)",
-
-            fill: true,
-
-            tension: 0.4,
-
-            borderWidth: 3,
-
-            pointRadius: 5,
-
-            pointHoverRadius: 7
-
-        }]
-
-    },
-
-    options: {
-
-        responsive: true,
-
-        maintainAspectRatio: true,
-
-        plugins: {
-
-            legend: {
-
-                display: true,
-
-                position: "top"
-
-            }
-
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: "المبيعات (د.ج)",
+                data: chartValues,
+                borderColor: "#15803d",
+                backgroundColor: "rgba(21, 128, 61, 0.1)",
+                fill: true,
+                tension: 0.3,
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: "#15803d",
+                pointHoverRadius: 6
+            }]
         },
-
-        scales: {
-
-            y: {
-
-                beginAtZero: true
-
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top",
+                    labels: {
+                        font: {
+                            family: "system-ui"
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value + ' د.ج';
+                        }
+                    }
+                }
             }
-
         }
-
-    }
-
+    });
 });
-
 </script>
 
 {% endblock %}

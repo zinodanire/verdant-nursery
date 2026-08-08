@@ -1,238 +1,191 @@
-{% load i18n %}
 {% extends "dashboard/base.html" %}
-
 
 {% block content %}
 
+<div class="p-6">
 
-<h1 class="text-3xl font-bold mb-8">
-    الطلبات الخاصة 🌱
-</h1>
+    <h1 class="text-2xl font-bold mb-6">
+        الطلبات الخاصة
+    </h1>
 
 
+    {% if requests_list %}
 
-<div class="bg-white rounded-xl shadow p-6">
+        <div class="overflow-x-auto">
 
+            <table class="min-w-full bg-white rounded-lg shadow">
 
-<table class="w-full text-right">
+                <thead class="bg-gray-100">
 
+                    <tr>
 
-<tr class="border-b">
+                        <th class="p-3 text-right">
+                            #
+                        </th>
 
+                        <th class="p-3 text-right">
+                            الاسم
+                        </th>
 
-<th class="p-3">
-الاسم
-</th>
+                        <th class="p-3 text-right">
+                            الهاتف
+                        </th>
 
+                        <th class="p-3 text-right">
+                            الشجرة
+                        </th>
 
-<th class="p-3">
-الهاتف
-</th>
+                        <th class="p-3 text-right">
+                            الكمية
+                        </th>
 
+                        <th class="p-3 text-right">
+                            الحالة
+                        </th>
 
-<th class="p-3">
-الشجرة المطلوبة
-</th>
+                        <th class="p-3 text-right">
+                            الإجراءات
+                        </th>
 
+                    </tr>
 
-<th class="p-3">
-الكمية
-</th>
+                </thead>
 
 
-<th class="p-3">
-الوصف
-</th>
+                <tbody>
 
+                    {% for item in requests_list %}
 
-<th class="p-3">
-الحالة
-</th>
+                    <tr class="border-b">
 
+                        <td class="p-3">
+                            {{ item.id }}
+                        </td>
 
-<th class="p-3">
-إجراء
-</th>
 
+                        <td class="p-3">
+                            {{ item.name }}
+                        </td>
 
-</tr>
 
+                        <td class="p-3">
+                            {{ item.phone }}
+                        </td>
 
 
+                        <td class="p-3">
+                            {{ item.tree_name }}
+                        </td>
 
 
-{% for item in requests %}
+                        <td class="p-3">
+                            {{ item.quantity }}
+                        </td>
 
 
+                        <td class="p-3">
 
-<tr class="border-b">
+                            <!-- FORM تحديث الحالة -->
 
+                            <form
+                                method="POST"
+                                action="{% url 'dashboard:dashboard_custom_request_update' request_id=item.id %}"
+                                class="flex items-center gap-2"
+                            >
 
-<td class="p-3">
-{{ item.name }}
-</td>
+                                {% csrf_token %}
 
+                                <select
+                                    name="status"
+                                    class="border rounded-lg p-2"
+                                >
 
+                                    {% for value, label in item.STATUS_CHOICES %}
 
-<td class="p-3">
-{{ item.phone }}
-</td>
+                                        <option
+                                            value="{{ value }}"
+                                            {% if item.status == value %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{ label }}
+                                        </option>
 
+                                    {% endfor %}
 
+                                </select>
 
-<td class="p-3">
-{{ item.tree_name }}
-</td>
 
+                                <button
+                                    type="submit"
+                                    class="bg-green-600 text-white px-3 py-2 rounded-lg hover:bg-green-700"
+                                >
+                                    حفظ
+                                </button>
 
+                            </form>
 
-<td class="p-3">
-{{ item.quantity }}
-</td>
+                        </td>
 
 
+                        <td class="p-3">
 
-<td class="p-3">
-{{ item.description|default:"-" }}
-</td>
+                            <div class="flex gap-2">
 
+                                <!-- التفاصيل -->
 
+                                <a
+                                    href="{% url 'dashboard:dashboard_custom_request_detail' request_id=item.id %}"
+                                    class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700"
+                                >
+                                    تفاصيل
+                                </a>
 
 
+                                <!-- حذف -->
 
-<td class="p-3">
+                                <form
+                                    method="POST"
+                                    action="{% url 'dashboard:dashboard_custom_request_delete' request_id=item.id %}"
+                                    onsubmit="return confirm('هل أنت متأكد من حذف هذا الطلب؟');"
+                                >
 
+                                    {% csrf_token %}
 
-<form method="POST">
+                                    <button
+                                        type="submit"
+                                        class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700"
+                                    >
+                                        حذف
+                                    </button>
 
-{% csrf_token %}
+                                </form>
 
+                            </div>
 
-<input 
-type="hidden"
-name="request_id"
-value="{{ item.id }}"
->
+                        </td>
 
+                    </tr>
 
+                    {% endfor %}
 
-<select 
-name="status"
-class="border rounded-lg p-2"
->
+                </tbody>
 
+            </table>
 
-<option value="pending"
-{% if item.status == "pending" %}selected{% endif %}
->
-قيد المراجعة
-</option>
+        </div>
 
+    {% else %}
 
+        <div class="bg-white rounded-lg shadow p-6 text-center text-gray-500">
 
-<option value="contacted"
-{% if item.status == "contacted" %}selected{% endif %}
->
-تم التواصل
-</option>
+            لا توجد طلبات خاصة
 
+        </div>
 
-
-<option value="available"
-{% if item.status == "available" %}selected{% endif %}
->
-تم التوفير
-</option>
-
-
-
-<option value="cancelled"
-{% if item.status == "cancelled" %}selected{% endif %}
->
-ملغى
-</option>
-
-
-</select>
-
-
-
-<button
-class="bg-green-600 text-white px-3 py-2 rounded-lg mt-2"
->
-
-حفظ
-
-</button>
-
-
-</form>
-
-
-</td>
-
-
-
-
-
-<td class="p-3">
-
-
-<form method="POST"
-action="{% url 'dashboard_custom_request_delete' item.id %}"
->
-
-
-{% csrf_token %}
-
-
-<button
-class="bg-red-600 text-white px-3 py-2 rounded-lg"
->
-
-حذف
-
-</button>
-
-
-</form>
-
-
-</td>
-
-
-
-</tr>
-
-
-
-
-{% empty %}
-
-
-<tr>
-
-<td colspan="7"
-class="p-6 text-center text-gray-500">
-
-لا توجد طلبات خاصة
-
-</td>
-
-</tr>
-
-
-
-{% endfor %}
-
-
-
-
-</table>
-
+    {% endif %}
 
 </div>
 
-
-
 {% endblock %}
+

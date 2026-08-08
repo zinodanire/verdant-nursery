@@ -1,107 +1,79 @@
 ﻿{% extends "base.html" %}
-{% load i18n %}
-
+{% load static %}
+{% load site_tags %}
 
 {% block title %}
-ط¥ظ†ط´ط§ط، ط­ط³ط§ط¨
+{% translate_text "إنشاء حساب | Botanical Heritage" "Créer un compte | Botanical Heritage" %}
 {% endblock %}
-
-
 
 {% block content %}
 
+<section 
+  class="min-h-screen bg-gray-50 flex items-center justify-center py-20"
+  dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"
+>
 
-<section class="min-h-screen bg-gray-50 flex items-center justify-center py-20">
+  <div class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-lg">
 
+    <h1 class="text-3xl font-bold text-green-900 text-center mb-8">
+      {% translate_text "إنشاء حساب جديد" "Créer un nouveau compte" %}
+    </h1>
 
-<div class="bg-white shadow-xl rounded-3xl p-8 w-full max-w-lg">
+    <form method="POST">
+      {% csrf_token %}
 
+      {% if form.non_field_errors %}
+        <div class="mb-5 rounded-xl bg-red-100 text-red-700 p-4">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
 
-<h1 class="text-3xl font-bold text-green-900 text-center mb-8">
+      {% for field in form %}
+        <div class="mb-5">
 
-ط¥ظ†ط´ط§ط، ط­ط³ط§ط¨ ط¬ط¯ظٹط¯
+          <label class="block mb-2 text-gray-700 font-medium">
+            {{ field.label }}
+          </label>
 
-</h1>
+          {{ field }}
 
+          {% if field.errors %}
+            <div class="text-red-600 text-sm mt-1">
+              {% for error in field.errors %}
+                <p>{{ error }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
 
+          {% if field.help_text %}
+            <p class="text-gray-500 text-xs mt-1">
+              {{ field.help_text }}
+            </p>
+          {% endif %}
 
-<form method="POST">
+        </div>
+      {% endfor %}
 
-{% csrf_token %}
+      <button
+        type="submit"
+        class="w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800 transition font-bold"
+      >
+        {% translate_text "إنشاء الحساب" "S'inscrire" %}
+      </button>
 
+    </form>
 
+    <p class="text-center mt-6 text-gray-600">
+      {% translate_text "لديك حساب؟" "Vous avez déjà un compte ?" %}
+      <a href="{% url 'accounts:login' %}" class="text-green-700 font-bold hover:underline">
+        {% translate_text "تسجيل الدخول" "Se connecter" %}
+      </a>
+    </p>
 
-{% for field in form %}
-
-<div class="mb-5">
-
-
-<label class="block mb-2 text-gray-700 font-medium">
-
-{{ field.label }}
-
-</label>
-
-
-{{ field }}
-
-
-
-{% if field.errors %}
-
-<p class="text-red-600 text-sm">
-
-{{ field.errors }}
-
-</p>
-
-{% endif %}
-
-
-</div>
-
-
-{% endfor %}
-
-
-
-<button
-type="submit"
-class="w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800 transition">
-
-
-ط¥ظ†ط´ط§ط، ط§ظ„ط­ط³ط§ط¨
-
-
-</button>
-
-
-</form>
-
-
-
-<p class="text-center mt-6 text-gray-600">
-
-
-ظ„ط¯ظٹظƒ ط­ط³ط§ط¨طں
-
-<a href="{% url 'accounts:login' %}"
-class="text-green-700 font-bold">
-
-طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„
-
-</a>
-
-
-</p>
-
-
-
-</div>
-
+  </div>
 
 </section>
-
-
 
 {% endblock %}

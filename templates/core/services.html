@@ -1,67 +1,56 @@
 ﻿{% extends "base.html" %}
+
 {% load i18n %}
+{% load static %}
+{% load site_tags %}
 
 {% block title %}
-ط®ط¯ظ…ط§طھظ†ط§ | Verdant Legacy
+{% translate_text "خدماتنا | Verdant Legacy" "Nos services | Verdant Legacy" %}
 {% endblock %}
 
 {% block content %}
 
 <!-- ================= HERO ================= -->
 
-<section class="relative h-[90vh] overflow-hidden">
-
-    <!-- Background -->
+<section class="relative min-h-[85vh] overflow-hidden">
 
     <img
         src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=2000&auto=format&fit=crop"
-        class="absolute inset-0 w-full h-full object-cover">
+        class="absolute inset-0 w-full h-full object-cover"
+        alt="Services">
 
-    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#12372a]/95 via-[#12372a]/70 to-black/20"></div>
 
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0b2418]/90 via-[#12372a]/70 to-transparent"></div>
+    <div
+        class="relative max-w-7xl mx-auto px-6 min-h-[85vh] flex items-center"
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
-    <!-- Content -->
+        <div class="max-w-3xl text-white">
 
-    <div class="relative max-w-7xl mx-auto h-full px-6 flex items-center">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full border border-white/20">
+                🌿 {% translate_text "خدمات زراعية احترافية" "Services agricoles professionnels" %}
+            </div>
 
-        <div class="max-w-2xl text-white" dir="rtl">
-
-            <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20">
-
-                ًںŒ؟ ط®ط¯ظ…ط§طھ ط§ط­طھط±ط§ظپظٹط©
-
-            </span>
-
-            <h1 class="mt-8 text-6xl lg:text-7xl font-bold leading-tight">
-
-                ط­ظ„ظˆظ„ ط²ط±ط§ط¹ظٹط©
-                <br>
-                ظ…طھظƒط§ظ…ظ„ط© ظ„ظƒظ„ ظ…ط´ط±ظˆط¹
-
+            <h1 class="mt-8 text-5xl lg:text-7xl font-black leading-tight">
+                {% translate_text "حلول خضراء متكاملة لكل مشروع" "Des solutions vertes complètes pour chaque projet" %}
             </h1>
 
-            <p class="mt-8 text-xl leading-9 text-gray-200">
-
-                ظ…ظ† ط¨ظٹط¹ ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ظ†ط¨ط§طھط§طھ ط¥ظ„ظ‰ طھظ†ط³ظٹظ‚ ط§ظ„ط­ط¯ط§ط¦ظ‚طŒ ط§ظ„ط§ط³طھط´ط§ط±ط§طھ ط§ظ„ط²ط±ط§ط¹ظٹط©طŒ
-                ظˆط§ظ„طھط´ط¬ظٹط± ظ„ظ„ظ…ط¤ط³ط³ط§طھ ظˆط§ظ„ط¨ظ„ط¯ظٹط§طھطŒ ظ†ظ‚ط¯ظ… ط®ط¯ظ…ط§طھ ظ…طھظƒط§ظ…ظ„ط© ط¨ط£ط¹ظ„ظ‰ ظ…ط¹ط§ظٹظٹط± ط§ظ„ط¬ظˆط¯ط©.
-
+            <p class="mt-8 text-xl leading-9 text-gray-200 max-w-2xl">
+                {% translate_text "نقدم خدمات بيع الأشجار والنباتات، تنسيق الحدائق، التشجير والاستشارات الزراعية بجودة عالية." "Nous proposons la vente d'arbres et de plantes, l'aménagement des jardins, le reboisement et des conseils agricoles de haute qualité." %}
             </p>
 
             <div class="flex flex-wrap gap-5 mt-10">
 
-                <a href="#services"
-                   class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-bold transition">
-
-                    ط§ط³طھظƒط´ظپ ط®ط¯ظ…ط§طھظ†ط§
-
+                <a
+                    href="#services"
+                    class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-2xl font-bold transition shadow-lg">
+                    {% translate_text "اكتشف خدماتنا" "Découvrir nos services" %}
                 </a>
 
-                <a href="{% url 'contact' %}"
-                   class="border border-white hover:bg-white hover:text-[#12372a] px-8 py-4 rounded-xl font-bold transition">
-
-                    ط§ط·ظ„ط¨ ط§ط³طھط´ط§ط±ط©
-
+                <a
+                    href="{% url 'contact' %}"
+                    class="border border-white hover:bg-white hover:text-[#12372a] px-8 py-4 rounded-2xl font-bold transition">
+                    {% translate_text "اطلب استشارة" "Demander une consultation" %}
                 </a>
 
             </div>
@@ -71,166 +60,141 @@
     </div>
 
 </section>
-<!-- ================= SERVICES ================= -->
 
-<section id="services" class="py-24 bg-[#f8f8f5]">
+<!-- ================= SERVICES INTRO ================= -->
 
-    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+<section
+    id="services"
+    class="py-24 bg-[#f8f7f2]">
+
+    <div
+        class="max-w-7xl mx-auto px-6"
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
         <div class="text-center mb-16">
 
-            <span class="text-green-700 font-semibold tracking-[4px] uppercase">
-                Our Services
+            <span class="text-green-700 font-bold tracking-widest">
+                {% translate_text "خدماتنا" "Nos services" %}
             </span>
 
-            <h2 class="text-5xl font-bold text-[#12372a] mt-4">
-                ط®ط¯ظ…ط§طھ ظ…طµظ…ظ…ط© ظ„ظƒظ„ ط§ط­طھظٹط§ط¬
+            <h2 class="text-4xl lg:text-5xl font-black text-[#12372a] mt-5">
+                {% translate_text "خدمات مصممة لاحتياجاتك" "Des services adaptés à vos besoins" %}
             </h2>
 
-            <p class="text-gray-600 mt-6 max-w-3xl mx-auto leading-8">
-                ظ†ظ‚ط¯ظ… ظ…ط¬ظ…ظˆط¹ط© ظ…طھظƒط§ظ…ظ„ط© ظ…ظ† ط§ظ„ط®ط¯ظ…ط§طھ ط§ظ„ط²ط±ط§ط¹ظٹط© ظ„ظ„ط£ظپط±ط§ط¯طŒ ط§ظ„ط´ط±ظƒط§طھطŒ
-                ط§ظ„ط¨ظ„ط¯ظٹط§طھطŒ ظˆط§ظ„ظ…ط¤ط³ط³ط§طھ ظ…ط¹ ط£ط¹ظ„ظ‰ ظ…ط¹ط§ظٹظٹط± ط§ظ„ط¬ظˆط¯ط© ظˆط§ظ„ط§ط­طھط±ط§ظپظٹط©.
+            <p class="max-w-3xl mx-auto mt-6 text-gray-600 text-lg leading-8">
+                {% translate_text "سواء كنت تبحث عن أشجار للمنزل أو مشروع تشجير كبير، نوفر لك الحل المناسب بخبرة وجودة." "Que vous cherchiez des arbres pour votre maison ou un grand projet d'aménagement, nous vous proposons la solution adaptée avec expertise et qualité." %}
             </p>
 
         </div>
 
-        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <!-- Card 1 -->
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 1 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًںŒ³</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        ط¨ظٹط¹ ط§ظ„ط£ط´ط¬ط§ط±
+                    <div class="text-5xl mb-5">🌳</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "بيع الأشجار" "Vente d'arbres" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        ط£ط´ط¬ط§ط± ظ…ط«ظ…ط±ط©طŒ ط£ط´ط¬ط§ط± ط²ظٹظ†ط©طŒ ط£ط´ط¬ط§ط± ط¸ظ„ ظˆط؛ط§ط¨ط§طھ ط¨ط¬ظˆط¯ط© ظ…ظ…طھط§ط²ط©.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "نوفر أشجاراً مثمرة وأشجار زينة وأشجار ظل بجودة ممتازة." "Nous proposons des arbres fruitiers, ornementaux et d'ombrage de grande qualité." %}
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- Card 2 -->
-
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 2 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًںŒ؟</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        ط§ظ„ظ†ط¨ط§طھط§طھ ظˆط§ظ„ط´ط¬ظٹط±ط§طھ
+                    <div class="text-5xl mb-5">🌿</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "النباتات والشجيرات" "Plantes et arbustes" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        ظ…ط¬ظ…ظˆط¹ط© ظ…طھظ†ظˆط¹ط© ظ…ظ† ط§ظ„ظ†ط¨ط§طھط§طھ ط§ظ„ظ…ظ†ط§ط³ط¨ط© ظ„ظ„ظ…ظ†ط§ط²ظ„ ظˆط§ظ„ط­ط¯ط§ط¦ظ‚.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "مجموعة متنوعة من النباتات المناسبة للمنازل والحدائق." "Une grande variété de plantes adaptées aux maisons et aux jardins." %}
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- Card 3 -->
-
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 3 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًںڑڑ</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        ط§ظ„طھظˆطµظٹظ„
+                    <div class="text-5xl mb-5">🚚</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "التوصيل" "Livraison" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        طھظˆطµظٹظ„ ط¢ظ…ظ† ظˆط³ط±ظٹط¹ ظ…ط¹ ط§ظ„ط­ظپط§ط¸ ط¹ظ„ظ‰ ط¬ظˆط¯ط© ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ظ†ط¨ط§طھط§طھ.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "خدمة توصيل آمنة تحافظ على النباتات حتى تصل إليك بحالة ممتازة." "Un service de livraison sécurisé qui protège vos plantes jusqu'à leur arrivée." %}
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- Card 4 -->
-
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 4 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًںŒ؛</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        طھظ†ط³ظٹظ‚ ط§ظ„ط­ط¯ط§ط¦ظ‚
+                    <div class="text-5xl mb-5">🌺</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "تنسيق الحدائق" "Aménagement des jardins" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        طھطµظ…ظٹظ… ط­ط¯ط§ط¦ظ‚ ط¹طµط±ظٹط© طھط¬ظ…ط¹ ط¨ظٹظ† ط§ظ„ط¬ظ…ط§ظ„ ظˆط§ظ„ط§ط³طھط¯ط§ظ…ط©.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "تصميم مساحات خضراء جميلة تجمع بين الجمال والاستدامة." "Création d'espaces verts élégants alliant beauté et durabilité." %}
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- Card 5 -->
-
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 5 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًںŒ²</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        ظ…ط´ط§ط±ظٹط¹ ط§ظ„طھط´ط¬ظٹط±
+                    <div class="text-5xl mb-5">🌲</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "مشاريع التشجير" "Projets de reboisement" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        طھظ†ظپظٹط° ظ…ط´ط§ط±ظٹط¹ ط§ظ„طھط´ط¬ظٹط± ظ„ظ„ط¨ظ„ط¯ظٹط§طھطŒ ط§ظ„ظ…ط¤ط³ط³ط§طھطŒ ظˆط§ظ„ظپظ†ط§ط¯ظ‚.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "تنفيذ مشاريع التشجير للمؤسسات والبلديات والمشاريع الخاصة." "Réalisation de projets de reboisement pour les institutions, communes et projets privés." %}
                     </p>
-
                 </div>
-
             </div>
 
-            <!-- Card 6 -->
-
-            <div class="group bg-white rounded-3xl overflow-hidden shadow hover:shadow-2xl transition duration-500">
-
-                <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=900&q=80"
-                     class="w-full h-64 object-cover group-hover:scale-105 transition duration-700">
+            <!-- CARD 6 -->
+            <div class="bg-white rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition group">
+                <img
+                    src="https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=900&auto=format&fit=crop"
+                    class="h-64 w-full object-cover group-hover:scale-105 transition duration-700"
+                    alt="">
 
                 <div class="p-8">
-
-                    <span class="text-4xl">ًں‘¨â€چًںŒ¾</span>
-
-                    <h3 class="text-2xl font-bold text-[#12372a] mt-5">
-                        ط§ظ„ط§ط³طھط´ط§ط±ط§طھ ط§ظ„ط²ط±ط§ط¹ظٹط©
+                    <div class="text-5xl mb-5">👨‍🌾</div>
+                    <h3 class="text-2xl font-black text-[#12372a]">
+                        {% translate_text "الاستشارات الزراعية" "Conseils agricoles" %}
                     </h3>
-
-                    <p class="text-gray-600 mt-4 leading-8">
-                        ظ…ط³ط§ط¹ط¯طھظƒ ظپظٹ ط§ط®طھظٹط§ط± ط§ظ„ظ†ط¨ط§طھط§طھ ظˆط§ظ„ط£ط´ط¬ط§ط± ط§ظ„ظ…ظ†ط§ط³ط¨ط© ظ„ظ…ط´ط±ظˆط¹ظƒ.
+                    <p class="mt-4 text-gray-600 leading-8">
+                        {% translate_text "نساعدك في اختيار الأشجار والنباتات المناسبة لمشروعك." "Nous vous aidons à choisir les arbres et plantes adaptés à votre projet." %}
                     </p>
-
                 </div>
-
             </div>
 
         </div>
@@ -238,113 +202,95 @@
     </div>
 
 </section>
+
 <!-- ================= WHY CHOOSE US ================= -->
 
 <section class="py-24 bg-white">
 
-    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+    <div
+        class="max-w-7xl mx-auto px-6"
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
         <div class="text-center mb-16">
-
-            <span class="text-green-700 font-semibold tracking-[4px] uppercase">
-                Why Choose Us
+            <span class="text-green-700 font-bold tracking-widest">
+                {% translate_text "لماذا نحن؟" "Pourquoi nous choisir ?" %}
             </span>
 
-            <h2 class="text-5xl font-bold text-[#12372a] mt-4">
-                ظ„ظ…ط§ط°ط§ طھط®طھط§ط± ظ…ط´طھظ„ط© ط§ظ„ط£ط·ظ„ط³طں
+            <h2 class="text-4xl lg:text-5xl font-black text-[#12372a] mt-5">
+                {% translate_text "خبرة وجودة في كل تفاصيل عملنا" "Expertise et qualité dans chaque détail" %}
             </h2>
 
-            <p class="text-gray-600 mt-6 max-w-3xl mx-auto leading-8">
-                ظ†ظ„طھط²ظ… ط¨طھظ‚ط¯ظٹظ… ط£ظپط¶ظ„ طھط¬ط±ط¨ط© ظ„ط¹ظ…ظ„ط§ط¦ظ†ط§ ظ…ظ† ط®ظ„ط§ظ„ ط§ظ„ط¬ظˆط¯ط©طŒ ط§ظ„ط®ط¨ط±ط©طŒ
-                ظˆط§ظ„ط§ظ‡طھظ…ط§ظ… ط¨ط£ط¯ظ‚ ط§ظ„طھظپط§طµظٹظ„ ظپظٹ ظƒظ„ ظ…ط´ط±ظˆط¹.
+            <p class="max-w-3xl mx-auto mt-6 text-gray-600 text-lg leading-8">
+                {% translate_text "نحرص على تقديم أفضل تجربة لعملائنا من خلال نباتات عالية الجودة وخدمات احترافية." "Nous veillons à offrir la meilleure expérience grâce à des plantes de qualité et des services professionnels." %}
             </p>
-
         </div>
 
-        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">ًںŒ³</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    ط¬ظˆط¯ط© ظ…ط¶ظ…ظˆظ†ط©
+            <!-- ITEM 1 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">🌱</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "جودة مضمونة" "Qualité garantie" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ط¬ظ…ظٹط¹ ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ظ†ط¨ط§طھط§طھ ظٹطھظ… ط§ط®طھظٹط§ط±ظ‡ط§ ط¨ط¹ظ†ط§ظٹط© ظ„ط¶ظ…ط§ظ† ط£ظپط¶ظ„ ط¬ظˆط¯ط©.
+                    {% translate_text "نختار أفضل الأشجار والنباتات لضمان نمو صحي ومظهر جميل." "Nous sélectionnons les meilleurs arbres et plantes pour garantir une croissance saine et un bel aspect." %}
                 </p>
-
             </div>
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">ًں‘¨â€چًںŒ¾</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    ط®ط¨ط±ط© ط·ظˆظٹظ„ط©
+            <!-- ITEM 2 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">👨‍🌾</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "خبرة زراعية" "Expérience agricole" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ط®ط¨ط±ط© ظپظٹ ظ…ط¬ط§ظ„ ط§ظ„ظ…ط´ط§طھظ„ ظˆط§ظ„طھط´ط¬ظٹط± ظˆطھظ‚ط¯ظٹظ… ط§ظ„ط­ظ„ظˆظ„ ط§ظ„ط²ط±ط§ط¹ظٹط©.
+                    {% translate_text "فريق لديه خبرة في مجال المشاتل والتشجير والحلول الزراعية." "Une équipe expérimentée dans les pépinières, le reboisement et les solutions agricoles." %}
                 </p>
-
             </div>
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">ًںڑڑ</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    طھظˆطµظٹظ„ ط¢ظ…ظ†
+            <!-- ITEM 3 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">🚚</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "توصيل آمن" "Livraison sécurisée" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ظ†ظ‚ظ„ ط§ظ„ظ†ط¨ط§طھط§طھ ظˆط§ظ„ط£ط´ط¬ط§ط± ط¨ط¹ظ†ط§ظٹط© ط­طھظ‰ طھطµظ„ ط¨ط­ط§ظ„ط© ظ…ظ…طھط§ط²ط©.
+                    {% translate_text "نضمن وصول النباتات إليك بعناية وحماية كاملة." "Nous garantissons une livraison soignée et sécurisée de vos plantes." %}
                 </p>
-
             </div>
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">ًںŒ±</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    طھظ†ظˆط¹ ظƒط¨ظٹط±
+            <!-- ITEM 4 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">🌳</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "تنوع كبير" "Grande diversité" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ظ…ط¦ط§طھ ط§ظ„ط£ظ†ظˆط§ط¹ ظ…ظ† ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ظ†ط¨ط§طھط§طھ ظ„طھظ†ط§ط³ط¨ ط¬ظ…ظٹط¹ ط§ظ„ط§ط­طھظٹط§ط¬ط§طھ.
+                    {% translate_text "مجموعة واسعة من الأشجار والنباتات لجميع الاستخدامات." "Une large gamme d'arbres et de plantes pour tous les besoins." %}
                 </p>
-
             </div>
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">ًں’¬</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    ط§ط³طھط´ط§ط±ط§طھ ظ…ط¬ط§ظ†ظٹط©
+            <!-- ITEM 5 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">💬</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "استشارة مجانية" "Consultation gratuite" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ظ†ط³ط§ط¹ط¯ظƒ ط¹ظ„ظ‰ ط§ط®طھظٹط§ط± ط§ظ„ط­ظ„ ط§ظ„ظ…ظ†ط§ط³ط¨ ظ‚ط¨ظ„ طھظ†ظپظٹط° ظ…ط´ط±ظˆط¹ظƒ.
+                    {% translate_text "نساعدك في اختيار الحل الأنسب قبل بدء مشروعك." "Nous vous aidons à choisir la meilleure solution avant votre projet." %}
                 </p>
-
             </div>
 
-            <div class="bg-[#f8f8f5] rounded-3xl p-8 text-center hover:shadow-xl transition">
-
-                <div class="text-5xl mb-5">â­گ</div>
-
-                <h3 class="text-2xl font-bold text-[#12372a]">
-                    ط±ط¶ط§ ط§ظ„ط¹ظ…ظ„ط§ط،
+            <!-- ITEM 6 -->
+            <div class="bg-[#f8f7f2] rounded-[30px] p-8 text-center hover:shadow-xl transition">
+                <div class="text-5xl mb-5">⭐</div>
+                <h3 class="text-2xl font-black text-[#12372a]">
+                    {% translate_text "رضا العملاء" "Satisfaction client" %}
                 </h3>
-
                 <p class="mt-4 text-gray-600 leading-8">
-                    ظ†ط³ط¹ظ‰ ط¯ط§ط¦ظ…ط§ظ‹ ظ„طھظ‚ط¯ظٹظ… ط®ط¯ظ…ط© ط§ط­طھط±ط§ظپظٹط© ظˆطھط¬ط±ط¨ط© ط´ط±ط§ط، ظ…ظ…ظٹط²ط©.
+                    {% translate_text "هدفنا تقديم خدمة مميزة وتجربة شراء ناجحة." "Notre objectif est d'offrir un service exceptionnel et une expérience réussie." %}
                 </p>
-
             </div>
 
         </div>
@@ -352,92 +298,79 @@
     </div>
 
 </section>
+
 <!-- ================= HOW WE WORK ================= -->
 
 <section class="py-24 bg-[#12372a] text-white">
 
-    <div class="max-w-7xl mx-auto px-6" dir="rtl">
+    <div
+        class="max-w-7xl mx-auto px-6"
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
-        <div class="text-center mb-20">
+        <div class="text-center mb-16">
 
-            <span class="tracking-[4px] uppercase text-green-300 font-semibold">
-                Our Process
+            <span class="text-green-300 font-bold tracking-widest">
+                {% translate_text "طريقة عملنا" "Notre processus" %}
             </span>
 
-            <h2 class="text-5xl font-bold mt-5">
-                ظƒظٹظپ ظ†ط¹ظ…ظ„طں
+            <h2 class="text-4xl lg:text-5xl font-black mt-5">
+                {% translate_text "خطوات بسيطة للحصول على أفضل خدمة" "Des étapes simples pour obtenir le meilleur service" %}
             </h2>
 
-            <p class="mt-6 max-w-3xl mx-auto text-gray-300 leading-8">
-                ط®ط·ظˆط§طھ ط¨ط³ظٹط·ط© طھط¶ظ…ظ† ط­طµظˆظ„ظƒ ط¹ظ„ظ‰ ط£ظپط¶ظ„ طھط¬ط±ط¨ط©طŒ ظ…ظ† ط£ظˆظ„ طھظˆط§طµظ„ ظˆط­طھظ‰ ط§ط³طھظ„ط§ظ… ط·ظ„ط¨ظƒ ط£ظˆ طھظ†ظپظٹط° ظ…ط´ط±ظˆط¹ظƒ.
+            <p class="max-w-3xl mx-auto mt-6 text-gray-300 text-lg leading-8">
+                {% translate_text "نرافقك من أول تواصل معنا حتى استلام طلبك أو إنهاء مشروعك." "Nous vous accompagnons du premier contact jusqu'à la livraison de votre commande ou la réalisation de votre projet." %}
             </p>
 
         </div>
 
-        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
             <div class="text-center">
-
-                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-bold shadow-lg">
+                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-black">
                     1
                 </div>
-
-                <h3 class="text-2xl font-bold mt-8">
-                    طھظˆط§طµظ„ ظ…ط¹ظ†ط§
+                <h3 class="text-2xl font-bold mt-7">
+                    {% translate_text "تواصل معنا" "Contactez-nous" %}
                 </h3>
-
-                <p class="mt-4 text-gray-300 leading-8">
-                    ط£ط®ط¨ط±ظ†ط§ ط¨ظ…ط§ طھط­طھط§ط¬ظ‡ ط£ظˆ ط§ط´ط±ط­ ظ„ظ†ط§ ظ…ط´ط±ظˆط¹ظƒ.
+                <p class="text-gray-300 mt-4 leading-7">
+                    {% translate_text "شاركنا احتياجاتك وسنساعدك في اختيار الحل المناسب." "Partagez vos besoins et nous vous aiderons à choisir la solution adaptée." %}
                 </p>
-
             </div>
 
             <div class="text-center">
-
-                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-bold shadow-lg">
+                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-black">
                     2
                 </div>
-
-                <h3 class="text-2xl font-bold mt-8">
-                    ط§ظ„ط§ط³طھط´ط§ط±ط©
+                <h3 class="text-2xl font-bold mt-7">
+                    {% translate_text "الدراسة والاستشارة" "Étude et conseil" %}
                 </h3>
-
-                <p class="mt-4 text-gray-300 leading-8">
-                    ظ†ط±ط´ط­ ظ„ظƒ ط£ظپط¶ظ„ ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ط®ط¯ظ…ط§طھ ط§ظ„ظ…ظ†ط§ط³ط¨ط©.
+                <p class="text-gray-300 mt-4 leading-7">
+                    {% translate_text "نحدد أفضل الأشجار والخدمات التي تناسب مشروعك." "Nous définissons les meilleurs arbres et services adaptés à votre projet." %}
                 </p>
-
             </div>
 
             <div class="text-center">
-
-                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-bold shadow-lg">
+                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-black">
                     3
                 </div>
-
-                <h3 class="text-2xl font-bold mt-8">
-                    طھط¬ظ‡ظٹط² ط§ظ„ط·ظ„ط¨
+                <h3 class="text-2xl font-bold mt-7">
+                    {% translate_text "التجهيز" "Préparation" %}
                 </h3>
-
-                <p class="mt-4 text-gray-300 leading-8">
-                    ظٹطھظ… طھط¬ظ‡ظٹط² ط§ظ„ط£ط´ط¬ط§ط± ظˆط§ظ„ظ†ط¨ط§طھط§طھ ط¨ط¹ظ†ط§ظٹط© ظپط§ط¦ظ‚ط©.
+                <p class="text-gray-300 mt-4 leading-7">
+                    {% translate_text "نجهز النباتات بعناية قبل التوصيل." "Nous préparons soigneusement les plantes avant la livraison." %}
                 </p>
-
             </div>
 
             <div class="text-center">
-
-                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-bold shadow-lg">
+                <div class="w-24 h-24 mx-auto rounded-full bg-green-600 flex items-center justify-center text-4xl font-black">
                     4
                 </div>
-
-                <h3 class="text-2xl font-bold mt-8">
-                    ط§ظ„طھظˆطµظٹظ„ ظˆط§ظ„طھظ†ظپظٹط°
+                <h3 class="text-2xl font-bold mt-7">
+                    {% translate_text "التوصيل والتنفيذ" "Livraison et réalisation" %}
                 </h3>
-
-                <p class="mt-4 text-gray-300 leading-8">
-                    ظ†ظˆطµظ„ ط·ظ„ط¨ظƒ ط£ظˆ ظ†ظ†ظپط° ظ…ط´ط±ظˆط¹ظƒ ط¨ط£ط¹ظ„ظ‰ ط¬ظˆط¯ط©.
+                <p class="text-gray-300 mt-4 leading-7">
+                    {% translate_text "نضمن وصول طلبك أو تنفيذ مشروعك بأفضل جودة." "Nous assurons la livraison ou la réalisation de votre projet avec la meilleure qualité." %}
                 </p>
-
             </div>
 
         </div>
@@ -445,71 +378,31 @@
     </div>
 
 </section>
-<section class="py-28 bg-[#f6f5f2]">
 
-    <div class="max-w-7xl mx-auto px-6">
+<!-- ================= FINAL CTA ================= -->
 
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
+<section class="py-24 bg-[#f8f7f2]">
 
-            <!-- ط§ظ„طµظˆط±ط© -->
+    <div
+        class="max-w-5xl mx-auto px-6 text-center"
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
-            <div>
+        <h2 class="text-4xl lg:text-5xl font-black text-[#12372a]">
+            {% translate_text "هل لديك مشروع أخضر؟" "Avez-vous un projet vert ?" %}
+        </h2>
 
-                <img
-                    src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1400&auto=format&fit=crop"
-                    class="rounded-[35px] shadow-2xl w-full h-[600px] object-cover">
+        <p class="mt-6 text-gray-600 text-lg leading-8">
+            {% translate_text "تواصل معنا اليوم واحصل على استشارة تناسب احتياجاتك." "Contactez-nous aujourd'hui et obtenez un conseil adapté à vos besoins." %}
+        </p>
 
-            </div>
-
-            <!-- ط§ظ„ظ†طµ -->
-
-            <div dir="rtl">
-
-                <span class="inline-block bg-green-100 text-green-800 px-5 py-2 rounded-full font-semibold">
-
-                    ًںŒ؟ ظ…ط´طھظ„ط© ط§ظ„ط£ط·ظ„ط³
-
-                </span>
-
-                <h2 class="text-5xl font-bold text-[#12372a] mt-8 leading-tight">
-
-                    ظ„ظ†ط³ط§ط¹ط¯ظƒ ظپظٹ ط¥ظ†ط´ط§ط،
-                    <br>
-                    ظ…ط³ط§ط­ط© ط®ط¶ط±ط§ط، ط§ط³طھط«ظ†ط§ط¦ظٹط©
-
-                </h2>
-
-                <p class="text-gray-600 text-lg leading-9 mt-8">
-
-                    ط³ظˆط§ط، ظƒظ†طھ طھط¨ط­ط« ط¹ظ† ط£ط´ط¬ط§ط± ظ…ط«ظ…ط±ط©طŒ ظ†ط¨ط§طھط§طھ ط²ظٹظ†ط©طŒ ظ…ط´ط±ظˆط¹ طھط´ط¬ظٹط±
-                    ط£ظˆ طھظ†ط³ظٹظ‚ ط­ط¯ظٹظ‚ط©طŒ ظپط¥ظ† ظپط±ظٹظ‚ظ†ط§ ط¬ط§ظ‡ط² ظ„طھظ‚ط¯ظٹظ… ط£ظپط¶ظ„ ط§ظ„ط­ظ„ظˆظ„
-                    ط§ظ„طھظٹ طھظ†ط§ط³ط¨ ط§ط­طھظٹط§ط¬ط§طھظƒ ط¨ط£ط¹ظ„ظ‰ ط¬ظˆط¯ط© ظˆط§ط­طھط±ط§ظپظٹط©.
-
-                </p>
-
-                <div class="flex flex-wrap gap-5 mt-10">
-
-                    <a href="{% url 'products' %}"
-                       class="bg-[#12372a] hover:bg-green-700 text-white px-8 py-4 rounded-xl font-bold transition">
-
-                        طھطµظپط­ ط§ظ„ظ…ظ†طھط¬ط§طھ
-
-                    </a>
-
-                    <a href="{% url 'contact' %}"
-                       class="border-2 border-[#12372a] text-[#12372a] hover:bg-[#12372a] hover:text-white px-8 py-4 rounded-xl font-bold transition">
-
-                        طھظˆط§طµظ„ ظ…ط¹ظ†ط§
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
+        <a
+            href="{% url 'contact' %}"
+            class="inline-block mt-10 bg-[#12372a] hover:bg-green-700 text-white px-10 py-5 rounded-2xl font-bold transition shadow-lg">
+            {% translate_text "تواصل معنا الآن" "Contactez-nous maintenant" %}
+        </a>
 
     </div>
 
 </section>
+
 {% endblock %}

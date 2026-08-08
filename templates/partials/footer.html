@@ -1,270 +1,204 @@
-{% load i18n %}
+﻿{% load i18n %}
+{% load site_tags %}
 
 <footer class="bg-[#0b3d2e] text-white mt-24">
+    <div class="max-w-7xl mx-auto px-6 py-16" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
 
-<div class="max-w-7xl mx-auto px-6 py-16">
+            <!-- ==========================
+                     Logo & Description
+            ========================== -->
+            <div>
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white flex items-center justify-center shadow-lg">
+                        {% if site_settings and site_settings.logo %}
+                            <img src="{{ site_settings.logo.url }}"
+                                 alt="{{ site_settings.site_name_ar }}"
+                                 class="w-full h-full object-cover">
+                        {% else %}
+                            <i class="fa-solid fa-tree text-3xl text-green-700"></i>
+                        {% endif %}
+                    </div>
 
-    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl font-bold">
+                            {% if site_settings %}
+                                {% if LANGUAGE_CODE == 'fr' and site_settings.site_name_fr %}
+                                    {{ site_settings.site_name_fr }}
+                                {% else %}
+                                    {{ site_settings.site_name_ar }}
+                                {% endif %}
+                            {% else %}
+                                Atlas Nursery
+                            {% endif %}
+                        </h2>
 
-        <!-- ==========================
-                Logo
-        ========================== -->
+                        <p class="text-green-200 text-sm mt-1">
+                            {% if site_settings %}
+                                {% if LANGUAGE_CODE == 'fr' and site_settings.site_name_fr %}
+                                    {{ site_settings.site_name_ar }}
+                                {% else %}
+                                    {{ site_settings.site_name_fr }}
+                                {% endif %}
+                            {% else %}
+                                Premium Nursery
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
 
-        <div>
+                <p class="text-green-100 leading-8">
+                    {% translate_text "متخصصون في بيع الأشجار المثمرة، وأشجار الزينة، والنباتات، والخدمات الزراعية بأفضل جودة وأسعار مناسبة." "Spécialistes dans la vente d'arbres fruitiers, d'ornement, de plantes et de services agricoles au meilleur prix et qualité." %}
+                </p>
+            </div>
 
-            <div class="flex items-center gap-4 mb-5">
+            <!-- ==========================
+                     Quick Links
+            ========================== -->
+            <div>
+                <h3 class="font-bold text-xl mb-5">
+                    {% translate_text "روابط سريعة" "Liens rapides" %}
+                </h3>
 
-                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white flex items-center justify-center shadow-lg">
+                <ul class="space-y-3">
+                    <li>
+                        <a href="/" class="hover:text-green-300 transition">
+                            {% translate_text "الرئيسية" "Accueil" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/products/" class="hover:text-green-300 transition">
+                            {% translate_text "المنتجات" "Produits" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/services/" class="hover:text-green-300 transition">
+                            {% translate_text "الخدمات" "Services" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about/" class="hover:text-green-300 transition">
+                            {% translate_text "من نحن" "À propos" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/contact/" class="hover:text-green-300 transition">
+                            {% translate_text "اتصل بنا" "Contact" %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-                    {% if site_settings and site_settings.logo %}
+            <!-- ==========================
+                     Contact
+            ========================== -->
+            <div>
+                <h3 class="font-bold text-xl mb-5">
+                    {% translate_text "تواصل معنا" "Contactez-nous" %}
+                </h3>
 
-                        <img
-                            src="{{ site_settings.logo.url }}"
-                            alt="{{ site_settings.site_name_ar }}"
-                            class="w-full h-full object-cover">
-
-                    {% else %}
-
-                        <i class="fa-solid fa-tree text-3xl text-green-700"></i>
-
+                <div class="space-y-4">
+                    {% if site_settings.address %}
+                    <p class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1"></i>
+                        <span>{{ site_settings.address }}</span>
+                    </p>
                     {% endif %}
 
-                </div>
-
-                <div>
-
-                    <h2 class="text-3xl font-bold">
-
-                        {% if site_settings %}
-                            {{ site_settings.site_name_ar }}
-                        {% else %}
-                            Atlas Nursery
-                        {% endif %}
-
-                    </h2>
-
-                    <p class="text-green-200 text-sm mt-1">
-
-                        {% if site_settings %}
-                            {{ site_settings.site_name_fr }}
-                        {% else %}
-                            Premium Nursery
-                        {% endif %}
-
+                    {% if site_settings.city %}
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-city"></i>
+                        <span>{{ site_settings.city }}</span>
                     </p>
+                    {% endif %}
 
+                    {% if site_settings.phone %}
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone"></i>
+                        <span dir="ltr">{{ site_settings.phone }}</span>
+                    </p>
+                    {% endif %}
+
+                    {% if site_settings.phone2 %}
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span dir="ltr">{{ site_settings.phone2 }}</span>
+                    </p>
+                    {% endif %}
+
+                    {% if site_settings.whatsapp %}
+                    <p class="flex items-center gap-3">
+                        <i class="fab fa-whatsapp"></i>
+                        <span dir="ltr">{{ site_settings.whatsapp }}</span>
+                    </p>
+                    {% endif %}
+
+                    {% if site_settings.email %}
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>{{ site_settings.email }}</span>
+                    </p>
+                    {% endif %}
+
+                    {% if site_settings.email2 %}
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope-open"></i>
+                        <span>{{ site_settings.email2 }}</span>
+                    </p>
+                    {% endif %}
                 </div>
-
             </div>
 
-            <p class="text-green-100 leading-8">
+            <!-- ==========================
+                     Social Media
+            ========================== -->
+            <div>
+                <h3 class="font-bold text-xl mb-5">
+                    {% translate_text "تابعنا" "Suivez-nous" %}
+                </h3>
 
-                {% if LANGUAGE_CODE == "ar" %}
-                    {{ site_settings.site_description_ar|default:"متخصصون في بيع الأشجار المثمرة، وأشجار الزينة، والنباتات، والخدمات الزراعية بأفضل جودة وأسعار مناسبة." }}
-                {% else %}
-                    {{ site_settings.site_description_fr|default:"Pépinière spécialisée dans les arbres fruitiers, les plantes ornementales et les services agricoles." }}
-                {% endif %}
-
-            </p>
-
-        </div>
-
-        <!-- ==========================
-                Quick Links
-        ========================== -->
-
-        <div>
-
-            <h3 class="font-bold text-xl mb-5">
-                {% translate_text "روابط سريعة" "Liens rapides" %}
-            </h3>
-
-            <ul class="space-y-3">
-
-                <li>
-                    <a href="/" class="hover:text-green-300 transition">
-                        {% translate_text "الرئيسية" "Maison" %}
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/products/" class="hover:text-green-300 transition">
-                        {% translate_text "المنتجات" "Produits" %}
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/services/" class="hover:text-green-300 transition">
-                        {% translate_text "الخدمات" "Services" %}
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/about/" class="hover:text-green-300 transition">
-                        {% translate_text "من نحن" "Qui sommes-nous ?" %}
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/contact/" class="hover:text-green-300 transition">
-                        {% translate_text "اتصل بنا" "Contactez-nous" %}
-                    </a>
-                </li>
-
-            </ul>
-
-        </div>
-
-        <!-- ==========================
-                Contact
-        ========================== -->
-
-        <div>
-
-            <h3 class="font-bold text-xl mb-5">
-                {% translate_text "تواصل معنا" "Contactez-nous" %}
-            </h3>
-
-            <div class="space-y-4">
-
-                {% if site_settings.address %}
-                <p class="flex items-start gap-3">
-                    <i class="fa-solid fa-location-dot mt-1"></i>
-                    <span>{{ site_settings.address }}</span>
-                </p>
-                {% endif %}
-
-                {% if site_settings.city %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-solid fa-city"></i>
-                    <span>
-                        {{ site_settings.city }}
-                        {% if site_settings.state %} - {{ site_settings.state }}{% endif %}
-                        {% if site_settings.country %} - {{ site_settings.country }}{% endif %}
-                    </span>
-                </p>
-                {% endif %}
-
-                {% if site_settings.phone %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>{{ site_settings.phone }}</span>
-                </p>
-                {% endif %}
-
-                {% if site_settings.phone2 %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <span>{{ site_settings.phone2 }}</span>
-                </p>
-                {% endif %}
-
-                {% if site_settings.whatsapp %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <a href="https://wa.me/{{ site_settings.whatsapp }}"
-                       target="_blank"
-                       class="hover:text-green-300">
-                        {{ site_settings.whatsapp }}
-                    </a>
-                </p>
-                {% endif %}
-
-                {% if site_settings.email %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>{{ site_settings.email }}</span>
-                </p>
-                {% endif %}
-
-                {% if site_settings.email2 %}
-                <p class="flex items-center gap-3">
-                    <i class="fa-solid fa-envelope-open"></i>
-                    <span>{{ site_settings.email2 }}</span>
-                </p>
-                {% endif %}
-
-            </div>
-
-        </div>
-
-        <!-- ==========================
-                Social Media
-        ========================== -->
-
-        <div>
-
-            <h3 class="font-bold text-xl mb-5">
-                {% translate_text "تابعنا" "Suivez-nous" %}
-            </h3>
-
-            <div class="flex flex-wrap gap-4 text-2xl">
-
-                {% for social in social_links %}
-
+                <div class="flex flex-wrap gap-4 text-2xl">
+                    {% for social in social_links %}
                     <a href="{{ social.url }}"
                        target="_blank"
                        class="hover:text-green-300 transition"
-                       title="{{ social.title|default:social.platform }}">
-
+                       title="{{ social.platform }}">
                         <i class="{{ social.icon }}"></i>
-
                     </a>
-
-                {% empty %}
-
-                    <span class="text-green-200">
-                        {% translate_text "لا توجد روابط حالياً" "Il n'y a aucun lien actuellement" %}
-                    </span>
-
-                {% endfor %}
-
+                    {% empty %}
+                    <p class="text-green-200">
+                        {% translate_text "لا توجد روابط حالياً" "Aucun lien disponible" %}
+                    </p>
+                    {% endfor %}
+                </div>
             </div>
 
         </div>
 
-    </div>
-
-    <!-- ==========================
-            Copyright
-    ========================== -->
-
-    <div class="border-t border-green-700 mt-12 pt-8">
-
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-
-            <p class="text-green-200 text-center md:text-start">
-
-                © {% now "Y" %}
-
-                {% if site_settings %}
-                    {{ site_settings.site_name_ar }}
-                {% else %}
-                    Atlas Nursery
-                {% endif %}
-
-                - {% translate_text "جميع الحقوق محفوظة." "Tous droits réservés." %}
-
-            </p>
-
-            <div class="text-green-300 text-sm">
-
-                {% if site_settings.footer_text_ar %}
-                    {% if LANGUAGE_CODE == "ar" %}
-                        {{ site_settings.footer_text_ar }}
+        <!-- ==========================
+                 Copyright
+        ========================== -->
+        <div class="border-t border-green-700 mt-12 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-green-200 text-center md:text-start">
+                    © {% now "Y" %}
+                    {% if site_settings %}
+                        {% if LANGUAGE_CODE == 'fr' and site_settings.site_name_fr %}
+                            {{ site_settings.site_name_fr }}
+                        {% else %}
+                            {{ site_settings.site_name_ar }}
+                        {% endif %}
                     {% else %}
-                        {{ site_settings.footer_text_fr }}
+                        Atlas Nursery
                     {% endif %}
-                {% else %}
-                    {% translate_text "تم تطوير الموقع بعناية ❤️" "Le site Web a été soigneusement développé ❤️" %}
-                {% endif %}
+                    - {% translate_text "جميع الحقوق محفوظة." "Tous droits réservés." %}
+                </p>
 
+                <div class="text-green-300 text-sm">
+                    {% translate_text "تم تطوير الموقع بعناية ❤️" "Développé avec soin ❤️" %}
+                </div>
             </div>
-
         </div>
 
     </div>
-
-</div>
-
 </footer>

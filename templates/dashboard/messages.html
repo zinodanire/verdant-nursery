@@ -1,5 +1,7 @@
-{% load i18n %}
+﻿
 {% extends "dashboard/base.html" %}
+{% load i18n %}
+
 
 {% block title %}
 الرسائل
@@ -7,105 +9,117 @@
 
 {% block content %}
 
-<h1 class="text-3xl font-bold mb-8">
-    رسائل العملاء
-</h1>
+<div class="space-y-6" dir="rtl">
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                <i class="fas fa-inbox text-green-700"></i>
+                <span>رسائل العملاء</span>
+            </h1>
+            <p class="text-gray-500 mt-2">
+                عرض واستعراض جميع الرسائل الواردة من نموذج التواصل.
+            </p>
+        </div>
+    </div>
 
-    <table class="w-full text-right">
+    <!-- Messages Table Card -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
 
-        <thead class="bg-green-700 text-white">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
 
-            <tr>
+                <thead class="bg-green-700 text-white">
+                    <tr>
+                        <th class="p-4 font-bold text-sm">الاسم</th>
+                        <th class="p-4 font-bold text-sm">البريد الإلكتروني</th>
+                        <th class="p-4 font-bold text-sm">التاريخ</th>
+                        <th class="p-4 font-bold text-sm">الحالة</th>
+                        <th class="p-4 font-bold text-sm text-center">الإجراءات</th>
+                    </tr>
+                </thead>
 
-                <th class="p-4">الاسم</th>
+                <tbody class="divide-y divide-gray-100 text-gray-700">
 
-                <th class="p-4">البريد الإلكتروني</th>
+                {% for message in messages_list %}
 
-                <th class="p-4">التاريخ</th>
+                    <tr class="hover:bg-gray-50 transition">
 
-                <th class="p-4">الحالة</th>
+                        <td class="p-4 font-semibold text-gray-800">
+                            {{ message.name }}
+                        </td>
 
-                <th class="p-4">الإجراءات</th>
+                        <td class="p-4 text-gray-600">
+                            {% if message.email %}
+                                <a href="mailto:{{ message.email }}" class="hover:text-green-700 transition">
+                                    {{ message.email }}
+                                </a>
+                            {% else %}
+                                <span class="text-gray-400">---</span>
+                            {% endif %}
+                        </td>
 
-            </tr>
+                        <td class="p-4 text-gray-500 text-sm">
+                            {{ message.created_at|date:"Y-m-d H:i" }}
+                        </td>
 
-        </thead>
+                        <td class="p-4">
+                            {% if message.is_read %}
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800">
+                                    <i class="fas fa-check-circle text-xs"></i>
+                                    تمت القراءة
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 animate-pulse">
+                                    <i class="fas fa-envelope text-xs"></i>
+                                    جديدة
+                                </span>
+                            {% endif %}
+                        </td>
 
-        <tbody>
+                        <td class="p-4">
+                            <div class="flex items-center justify-center gap-2">
+                                <a href="{% url 'dashboard:dashboard_message_detail' message.id %}"
+                                   class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-sm font-medium transition inline-flex items-center gap-1.5"
+                                   title="عرض">
+                                    <i class="fas fa-eye text-xs"></i>
+                                    <span>عرض</span>
+                                </a>
 
-        {% for message in messages_list %}
+                                <a href="{% url 'dashboard:dashboard_message_delete' message.id %}"
+                                   class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-xl text-sm font-medium transition inline-flex items-center gap-1.5"
+                                   title="حذف"
+                                   onclick="return confirm('هل أنت تأكد من حذف هذه الرسالة؟');">
+                                    <i class="fas fa-trash-alt text-xs"></i>
+                                    <span>حذف</span>
+                                </a>
+                            </div>
+                        </td>
 
-            <tr class="border-b hover:bg-gray-50">
+                    </tr>
 
-                <td class="p-4">
-                    {{ message.name }}
-                </td>
+                {% empty %}
 
-                <td class="p-4">
-                    {{ message.email }}
-                </td>
+                    <tr>
+                        <td colspan="5" class="text-center p-12 text-gray-500">
+                            <div class="text-5xl text-gray-300 mb-3">
+                                <i class="fas fa-envelope-open"></i>
+                            </div>
+                            <p class="text-lg font-medium text-gray-600">
+                                لا توجد رسائل حالياً.
+                            </p>
+                        </td>
+                    </tr>
 
-                <td class="p-4">
-                    {{ message.created_at|date:"Y-m-d H:i" }}
-                </td>
+                {% endfor %}
 
-                <td class="p-4">
+                </tbody>
 
-                    {% if message.is_read %}
+            </table>
+        </div>
 
-                        <span class="text-green-700 font-bold">
-                            تمت القراءة
-                        </span>
-
-                    {% else %}
-
-                        <span class="text-red-600 font-bold">
-                            جديدة
-                        </span>
-
-                    {% endif %}
-
-                </td>
-
-                <td class="p-4">
-
-                    <a href="{% url 'dashboard_message_detail' message.id %}"
-                       class="bg-blue-600 text-white px-3 py-2 rounded-lg">
-
-                        عرض
-
-                    </a>
-
-                    <a href="{% url 'dashboard_message_delete' message.id %}"
-                       class="bg-red-600 text-white px-3 py-2 rounded-lg mr-2">
-
-                        حذف
-
-                    </a>
-
-                </td>
-
-            </tr>
-
-        {% empty %}
-
-            <tr>
-
-                <td colspan="5" class="text-center p-8 text-gray-500">
-
-                    لا توجد رسائل.
-
-                </td>
-
-            </tr>
-
-        {% endfor %}
-
-        </tbody>
-
-    </table>
+    </div>
 
 </div>
 

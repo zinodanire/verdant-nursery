@@ -1,538 +1,358 @@
-{% extends "dashboard/base.html" %}
+﻿{% extends "dashboard/base.html" %}
 {% load i18n %}
+
+{% block title %}إعدادات الموقع{% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto">
+<div class="max-w-7xl mx-auto py-8 px-4 md:px-6" dir="rtl">
 
-    <h1 class="text-3xl font-bold mb-8">
-        إعدادات الموقع
-    </h1>
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                <i class="fas fa-sliders text-green-700"></i>
+                <span>إعدادات الموقع</span>
+            </h1>
+            <p class="text-gray-500 mt-1">التحكم في بيانات المتجر، الشحن، الصور والوظائف العامة.</p>
+        </div>
+    </div>
 
-    <form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data" class="space-y-8">
 
         {% csrf_token %}
 
-        <div class="bg-white rounded-xl shadow-lg p-8">
+        <!-- ================= BASIC INFO ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
 
-            <h2 class="text-2xl font-bold border-b pb-3 mb-6">
-                معلومات الموقع
+            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fas fa-circle-info text-green-600"></i>
+                <span>معلومات الموقع الأساسية</span>
             </h2>
 
             <div class="grid lg:grid-cols-2 gap-6">
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        اسم الموقع بالعربية
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">اسم الموقع بالعربية</label>
                     {{ form.site_name_ar }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        اسم الموقع بالفرنسية
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">اسم الموقع بالفرنسية</label>
                     {{ form.site_name_fr }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        وصف الموقع بالعربية
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">وصف الموقع بالعربية</label>
                     {{ form.site_description_ar }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        وصف الموقع بالفرنسية
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">وصف الموقع بالفرنسية</label>
                     {{ form.site_description_fr }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الهاتف الأول
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">الهاتف الأول</label>
                     {{ form.phone }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الهاتف الثاني
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">الهاتف الثاني</label>
                     {{ form.phone2 }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        واتساب
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">واتساب</label>
                     {{ form.whatsapp }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        رابط واتساب
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">رابط واتساب المباشر</label>
                     {{ form.whatsapp_link }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        البريد الإلكتروني
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">البريد الإلكتروني</label>
                     {{ form.email }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        البريد الإلكتروني الثاني
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">البريد الإلكتروني الثاني</label>
                     {{ form.email2 }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الموقع الإلكتروني
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">رابط الموقع الإلكتروني</label>
                     {{ form.website }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        خرائط Google
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">رابط خرائط Google</label>
                     {{ form.google_maps }}
                 </div>
 
                 <div class="lg:col-span-2">
-                    <label class="block font-semibold mb-2">
-                        العنوان
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">العنوان الكامل</label>
                     {{ form.address }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الرمز البريدي
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">الرمز البريدي</label>
                     {{ form.postal_code }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        المدينة
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">المدينة</label>
                     {{ form.city }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الولاية
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">الولاية / المنطقة</label>
                     {{ form.state }}
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-2">
-                        الدولة
-                    </label>
+                    <label class="block font-semibold mb-2 text-gray-700">الدولة</label>
                     {{ form.country }}
                 </div>
 
             </div>
-                        <hr class="my-10">
+
+        </div>
 
 
-            <h2 class="text-2xl font-bold border-b pb-3 mb-6">
-                الصور الرئيسية
+        <!-- ================= MAIN IMAGES ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+
+            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fas fa-images text-green-600"></i>
+                <span>الصور الرئيسية</span>
             </h2>
-
 
             <div class="grid lg:grid-cols-3 gap-6">
 
-
-                <div>
-
-                    <label class="block font-semibold mb-2">
-                        شعار الموقع
-                    </label>
-
+                <div class="p-4 border border-gray-100 rounded-xl bg-gray-50">
+                    <label class="block font-semibold mb-2 text-gray-700">شعار الموقع (Logo)</label>
                     {{ form.logo }}
-
                 </div>
 
-
-
-                <div>
-
-                    <label class="block font-semibold mb-2">
-                        أيقونة الموقع
-                    </label>
-
+                <div class="p-4 border border-gray-100 rounded-xl bg-gray-50">
+                    <label class="block font-semibold mb-2 text-gray-700">أيقونة المتصفح (Favicon)</label>
                     {{ form.favicon }}
-
                 </div>
 
-
-
-                <div>
-
-                    <label class="block font-semibold mb-2">
-                        صورة الواجهة الرئيسية
-                    </label>
-
+                <div class="p-4 border border-gray-100 rounded-xl bg-gray-50">
+                    <label class="block font-semibold mb-2 text-gray-700">صورة الواجهة الرئيسية (Hero Image)</label>
                     {{ form.hero_image }}
-
                 </div>
-
 
             </div>
 
+        </div>
 
 
+        <!-- ================= SHIPPING & ORDERS ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
 
-            <hr class="my-10">
-
-
-
-            <h2 class="text-2xl font-bold border-b pb-3 mb-6">
-                إعدادات الشحن والطلبات
+            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fas fa-truck-fast text-green-600"></i>
+                <span>إعدادات الشحن والطلبات</span>
             </h2>
-
-
 
             <div class="grid lg:grid-cols-3 gap-6">
 
-
                 <div>
-
-                    <label class="block font-semibold mb-2">
-                        سعر التوصيل
-                    </label>
-
+                    <label class="block font-semibold mb-2 text-gray-700">سعر التوصيل</label>
                     {{ form.shipping_price }}
-
                 </div>
 
-
-
                 <div>
-
-                    <label class="block font-semibold mb-2">
-                        الشحن المجاني ابتداء من
-                    </label>
-
+                    <label class="block font-semibold mb-2 text-gray-700">الشحن المجاني ابتداءً من</label>
                     {{ form.free_shipping_from }}
-
                 </div>
 
-
-
                 <div>
-
-                    <label class="block font-semibold mb-2">
-                        الحد الأدنى للطلب
-                    </label>
-
+                    <label class="block font-semibold mb-2 text-gray-700">الحد الأدنى للطلب</label>
                     {{ form.minimum_order_price }}
-
                 </div>
 
-
-
                 <div>
-
-                    <label class="block font-semibold mb-2">
-                        مدة التوصيل بالأيام
-                    </label>
-
+                    <label class="block font-semibold mb-2 text-gray-700">مدة التوصيل المتوقعة (بالأيام)</label>
                     {{ form.estimated_delivery_days }}
-
                 </div>
-
-
 
                 <div>
-
-                    <label class="block font-semibold mb-2">
-                        العملة
-                    </label>
-
+                    <label class="block font-semibold mb-2 text-gray-700">العملة</label>
                     {{ form.currency }}
-
                 </div>
-
 
             </div>
 
+        </div>
 
 
+        <!-- ================= SITE CONTROLS ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
 
-            <hr class="my-10">
-                        <h2 class="text-2xl font-bold border-b pb-3 mb-6">
-                التحكم في الموقع
+            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fas fa-toggle-on text-green-600"></i>
+                <span>التحكم في خصائص الموقع</span>
             </h2>
 
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
 
-            <div class="grid lg:grid-cols-2 gap-6">
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.orders_enabled }}
+                    <span class="font-semibold text-gray-800">تفعيل استقبال الطلبات</span>
+                </label>
 
-                    <label class="font-semibold">
-                        تفعيل الطلبات
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.show_prices }}
+                    <span class="font-semibold text-gray-800">إظهار الأسعار</span>
+                </label>
 
-                    <label class="font-semibold">
-                        إظهار الأسعار
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.show_stock }}
+                    <span class="font-semibold text-gray-800">إظهار كمية المخزون</span>
+                </label>
 
-                    <label class="font-semibold">
-                        إظهار المخزون
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.maintenance_mode }}
+                    <span class="font-semibold text-gray-800">وضع الصيانة</span>
+                </label>
 
-                    <label class="font-semibold">
-                        وضع الصيانة
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.allow_guest_checkout }}
+                    <span class="font-semibold text-gray-800">السماح للشراء بدون حساب</span>
+                </label>
 
-                    <label class="font-semibold">
-                        السماح بالشراء بدون حساب
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.enable_reviews }}
+                    <span class="font-semibold text-gray-800">تفعيل تقييمات المنتجات</span>
+                </label>
 
-                    <label class="font-semibold">
-                        تفعيل التقييمات
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.enable_wishlist }}
+                    <span class="font-semibold text-gray-800">تفعيل قائمة المفضلة</span>
+                </label>
 
-                    <label class="font-semibold">
-                        تفعيل المفضلة
-                    </label>
-
-                </div>
-
-
-
-                <div class="flex items-center gap-3">
-
+                <label class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition cursor-pointer">
                     {{ form.enable_compare }}
+                    <span class="font-semibold text-gray-800">تفعيل مقارنة المنتجات</span>
+                </label>
 
-                    <label class="font-semibold">
-                        تفعيل المقارنة
-                    </label>
+            </div>
+
+        </div>
+
+
+        <!-- ================= SOCIAL MEDIA LINKS ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+
+            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fas fa-share-nodes text-green-600"></i>
+                <span>وسائل التواصل الاجتماعي</span>
+            </h2>
+
+            {{ social_formset.management_form }}
+
+            <div class="space-y-6">
+
+                {% for social_form in social_formset %}
+
+                <div class="border border-gray-200 rounded-xl p-6 bg-gray-50/50">
+
+                    {{ social_form.id }}
+
+                    <div class="grid lg:grid-cols-2 gap-6">
+
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">المنصة</label>
+                            {{ social_form.platform }}
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">الرابط المباشر</label>
+                            {{ social_form.url }}
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">أيقونة FontAwesome</label>
+                            {{ social_form.icon }}
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">ترتيب الظهور</label>
+                            {{ social_form.order }}
+                        </div>
+
+                        <div class="flex items-center gap-6 pt-2">
+                            <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-700">
+                                {{ social_form.active }}
+                                <span>مفعل</span>
+                            </label>
+
+                            {% if social_form.instance.pk %}
+                            <label class="flex items-center gap-2 cursor-pointer font-medium text-red-600">
+                                {{ social_form.DELETE }}
+                                <span>حذف المنصة</span>
+                            </label>
+                            {% endif %}
+                        </div>
+
+                    </div>
 
                 </div>
 
+                {% endfor %}
 
-            </div>
-             <hr class="my-10">
-
-<h2 class="text-2xl font-bold border-b pb-3 mb-6">
-    وسائل التواصل الاجتماعي
-</h2>
-
-{{ social_formset.management_form }}
-
-<div class="space-y-6">
-
-    {% for social_form in social_formset %}
-
-    <div class="border rounded-xl p-6 bg-gray-50">
-
-        {{ social_form.id }}
-
-        <div class="grid lg:grid-cols-2 gap-6">
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    المنصة
-                </label>
-                {{ social_form.platform }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    الرابط
-                </label>
-                {{ social_form.url }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    أيقونة FontAwesome
-                </label>
-                {{ social_form.icon }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    الترتيب
-                </label>
-                {{ social_form.order }}
-            </div>
-
-            <div class="flex items-center gap-3">
-                {{ social_form.active }}
-                <label>نشط</label>
-            </div>
-
-            {% if social_form.instance.pk %}
-            <div class="flex items-center gap-3">
-                {{ social_form.DELETE }}
-                <label class="text-red-600">
-                    حذف
-                </label>
-            </div>
-            {% endif %}
-
-        </div>
-
-    </div>
-
-    {% endfor %}
-
-</div>
-
-<hr class="my-10">
-
-
-            <hr class="my-10">
-            <hr class="my-10">
-
-<h2 class="text-2xl font-bold border-b pb-3 mb-6">
-    روابط التواصل الاجتماعي
-</h2>
-
-{{ social_formset.management_form }}
-
-<div class="space-y-6">
-
-    {% for social_form in social_formset %}
-
-    <div class="border rounded-xl p-6 bg-gray-50">
-
-        <div class="grid lg:grid-cols-2 gap-6">
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    المنصة
-                </label>
-                {{ social_form.platform }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    الرابط
-                </label>
-                {{ social_form.url }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    الأيقونة
-                </label>
-                {{ social_form.icon }}
-            </div>
-
-            <div>
-                <label class="block font-semibold mb-2">
-                    الترتيب
-                </label>
-                {{ social_form.order }}
-            </div>
-
-            <div class="flex items-center gap-3">
-                {{ social_form.active }}
-                <label>مفعل</label>
-            </div>
-
-            <div class="flex items-center gap-3">
-                {{ social_form.DELETE }}
-                <label>حذف</label>
             </div>
 
         </div>
 
-    </div>
 
-    {% endfor %}
-
-</div>
-
-
-
-            <div class="flex justify-end">
-
-
-                <button
-                    type="submit"
-                    class="bg-green-700 hover:bg-green-800 text-white px-10 py-3 rounded-xl font-bold shadow">
-
-                    حفظ الإعدادات
-
-                </button>
-
-
-            </div>
-
-
-
+        <!-- ================= SUBMIT BUTTON ================= -->
+        <div class="flex justify-end pt-4">
+            <button type="submit"
+                    class="bg-green-700 hover:bg-green-800 text-white px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-green-700/20 transition flex items-center gap-2">
+                <i class="fas fa-floppy-disk"></i>
+                <span>حفظ الإعدادات</span>
+            </button>
         </div>
 
-     
     </form>
 
-
 </div>
 
+<style>
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    transition: all 0.2s ease-in-out;
+    background-color: #ffffff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #15803d;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #15803d;
+}
+</style>
 
 {% endblock %}

@@ -1,0 +1,152 @@
+﻿{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+
+<h1 class="text-2xl font-bold mb-6">
+    تفاصيل الطلب الخاص
+</h1>
+
+<div class="bg-white rounded-lg shadow p-6">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- رقم الطلب -->
+        <div>
+            <p class="text-gray-500 mb-1">رقم الطلب</p>
+            <p class="font-semibold">
+                #{{ custom_request.id }}
+            </p>
+        </div>
+
+        <!-- الاسم -->
+        <div>
+            <p class="text-gray-500 mb-1">الاسم</p>
+            <p class="font-semibold">
+                {{ custom_request.name }}
+            </p>
+        </div>
+
+        <!-- الهاتف -->
+        <div>
+            <p class="text-gray-500 mb-1">الهاتف</p>
+            <p class="font-semibold">
+                {{ custom_request.phone }}
+            </p>
+        </div>
+
+        <!-- البريد الإلكتروني -->
+        <div>
+            <p class="text-gray-500 mb-1">البريد الإلكتروني</p>
+            <p class="font-semibold">
+                {% if custom_request.email %}
+                    {{ custom_request.email }}
+                {% else %}
+                    غير متوفر
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- اسم الشجرة -->
+        <div>
+            <p class="text-gray-500 mb-1">الشجرة المطلوبة</p>
+            <p class="font-semibold">
+                {{ custom_request.tree_name }}
+            </p>
+        </div>
+
+        <!-- الكمية -->
+        <div>
+            <p class="text-gray-500 mb-1">الكمية</p>
+            <p class="font-semibold">
+                {{ custom_request.quantity }}
+            </p>
+        </div>
+
+        <!-- الحالة -->
+        <div>
+            <p class="text-gray-500 mb-1">الحالة</p>
+            <p class="font-semibold">
+                {{ custom_request.get_status_display }}
+            </p>
+        </div>
+
+        <!-- تاريخ الطلب -->
+        <div>
+            <p class="text-gray-500 mb-1">تاريخ الطلب</p>
+            <p class="font-semibold">
+                {{ custom_request.created_at|date:"Y-m-d H:i" }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- الوصف -->
+    <div class="mt-6">
+
+        <p class="text-gray-500 mb-2">
+            وصف الطلب
+        </p>
+
+        <div class="bg-gray-50 rounded-lg p-4">
+
+            {% if custom_request.description %}
+
+                {{ custom_request.description }}
+
+            {% else %}
+
+                <span class="text-gray-400">
+                    لا يوجد وصف.
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- الصورة -->
+    {% if custom_request.image %}
+
+    <div class="mt-6">
+
+        <p class="text-gray-500 mb-2">
+            صورة الشجرة المطلوبة
+        </p>
+
+        <div class="bg-gray-50 rounded-lg p-4">
+
+            <img
+                src="{{ custom_request.image.url }}"
+                alt="{{ custom_request.tree_name }}"
+                class="max-w-full md:max-w-md rounded-lg shadow"
+            >
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- زر العودة -->
+    <div class="mt-8">
+
+        <a
+            href="{% url 'dashboard:dashboard_custom_requests' %}"
+            class="inline-block bg-gray-600 text-white px-5 py-2 rounded-lg hover:bg-gray-700">
+
+            العودة إلى الطلبات الخاصة
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endblock %}

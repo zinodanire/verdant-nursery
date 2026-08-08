@@ -1,401 +1,182 @@
 ﻿{% extends "base.html" %}
-{% load i18n %}
-
+{% load static %}
+{% load site_tags %}
 
 {% block title %}
-ط­ط³ط§ط¨ظٹ
+{% translate_text "حسابي | Botanical Heritage" "Mon compte | Botanical Heritage" %}
 {% endblock %}
-
-
 
 {% block content %}
 
+<section 
+  class="min-h-screen bg-gray-50 py-16"
+  dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"
+>
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row items-center gap-6 mb-10">
+
+        <div class="w-28 h-28 rounded-full bg-green-700 flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-user text-white text-5xl"></i>
+        </div>
+
+        <div class="text-center {% if LANGUAGE_CODE == 'ar' %}md:text-right{% else %}md:text-left{% endif %}">
+          <h1 class="text-3xl font-bold text-green-900">
+            {{ user.first_name }} {{ user.last_name }}
+          </h1>
+
+          <p class="text-gray-500 mt-2">
+            {{ user.email }}
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Informations -->
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "الاسم الكامل" "Nom complet" %}
+          </p>
+          <h3 class="font-bold text-green-900">
+            {{ user.first_name }} {{ user.last_name }}
+          </h3>
+        </div>
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "البريد الإلكتروني" "Adresse e-mail" %}
+          </p>
+          <h3 class="font-bold break-all">
+            {{ user.email }}
+          </h3>
+        </div>
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "رقم الهاتف" "Numéro de téléphone" %}
+          </p>
+          <h3 class="font-bold">
+            {% if user.profile.phone %}
+              {{ user.profile.phone }}
+            {% else %}
+              {% translate_text "غير موجود" "Non renseigné" %}
+            {% endif %}
+          </h3>
+        </div>
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "تاريخ التسجيل" "Date d'inscription" %}
+          </p>
+          <h3 class="font-bold">
+            {{ user.date_joined|date:"Y-m-d" }}
+          </h3>
+        </div>
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "عدد الطلبات" "Nombre de commandes" %}
+          </p>
+          <h3 class="font-bold text-2xl text-green-700">
+            {{ orders.count }}
+          </h3>
+        </div>
+
+        <div class="bg-green-50 rounded-2xl p-6">
+          <p class="text-gray-500 mb-2">
+            {% translate_text "اسم المستخدم" "Nom d'utilisateur" %}
+          </p>
+          <h3 class="font-bold">
+            {{ user.username }}
+          </h3>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="mt-10 flex flex-wrap gap-4">
+
+        <a href="{% url 'accounts:edit_profile' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-full transition">
+          <i class="fa-solid fa-pen"></i>
+          {% translate_text "تعديل معلوماتي" "Modifier mes informations" %}
+        </a>
+
+        <a href="{% url 'orders:my_orders' %}" class="bg-green-700 hover:bg-green-800 text-white px-7 py-3 rounded-full transition">
+          <i class="fa-solid fa-box"></i>
+          {% translate_text "طلباتي" "Mes commandes" %}
+        </a>
 
-<section class="min-h-screen bg-gray-50 py-16">
+        <a href="{% url 'accounts:logout' %}" class="bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          {% translate_text "تسجيل الخروج" "Se déconnecter" %}
+        </a>
 
+      </div>
 
-<div class="max-w-6xl mx-auto px-6">
+    </div>
 
+    <!-- Orders -->
+    <div class="bg-[#ffffff] rounded-3xl shadow-xl p-8 mt-8">
 
+      <h2 class="text-2xl font-bold text-green-900 mb-6">
+        {% translate_text "آخر الطلبات" "Dernières commandes" %}
+      </h2>
 
-<div class="bg-white rounded-3xl shadow-xl p-8">
+      {% if orders %}
 
+        <div class="space-y-5">
 
+          {% for order in orders|slice:":5" %}
 
-<!-- Header -->
+            <div class="border rounded-2xl p-5 flex flex-col md:flex-row justify-between gap-4 hover:shadow-md transition">
 
-<div class="flex flex-col md:flex-row items-center gap-6 mb-10">
+              <div>
+                <h3 class="font-bold text-lg">
+                  {% translate_text "الطلب رقم #" "Commande n° #" %}{{ order.id }}
+                </h3>
 
+                <p class="text-gray-500">
+                  {{ order.created_at|date:"Y-m-d H:i" }}
+                </p>
+              </div>
 
-<div class="w-28 h-28 rounded-full bg-green-700 flex items-center justify-center shadow-lg">
+              <div class="{% if LANGUAGE_CODE == 'ar' %}text-right{% else %}text-left{% endif %}">
+                <p class="font-bold text-lg">
+                  {{ order.total_price }} {% translate_text "د.ج" "DZD" %}
+                </p>
 
-<i class="fa-solid fa-user text-white text-5xl"></i>
+                <span class="inline-block mt-2 bg-green-100 text-green-700 px-4 py-1 rounded-full">
+                  {{ order.get_status_display }}
+                </span>
+              </div>
 
-</div>
+            </div>
 
+          {% endfor %}
 
+        </div>
 
-<div class="text-center md:text-right">
+      {% else %}
 
+        <div class="text-center text-gray-500 py-10">
+          <i class="fa-solid fa-box-open text-4xl mb-4"></i>
+          <p>
+            {% translate_text "لا توجد طلبات حالياً" "Aucune commande pour le moment" %}
+          </p>
+        </div>
 
-<h1 class="text-3xl font-bold text-green-900">
+      {% endif %}
 
-{{ user.first_name }} {{ user.last_name }}
+    </div>
 
-</h1>
-
-
-<p class="text-gray-500 mt-2">
-
-{{ user.email }}
-
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- Informations -->
-
-
-<div class="grid md:grid-cols-3 gap-6">
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-ط§ظ„ط§ط³ظ… ط§ظ„ظƒط§ظ…ظ„
-</p>
-
-<h3 class="font-bold text-green-900">
-
-{{ user.first_name }} {{ user.last_name }}
-
-</h3>
-
-</div>
-
-
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ
-</p>
-
-<h3 class="font-bold break-all">
-
-{{ user.email }}
-
-</h3>
-
-</div>
-
-
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-ط±ظ‚ظ… ط§ظ„ظ‡ط§طھظپ
-</p>
-
-
-<h3 class="font-bold">
-
-
-{% if user.profile.phone %}
-
-{{ user.profile.phone }}
-
-{% else %}
-
-ط؛ظٹط± ظ…ظˆط¬ظˆط¯
-
-{% endif %}
-</h3>
-
-
-</div>
-
-
-
-
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-طھط§ط±ظٹط® ط§ظ„طھط³ط¬ظٹظ„
-</p>
-
-
-<h3 class="font-bold">
-
-{{ user.date_joined|date:"Y-m-d" }}
-
-</h3>
-
-
-</div>
-
-
-
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-ط¹ط¯ط¯ ط§ظ„ط·ظ„ط¨ط§طھ
-</p>
-
-
-<h3 class="font-bold text-2xl text-green-700">
-
-{{ orders.count }}
-
-</h3>
-
-
-</div>
-
-
-
-
-
-
-<div class="bg-green-50 rounded-2xl p-6">
-
-<p class="text-gray-500 mb-2">
-ط§ط³ظ… ط§ظ„ظ…ط³طھط®ط¯ظ…
-</p>
-
-
-<h3 class="font-bold">
-
-{{ user.username }}
-
-</h3>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-<!-- Buttons -->
-
-
-<div class="mt-10 flex flex-wrap gap-4">
-
-
-
-<a href="{% url 'accounts:edit_profile' %}"
-
-class="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-full transition">
-
-
-<i class="fa-solid fa-pen"></i>
-
-طھط¹ط¯ظٹظ„ ظ…ط¹ظ„ظˆظ…ط§طھظٹ
-
-
-</a>
-
-
-
-
-
-<a href="{% url 'orders:my_orders' %}"
-
-class="bg-green-700 hover:bg-green-800 text-white px-7 py-3 rounded-full transition">
-
-
-<i class="fa-solid fa-box"></i>
-
-ط·ظ„ط¨ط§طھظٹ
-
-
-</a>
-
-
-
-
-
-
-
-<a href="{% url 'accounts:logout' %}"
-
-class="bg-red-600 hover:bg-red-700 text-white px-7 py-3 rounded-full transition">
-
-
-<i class="fa-solid fa-right-from-bracket"></i>
-
-طھط³ط¬ظٹظ„ ط§ظ„ط®ط±ظˆط¬
-
-
-</a>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- Orders -->
-
-
-<div class="bg-white rounded-3xl shadow-xl p-8 mt-8">
-
-
-<h2 class="text-2xl font-bold text-green-900 mb-6">
-
-ط¢ط®ط± ط§ظ„ط·ظ„ط¨ط§طھ
-
-</h2>
-
-
-
-
-{% if orders %}
-
-
-
-<div class="space-y-5">
-
-
-
-{% for order in orders|slice:":5" %}
-
-
-
-<div class="border rounded-2xl p-5 flex flex-col md:flex-row justify-between gap-4 hover:shadow-md transition">
-
-
-
-<div>
-
-
-<h3 class="font-bold text-lg">
-
-ط§ظ„ط·ظ„ط¨ ط±ظ‚ظ… #{{ order.id }}
-
-</h3>
-
-
-<p class="text-gray-500">
-
-{{ order.created_at|date:"Y-m-d H:i" }}
-
-</p>
-
-
-</div>
-
-
-
-
-
-<div class="text-right">
-
-
-<p class="font-bold text-lg">
-
-{{ order.total_price }} DA
-
-</p>
-
-
-
-<span class="inline-block mt-2 bg-green-100 text-green-700 px-4 py-1 rounded-full">
-
-{{ order.get_status_display }}
-
-</span>
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-{% endfor %}
-
-
-
-</div>
-
-
-
-{% else %}
-
-
-
-<div class="text-center text-gray-500 py-10">
-
-
-<i class="fa-solid fa-box-open text-4xl mb-4"></i>
-
-
-<p>
-ظ„ط§ طھظˆط¬ط¯ ط·ظ„ط¨ط§طھ ط­ط§ظ„ظٹط§
-</p>
-
-
-</div>
-
-
-{% endif %}
-
-
-
-
-</div>
-
-
-
-
-</div>
-
+  </div>
 
 </section>
-
-
 
 {% endblock %}

@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
-app_name = 'dashboard'
+
+app_name = "dashboard"
 
 urlpatterns = [
 
@@ -112,21 +113,23 @@ urlpatterns = [
         views.product_delete,
         name="product_delete",
     ),
-     # =============================
-# Customers
-# =============================
 
-path(
-    "customers/",
-    views.customers_list,
-    name="dashboard_customers",
-),
 
-path(
-    "customers/<int:user_id>/",
-    views.customer_detail,
-    name="dashboard_customer_detail",
-),
+    # =============================
+    # Customers
+    # =============================
+
+    path(
+        "customers/",
+        views.customers_list,
+        name="dashboard_customers",
+    ),
+
+    path(
+        "customers/<int:user_id>/",
+        views.customer_detail,
+        name="dashboard_customer_detail",
+    ),
 
 
     # =============================
@@ -164,7 +167,6 @@ path(
     ),
 
 
-
     # =============================
     # Statistics
     # =============================
@@ -174,15 +176,41 @@ path(
         views.statistics_view,
         name="dashboard_statistics",
     ),
-    # =============================
-# Expenses
-# =============================
 
-path(
-    "expenses/",
-    views.expenses_list,
-    name="dashboard_expenses",
-),
+
+    # =============================
+    # Expenses
+    # =============================
+
+    path(
+        "expenses/",
+        views.expenses_list,
+        name="dashboard_expenses",
+    ),
+
+    path(
+        "expenses/create/",
+        views.expense_create,
+        name="dashboard_expense_create",
+    ),
+
+    path(
+        "expenses/<int:expense_id>/",
+        views.expense_detail,
+        name="dashboard_expense_detail",
+    ),
+
+    path(
+        "expenses/<int:expense_id>/edit/",
+        views.expense_update,
+        name="dashboard_expense_update",
+    ),
+
+    path(
+        "expenses/<int:expense_id>/delete/",
+        views.expense_delete,
+        name="dashboard_expense_delete",
+    ),
 
 
     # =============================
@@ -196,7 +224,6 @@ path(
     ),
 
 
-
     # =============================
     # Custom Requests
     # =============================
@@ -208,11 +235,22 @@ path(
     ),
 
     path(
+        "custom-requests/update/<int:request_id>/",
+        views.custom_request_update,
+        name="dashboard_custom_request_update",
+    ),
+
+    path(
         "custom-requests/delete/<int:request_id>/",
         views.custom_request_delete,
         name="dashboard_custom_request_delete",
     ),
 
+    path(
+        "custom-requests/<int:request_id>/",
+        views.custom_request_detail,
+        name="dashboard_custom_request_detail",
+    ),
 
 
     # =============================
@@ -236,11 +274,6 @@ path(
         views.message_delete,
         name="dashboard_message_delete",
     ),
-    path(
-    "expenses/",
-    views.expenses_list,
-    name="dashboard_expenses",
-),
 
 
     # =============================
@@ -252,38 +285,5 @@ path(
         views.activity_logs,
         name="activity_logs",
     ),
-   # =============================
-# Expenses
-# =============================
-
-path(
-    "expenses/",
-    views.expenses_list,
-    name="dashboard_expenses",
-),
-
-path(
-    "expenses/create/",
-    views.expense_create,
-    name="dashboard_expense_create",
-),
-
-path(
-    "expenses/<int:expense_id>/",
-    views.expense_detail,
-    name="dashboard_expense_detail",
-),
-
-path(
-    "expenses/<int:expense_id>/edit/",
-    views.expense_update,
-    name="dashboard_expense_update",
-),
-
-path(
-    "expenses/<int:expense_id>/delete/",
-    views.expense_delete,
-    name="dashboard_expense_delete",
-),
-
 ]
+

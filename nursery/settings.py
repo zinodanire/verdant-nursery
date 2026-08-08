@@ -54,7 +54,8 @@ INSTALLED_APPS = [
     "csp",
 
     # Project
-     "core",   
+    "modeltranslation",
+    "core",   
     "products",
     "cart",
     "orders",
