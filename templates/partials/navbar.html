@@ -264,3 +264,65 @@
         </div>
     </div>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuBtn = document.getElementById("menuBtn");
+    const closeMenu = document.getElementById("closeMenu");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobilePanel = document.getElementById("mobilePanel");
+
+    if (!menuBtn || !closeMenu || !mobileMenu || !mobilePanel) {
+        return;
+    }
+
+    function openMenu() {
+        mobileMenu.classList.remove("hidden");
+
+        // ننتظر لحظة حتى يعمل transition
+        requestAnimationFrame(() => {
+            mobilePanel.classList.remove("translate-x-full");
+            mobilePanel.classList.add("translate-x-0");
+        });
+
+        document.body.classList.add("overflow-hidden");
+    }
+
+    function closeMobileMenu() {
+        mobilePanel.classList.remove("translate-x-0");
+        mobilePanel.classList.add("translate-x-full");
+
+        setTimeout(() => {
+            mobileMenu.classList.add("hidden");
+        }, 300);
+
+        document.body.classList.remove("overflow-hidden");
+    }
+
+    menuBtn.addEventListener("click", openMenu);
+
+    closeMenu.addEventListener("click", closeMobileMenu);
+
+    // إغلاق عند الضغط على الخلفية السوداء
+    mobileMenu.addEventListener("click", function (event) {
+        if (event.target === mobileMenu) {
+            closeMobileMenu();
+        }
+    });
+
+    // إغلاق القائمة عند الضغط على أحد الروابط
+    const mobileLinks = mobilePanel.querySelectorAll("a");
+
+    mobileLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            closeMobileMenu();
+        });
+    });
+
+    // إغلاق بزر Escape
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+    });
+});
+</script>
