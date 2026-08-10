@@ -9,408 +9,247 @@
 
 {% block content %}
 
-<section class="bg-[#faf8f3] py-20">
+<section class="bg-[#faf8f3] py-10 sm:py-20">
 
-<div class="max-w-6xl mx-auto px-6"
+<div class="max-w-6xl mx-auto px-4 sm:px-6"
      dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
-<div class="text-center mb-14">
-
-<h1 class="text-5xl font-serif font-bold text-[#12372a]">
-
-{% translate_text "تواصل معنا" "Contactez-nous" %}
-
-</h1>
-
-<p class="text-gray-500 text-lg mt-4">
-
-<p class="text-gray-600 text-base md:text-lg font-medium leading-relaxed">
-    {% if LANGUAGE_CODE == 'ar' %}
-        نحن هنا لمساعدتك في اختيار الأشجار المناسبة والإجابة على جميع استفساراتك.
-    {% else %}
-        Nous sommes là pour vous aider à choisir les arbres adaptés et répondre à toutes vos questions.
-    {% endif %}
-</p>
-
-</p>
-
-</div>
-
-<div class="grid lg:grid-cols-2 gap-10">
-
-<!-- معلومات التواصل -->
-
-<div class="bg-[#12372a] text-white rounded-[40px] p-10">
-
-<h2 class="text-3xl font-bold mb-8">
-
-{% translate_text "معلومات التواصل" "Informations de contact" %}
-
-</h2>
-
-<div class="space-y-7">
-
-{% if site_settings.address %}
-<div>
-<p class="text-green-200">
-{% translate_text "العنوان" "Adresse" %}
-</p>
-<p class="text-lg">
-{{ site_settings.address }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.city %}
-<div>
-<p class="text-green-200">
-{% translate_text "المدينة" "Ville" %}
-</p>
-<p class="text-lg">
-{{ site_settings.city }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.state %}
-<div>
-<p class="text-green-200">
-{% translate_text "الولاية" "Wilaya" %}
-</p>
-<p class="text-lg">
-{{ site_settings.state }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.country %}
-<div>
-<p class="text-green-200">
-{% translate_text "الدولة" "Pays" %}
-</p>
-<p class="text-lg">
-{{ site_settings.country }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.phone %}
-<div>
-<p class="text-green-200">
-{% translate_text "الهاتف الأول" "Premier téléphone" %}
-</p>
-<p class="text-lg">
-{{ site_settings.phone }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.phone2 %}
-<div>
-<p class="text-green-200">
-{% translate_text "الهاتف الثاني" "Deuxième téléphone" %}
-</p>
-<p class="text-lg">
-{{ site_settings.phone2 }}
-</p>
-</div>
-{% endif %}
-
-{% if site_settings.whatsapp %}
-<div>
-<p class="text-green-200">
-WhatsApp
-</p>
-
-<p class="text-lg">
-
-<a href="https://wa.me/{{ site_settings.whatsapp }}"
-target="_blank"
-class="hover:text-green-300">
-
-{{ site_settings.whatsapp }}
-
-</a>
-
-</p>
-
-</div>
-{% endif %}
-
-{% if site_settings.email %}
-<div>
-
-<p class="text-green-200">
-
-{% translate_text "البريد الإلكتروني الأول" "Premier e-mail" %}
-
-</p>
-
-<p class="text-lg">
-
-<a href="mailto:{{ site_settings.email }}"
-class="hover:text-green-300">
-
-{{ site_settings.email }}
-
-</a>
-
-</p>
-
-</div>
-{% endif %}
-
-{% if site_settings.email2 %}
-<div>
-
-<p class="text-green-200">
-
-{% translate_text "البريد الإلكتروني الثاني" "Deuxième e-mail" %}
-
-</p>
-
-<p class="text-lg">
-
-<a href="mailto:{{ site_settings.email2 }}"
-class="hover:text-green-300">
-
-{{ site_settings.email2 }}
-
-</a>
-
-</p>
-
-</div>
-{% endif %}
-
-{% if site_settings.website %}
-<div>
-
-<p class="text-green-200">
-
-{% translate_text "الموقع الإلكتروني" "Site web" %}
-
-</p>
-
-<p class="text-lg">
-
-<a href="{{ site_settings.website }}"
-target="_blank"
-class="hover:text-green-300">
-
-{{ site_settings.website }}
-
-</a>
-
-</p>
-
-</div>
-{% endif %}
-
-{% if site_settings.google_maps %}
-
-<div>
-
-<a href="{{ site_settings.google_maps }}"
-target="_blank"
-class="inline-flex items-center gap-2 bg-green-700 hover:bg-green-600 px-5 py-3 rounded-xl transition">
-
-<i class="fa-solid fa-location-dot"></i>
-
-{% translate_text "عرض الموقع على الخريطة" "Afficher sur la carte" %}
-
-</a>
-
-</div>
-
-{% endif %}
-
-</div>
-
-</div>
-
-<!-- نموذج الرسالة -->
-
-<div class="bg-white rounded-[40px] shadow-sm p-10">
-
-<h2 class="text-3xl font-bold text-[#12372a] mb-8">
-
-{% translate_text "أرسل رسالة" "Envoyer un message" %}
-
-</h2>
-
-{% if messages %}
-{% for message in messages %}
-
-<div class="mb-6 bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl">
-
-{{ message }}
-
-</div>
-
-{% endfor %}
-{% endif %}
-
-<form method="POST" class="space-y-5">
-
-{% csrf_token %}
-<input
-type="text"
-name="name"
-placeholder="{% translate_text 'الاسم الكامل' 'Nom complet' %}"
-required
-class="w-full border rounded-xl px-4 py-4">
-
-<input
-type="email"
-name="email"
-placeholder="{% translate_text 'البريد الإلكتروني' 'Adresse e-mail' %}"
-required
-class="w-full border rounded-xl px-4 py-4">
-
-<input
-type="text"
-name="phone"
-placeholder="{% translate_text 'رقم الهاتف' 'Numéro de téléphone' %}"
-required
-class="w-full border rounded-xl px-4 py-4">
-
-<div class="grid md:grid-cols-2 gap-6">
-
-<div>
-
-<label class="font-bold">
-
-{% translate_text "الولاية" "Wilaya" %}
-
-</label>
-
-<select
-name="wilaya"
-id="wilaya"
-required
-class="w-full mt-2 border rounded-xl px-4 py-4">
-
-<option value="">
-
-{% translate_text "اختر الولاية" "Choisissez la wilaya" %}
-
-</option>
-
-{% for wilaya in wilayas %}
-
-<option value="{{ wilaya.id }}">
-
-{% if LANGUAGE_CODE == "ar" %}
-{{ wilaya.name_ar }}
-{% else %}
-{{ wilaya.name_fr }}
-{% endif %}
-
-</option>
-
-{% endfor %}
-
-</select>
-
-</div>
-
-<div>
-
-<label class="font-bold">
-
-{% translate_text "البلدية" "Commune" %}
-
-</label>
-
-<select
-name="commune"
-id="commune"
-required
-class="w-full mt-2 border rounded-xl px-4 py-4">
-
-<option value="">
-
-{% translate_text "اختر البلدية" "Choisissez la commune" %}
-
-</option>
-
-</select>
-
-</div>
-
-</div>
-
-<textarea
-name="message"
-rows="6"
-placeholder="{% translate_text 'اكتب رسالتك هنا...' 'Écrivez votre message ici...' %}"
-required
-class="w-full border rounded-xl px-4 py-4"></textarea>
-
-<button
-type="submit"
-class="w-full bg-[#12372a] hover:bg-green-700 text-white py-4 rounded-xl font-bold transition">
-
-{% translate_text "إرسال الرسالة" "Envoyer le message" %}
-
-</button>
-
-</form>
-
-</div>
-
-</div>
+    <!-- Header Section -->
+    <div class="text-center mb-10 sm:mb-14">
+
+        <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#12372a]">
+            {% translate_text "تواصل معنا" "Contactez-nous" %}
+        </h1>
+
+        <p class="text-gray-600 text-sm sm:text-lg font-medium leading-relaxed mt-3 sm:mt-4 max-w-2xl mx-auto">
+            {% if LANGUAGE_CODE == 'ar' %}
+                نحن هنا لمساعدتك في اختيار الأشجار المناسبة والإجابة على جميع استفساراتك.
+            {% else %}
+                Nous sommes là pour vous aider à choisir les arbres adaptés et répondre à toutes vos questions.
+            {% endif %}
+        </p>
+
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+
+        <!-- معلومات التواصل -->
+        <div class="bg-[#12372a] text-white rounded-3xl sm:rounded-[40px] p-6 sm:p-10">
+
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">
+                {% translate_text "معلومات التواصل" "Informations de contact" %}
+            </h2>
+
+            <div class="space-y-5 sm:space-y-7">
+
+                {% if site_settings.address %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "العنوان" "Adresse" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.address }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.city %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "المدينة" "Ville" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.city }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.state %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "الولاية" "Wilaya" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.state }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.country %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "الدولة" "Pays" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.country }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.phone %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "الهاتف الأول" "Premier téléphone" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.phone }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.phone2 %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "الهاتف الثاني" "Deuxième téléphone" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        {{ site_settings.phone2 }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.whatsapp %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        WhatsApp
+                    </p>
+                    <p class="text-base sm:text-lg font-medium">
+                        <a href="https://wa.me/{{ site_settings.whatsapp }}"
+                           target="_blank"
+                           class="hover:text-green-300 transition">
+                            {{ site_settings.whatsapp }}
+                        </a>
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.email %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "البريد الإلكتروني الأول" "Premier e-mail" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium break-all">
+                        <a href="mailto:{{ site_settings.email }}"
+                           class="hover:text-green-300 transition">
+                            {{ site_settings.email }}
+                        </a>
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.email2 %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "البريد الإلكتروني الثاني" "Deuxième e-mail" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium break-all">
+                        <a href="mailto:{{ site_settings.email2 }}"
+                           class="hover:text-green-300 transition">
+                            {{ site_settings.email2 }}
+                        </a>
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.website %}
+                <div>
+                    <p class="text-green-200 text-sm sm:text-base">
+                        {% translate_text "الموقع الإلكتروني" "Site web" %}
+                    </p>
+                    <p class="text-base sm:text-lg font-medium break-all">
+                        <a href="{{ site_settings.website }}"
+                           target="_blank"
+                           class="hover:text-green-300 transition">
+                            {{ site_settings.website }}
+                        </a>
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if site_settings.google_maps %}
+                <div class="pt-2">
+                    <a href="{{ site_settings.google_maps }}"
+                       target="_blank"
+                       class="inline-flex items-center justify-center w-full sm:w-auto gap-2 bg-green-700 hover:bg-green-600 px-5 py-3 rounded-xl transition text-center font-medium text-sm sm:text-base">
+                        <i class="fa-solid fa-location-dot"></i>
+                        {% translate_text "عرض الموقع على الخريطة" "Afficher sur la carte" %}
+                    </a>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- نموذج الرسالة -->
+        <div class="bg-white rounded-3xl sm:rounded-[40px] shadow-sm p-6 sm:p-10">
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#12372a] mb-6 sm:mb-8">
+                {% translate_text "أرسل رسالة" "Envoyer un message" %}
+            </h2>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="mb-6 bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl text-sm sm:text-base">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="space-y-4 sm:space-y-5">
+
+                {% csrf_token %}
+
+                <div>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="{% translate_text 'الاسم الكامل' 'Nom complet' %}"
+                        required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3.5 sm:py-4 focus:ring-2 focus:ring-[#12372a] focus:outline-none transition">
+                </div>
+
+                <div>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="{% translate_text 'البريد الإلكتروني' 'Adresse e-mail' %}"
+                        required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3.5 sm:py-4 focus:ring-2 focus:ring-[#12372a] focus:outline-none transition">
+                </div>
+
+                <div>
+                    <input
+                        type="text"
+                        name="phone"
+                        placeholder="{% translate_text 'رقم الهاتف' 'Numéro de téléphone' %}"
+                        required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3.5 sm:py-4 focus:ring-2 focus:ring-[#12372a] focus:outline-none transition">
+                </div>
+
+                <div>
+                    <textarea
+                        name="message"
+                        rows="5"
+                        placeholder="{% translate_text 'اكتب رسالتك هنا...' 'Écrivez votre message ici...' %}"
+                        required
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3.5 sm:py-4 focus:ring-2 focus:ring-[#12372a] focus:outline-none transition"></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-[#12372a] hover:bg-green-700 text-white py-3.5 sm:py-4 rounded-xl font-bold transition duration-200 text-base sm:text-lg">
+                    {% translate_text "إرسال الرسالة" "Envoyer le message" %}
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </div>
 
 </section>
-
-<script>
-
-const wilayaSelect = document.getElementById("wilaya");
-const communeSelect = document.getElementById("commune");
-
-wilayaSelect.addEventListener("change", function () {
-
-    let wilayaId = this.value;
-
-    communeSelect.innerHTML = `
-        <option>
-            {% translate_text "جاري التحميل..." "Chargement..." %}
-        </option>
-    `;
-
-    fetch(`/orders/get-communes/?wilaya=${wilayaId}`)
-        .then(response => response.json())
-        .then(data => {
-
-            communeSelect.innerHTML = `
-                <option value="">
-                    {% translate_text "اختر البلدية" "Choisissez la commune" %}
-                </option>
-            `;
-
-            data.forEach(function(commune){
-
-                let option = document.createElement("option");
-
-                option.value = commune.id;
-
-                option.textContent =
-                    "{% if LANGUAGE_CODE == 'ar' %}"
-                    + commune.name_ar +
-                    "{% else %}"
-                    + commune.name_fr +
-                    "{% endif %}";
-
-                communeSelect.appendChild(option);
-
-            });
-
-        });
-
-});
-
-</script>
 {% endblock %}
